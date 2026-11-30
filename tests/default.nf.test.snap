@@ -20,10 +20,10 @@
                 "Annotation/Prodigal/SPAdes/sample2/SPAdes-sample2_prodigal_all.txt.gz"
             ],
             [
-                "MEGAHIT-sample1_prodigal.faa.gz:md5,fce5fa60ee7eea1e68db6a70ad5da758",
-                "MEGAHIT-sample1_prodigal.fna.gz:md5,bc5447547efec605a50e73f892b899fd",
-                "MEGAHIT-sample1_prodigal.gff.gz:md5,3a20362a7ca7c3a27d39c00300a01d6e",
-                "MEGAHIT-sample1_prodigal_all.txt.gz:md5,56bd7f151438ff0ea9a2f32aeed956b4",
+                "MEGAHIT-sample1_prodigal.faa.gz:md5,3b6ac1c72bff2bb804827f96c2c5d6e3",
+                "MEGAHIT-sample1_prodigal.fna.gz:md5,2f1d6b8d85cccce444e20713922f80ec",
+                "MEGAHIT-sample1_prodigal.gff.gz:md5,291d08b2f216f9ace86f02bdf6cecd9a",
+                "MEGAHIT-sample1_prodigal_all.txt.gz:md5,55360c30032c0e8da365df3f2e9a1a40",
                 "MEGAHIT-sample2_prodigal.faa.gz:md5,96a2b1f25c159511ca04b5ee39ce262a",
                 "MEGAHIT-sample2_prodigal.fna.gz:md5,485d45b0f175132be77e74496002496b",
                 "MEGAHIT-sample2_prodigal.gff.gz:md5,f7f6a980f7de7025706b7e94f633e2d0",
@@ -38,7 +38,7 @@
                 "SPAdes-sample2_prodigal_all.txt.gz:md5,e544ecbaa2cac831ef7d786652053d7f"
             ]
         ],
-        "timestamp": "2026-11-30T09:40:33.186478103",
+        "timestamp": "2026-11-30T11:17:39.073819696",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -276,9 +276,9 @@
                 "Assembly/SPAdes/SPAdes-sample2.spades.log"
             ],
             [
-                "MEGAHIT-sample1.contigs.fa.gz:md5,156cdd9d51e272a6eacd2412693e4431",
+                "MEGAHIT-sample1.contigs.fa.gz:md5,fabe6df18a630a8e40f9939646716568",
                 "MEGAHIT-sample2.contigs.fa.gz:md5,d1fd3f8ff38d915c78dca130abe5c8f6",
-                "MEGAHIT-sample1-assembly_stats.tsv:md5,28d56ccdd2e4b2ea12ba9e59581d3832",
+                "MEGAHIT-sample1-assembly_stats.tsv:md5,d2119435462256ef42f524b735a83adf",
                 "MEGAHIT-sample2-assembly_stats.tsv:md5,aa7d0665f0a1d15f5738bcef8bb52232",
                 "SPAdes-sample1-assembly_stats.tsv:md5,d5c65977a1759bf72314fc79ca2951ce",
                 "SPAdes-sample2-assembly_stats.tsv:md5,4f891fb0e493dd7e511e87963cbc0831",
@@ -290,7 +290,7 @@
                 "SPAdes-sample2.scaffolds.fa.gz:md5,eb973ebb3094d2d43f2a208d5a4565a9"
             ]
         ],
-        "timestamp": "2026-11-30T09:40:31.767897791",
+        "timestamp": "2026-11-30T11:17:37.537653897",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -410,8 +410,8 @@
                 "GenomeBinning/depths/contigs/SPAdes-sample2-depth.txt.gz"
             ],
             [
-                "MEGAHIT-MetaBAT2-sample1.1.fa.gz:md5,95859392ee2df08c4a5c07ba62d9d588",
-                "MEGAHIT-MetaBAT2-sample1.2.fa.gz:md5,58b20f0f9a7e4a2ac68e4104206e3aaa",
+                "MEGAHIT-MetaBAT2-sample1.1.fa.gz:md5,5352a2fdf5bdc090d93380ae52112273",
+                "MEGAHIT-MetaBAT2-sample1.2.fa.gz:md5,769784b0605addf2d1653af3d0bc30eb",
                 "MEGAHIT-MetaBAT2-sample2.1.fa.gz:md5,0fb67e86ccb97186725f3827aeeff291",
                 "MEGAHIT-MetaBAT2-sample2.2.fa.gz:md5,c0d00fd42a41d6a2eae842159829a062",
                 "SPAdes-MetaBAT2-sample1.1.fa.gz:md5,f313d5c94bef5827f5937038dec42394",
@@ -429,14 +429,14 @@
                 "SPAdes-MetaBAT2-sample2.lowDepth.fa.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "SPAdes-MetaBAT2-sample2.tooShort.fa.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "MEGAHIT-MetaBAT2-sample1.unbinned.1.fa.gz:md5,729670632a4559b97610fdb5727d4d42",
-                "MEGAHIT-MetaBAT2-sample1.unbinned.2.fa.gz:md5,4a49450c5943495e73168b202c4ec74a",
+                "MEGAHIT-MetaBAT2-sample1.unbinned.2.fa.gz:md5,350d5af891d810d438126740ccb60d73",
                 "MEGAHIT-MetaBAT2-sample2.unbinned.1.fa.gz:md5,ef41c33967c57ba86c1bdceee8eb1918",
                 "MEGAHIT-MetaBAT2-sample2.unbinned.2.fa.gz:md5,b0517c305f454f0b96ba618d86f81c81",
                 "SPAdes-MetaBAT2-sample1.unbinned.1.fa.gz:md5,99ffef1769779db9fa0f6cdbdb1a9ca4",
                 "SPAdes-MetaBAT2-sample1.unbinned.2.fa.gz:md5,1c845c7828125c30921f4f4be828acbf",
                 "SPAdes-MetaBAT2-sample2.unbinned.1.fa.gz:md5,d491a12804908d4be12260a69384e95e",
                 "SPAdes-MetaBAT2-sample2.unbinned.2.fa.gz:md5,28cd3d69bb2e134acdf063dc71de9020",
-                "MEGAHIT-MetaBAT2-sample1.unbinned.pooled.fa.gz:md5,f69ce6edb4f71faa1132e806d8f6cfa9",
+                "MEGAHIT-MetaBAT2-sample1.unbinned.pooled.fa.gz:md5,a1d683096da473f5b3e2f16be975dd09",
                 "MEGAHIT-MetaBAT2-sample2.unbinned.pooled.fa.gz:md5,ce1cc82c3138096dd4bb1dd2f6d1fb73",
                 "SPAdes-MetaBAT2-sample1.unbinned.pooled.fa.gz:md5,7df7380294d69450f3d7c60de420a084",
                 "SPAdes-MetaBAT2-sample2.unbinned.pooled.fa.gz:md5,91cbf39936bedb23a888360b85804241",
@@ -452,13 +452,12 @@
                 "SPAdes-MetaBAT2-prokarya-unrefined_unbinned-sample1-bin_stats.tsv:md5,69a8f1a1256abeb3ffb1727abe1f5edc",
                 "SPAdes-MetaBAT2-prokarya-unrefined_unbinned-sample2-bin_stats.tsv:md5,ae99061baee8d779ef49c07271b89542",
                 "seqkit_bin_summary.tsv:md5,6f2a4c470de7f53f132cea342b3008fb",
-                "tiara_summary.tsv:md5,3cd67d886ab3e5b91f70f87b491db874",
                 "bin_summary.tsv:md5,dba8c14a13932b4b2660d9ebcc3cb7ef",
-                "contig_to_bin_map.tsv:md5,0b7b0b31622cd9736913e2eb21b7d9a0",
+                "contig_to_bin_map.tsv:md5,df3eb3bffd441ca281791310544a9460",
                 "bin_depths_summary.tsv:md5,d2ecc7f84e8c27fb51d84e3a91088a99"
             ]
         ],
-        "timestamp": "2026-11-30T09:40:32.210272375",
+        "timestamp": "2026-11-30T11:17:38.027794145",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -619,62 +618,6 @@
                 "Taxonomy/Tiara/log_SPAdes-sample2.tiara.txt"
             ],
             [
-                "MEGAHIT-MetaBAT2-sample1-bins.ORF2LCA.txt:md5,9aee921952edd35dc574fede348931f1",
-                "MEGAHIT-MetaBAT2-sample1-bins.bin2classification.txt:md5,e06a4ec260d8fa7a0712097137a17e28",
-                "MEGAHIT-MetaBAT2-sample1-bins.concatenated.alignment.diamond:md5,7be28da931f0c0d7ec6e493ad0bc9f33",
-                "MEGAHIT-MetaBAT2-sample1-bins.concatenated.predicted_proteins.faa:md5,d743bdf3457554986908d19ba5abb3c2",
-                "MEGAHIT-MetaBAT2-sample1-bins.concatenated.predicted_proteins.gff:md5,55ee0eed2f1069bf5a9b470cc6edcec3",
-                "MEGAHIT-MetaBAT2-sample1-bins_bin2classification.names.txt:md5,2488196b32b8c530f5bc9f18a17b9ee7",
-                "MEGAHIT-MetaBAT2-sample1-bins_summary.txt:md5,75f906390075fd267ab167455d9d3d79",
-                "MEGAHIT-MetaBAT2-sample1-unbins.ORF2LCA.txt:md5,7463a58309a3d9ae216fd478ad924c9f",
-                "MEGAHIT-MetaBAT2-sample1-unbins.alignment.diamond:md5,ed072ee24a5dc60979ea1a7bccce9f1b",
-                "MEGAHIT-MetaBAT2-sample1-unbins.contig2classification.txt:md5,2ae8df648fdc1d601b6448f291089840",
-                "MEGAHIT-MetaBAT2-sample1-unbins.predicted_proteins.faa:md5,6f1c2e336cd7faaad8c1046021d8f997",
-                "MEGAHIT-MetaBAT2-sample1-unbins.predicted_proteins.gff:md5,86d9c0418d7d3bd00d820156a79cb85b",
-                "MEGAHIT-MetaBAT2-sample1-unbins_contig2classification.names.txt:md5,943f2b52c903f0d67924f3a62dde2888",
-                "MEGAHIT-MetaBAT2-sample1-unbins_summary.txt:md5,2cf1196e4ee5baa5ad26850b25e4b729",
-                "MEGAHIT-MetaBAT2-sample2-bins.ORF2LCA.txt:md5,92d20fcc14fc41038919b1e91d2b71d4",
-                "MEGAHIT-MetaBAT2-sample2-bins.bin2classification.txt:md5,481ea974ecb5f65842225fedc5fc7483",
-                "MEGAHIT-MetaBAT2-sample2-bins.concatenated.alignment.diamond:md5,d411b04c403e97982af9a106003564e3",
-                "MEGAHIT-MetaBAT2-sample2-bins.concatenated.predicted_proteins.faa:md5,a4458d611395ad2baec34fff57e15116",
-                "MEGAHIT-MetaBAT2-sample2-bins.concatenated.predicted_proteins.gff:md5,512c3d1c9a7a993508d67b8e73364d2a",
-                "MEGAHIT-MetaBAT2-sample2-bins_bin2classification.names.txt:md5,68123ad5739ffdae8791f932d2ebae19",
-                "MEGAHIT-MetaBAT2-sample2-bins_summary.txt:md5,54b53b96f65513029ab6f4adfbafee73",
-                "MEGAHIT-MetaBAT2-sample2-unbins.ORF2LCA.txt:md5,274e6a3223f7da2c5ef6712815728359",
-                "MEGAHIT-MetaBAT2-sample2-unbins.alignment.diamond:md5,9e23a519597dc6fae70efb9b3dbf6ca8",
-                "MEGAHIT-MetaBAT2-sample2-unbins.contig2classification.txt:md5,f2a9d875a6830e138092467b244b47ac",
-                "MEGAHIT-MetaBAT2-sample2-unbins.predicted_proteins.faa:md5,1b8a78f64b0840d25a5b0d1901a05c31",
-                "MEGAHIT-MetaBAT2-sample2-unbins.predicted_proteins.gff:md5,63a42fe3dfc1ba2e8f8e1ff679a1218b",
-                "MEGAHIT-MetaBAT2-sample2-unbins_contig2classification.names.txt:md5,18322a77ff48b2d1f52d2a261568bb23",
-                "MEGAHIT-MetaBAT2-sample2-unbins_summary.txt:md5,d504ca9665d8d17559c518c808793890",
-                "SPAdes-MetaBAT2-sample1-bins.ORF2LCA.txt:md5,19f2405d06afcff05543ee3ca32b39eb",
-                "SPAdes-MetaBAT2-sample1-bins.bin2classification.txt:md5,9b6763bdf4ff9147b0c1914e0d3807b9",
-                "SPAdes-MetaBAT2-sample1-bins.concatenated.alignment.diamond:md5,745bafaf99aeb0a6e28f1218a9f53c11",
-                "SPAdes-MetaBAT2-sample1-bins.concatenated.predicted_proteins.faa:md5,ff4106a16ac833d7d3a47197dc65ee0f",
-                "SPAdes-MetaBAT2-sample1-bins.concatenated.predicted_proteins.gff:md5,75129de5aeaac79ddf3455d0341ee81f",
-                "SPAdes-MetaBAT2-sample1-bins_bin2classification.names.txt:md5,53a91b67f174d8d115af7b1e2c89819b",
-                "SPAdes-MetaBAT2-sample1-bins_summary.txt:md5,75f906390075fd267ab167455d9d3d79",
-                "SPAdes-MetaBAT2-sample1-unbins.ORF2LCA.txt:md5,fd5e2220582ec16b9e20caa0bd9ae320",
-                "SPAdes-MetaBAT2-sample1-unbins.alignment.diamond:md5,abc63bd0559f2e6a0e883fa4b3692a1c",
-                "SPAdes-MetaBAT2-sample1-unbins.contig2classification.txt:md5,82e014f1eee582115591c8f4024dce59",
-                "SPAdes-MetaBAT2-sample1-unbins.predicted_proteins.faa:md5,977f34462692794049a6fd5d6a28aa76",
-                "SPAdes-MetaBAT2-sample1-unbins.predicted_proteins.gff:md5,5c1a5cb89c8309eaac64afd5648a2fa8",
-                "SPAdes-MetaBAT2-sample1-unbins_contig2classification.names.txt:md5,d8fa54b26613cda585e95db02fcaf286",
-                "SPAdes-MetaBAT2-sample1-unbins_summary.txt:md5,9f03b0627dfa99a8daf9aa85160419d8",
-                "SPAdes-MetaBAT2-sample2-bins.ORF2LCA.txt:md5,c940172d605e8acd2b57d3afa62345ce",
-                "SPAdes-MetaBAT2-sample2-bins.bin2classification.txt:md5,7e3d3018444d830548c65680fa67894d",
-                "SPAdes-MetaBAT2-sample2-bins.concatenated.alignment.diamond:md5,c4a711a03364fa9e7a7afa40597dcec2",
-                "SPAdes-MetaBAT2-sample2-bins.concatenated.predicted_proteins.faa:md5,c17603d19cd770a5ce12e5b3cb2796e1",
-                "SPAdes-MetaBAT2-sample2-bins.concatenated.predicted_proteins.gff:md5,c1c3d34ca8ce1b1c804179c8cd260306",
-                "SPAdes-MetaBAT2-sample2-bins_bin2classification.names.txt:md5,3e04909dbe7d89986ad4bca9e4ee1646",
-                "SPAdes-MetaBAT2-sample2-bins_summary.txt:md5,bb573e1ba52304fc0d2f4ab96b1b7cb7",
-                "SPAdes-MetaBAT2-sample2-unbins.ORF2LCA.txt:md5,d636830c51f8feda248ef42d50a8598e",
-                "SPAdes-MetaBAT2-sample2-unbins.alignment.diamond:md5,0ddbbfd33a63171f20950ff36f838618",
-                "SPAdes-MetaBAT2-sample2-unbins.contig2classification.txt:md5,a61f5bb8c40697355e3421c9aaaa8074",
-                "SPAdes-MetaBAT2-sample2-unbins.predicted_proteins.faa:md5,709ecbbab873324b83d1c411ba387fea",
-                "SPAdes-MetaBAT2-sample2-unbins.predicted_proteins.gff:md5,a47991733ab7c1f4edb18aadc3951c96",
-                "SPAdes-MetaBAT2-sample2-unbins_contig2classification.names.txt:md5,9c36097f0c93035d62a243492a49ac7e",
-                "SPAdes-MetaBAT2-sample2-unbins_summary.txt:md5,3f7804477eabf1fa5e8db76461b15cac",
                 "bat_summary.tsv:md5,13e3eb3867e115a76528c358244cef3b",
                 "MEGAHIT-MetaBAT2-prokarya-unrefined-sample1.bac120.summary.tsv:md5,a3dd64b31df70a5106bc48688720569a",
                 "MEGAHIT-MetaBAT2-prokarya-unrefined-sample1.bac120.msa.fasta.gz:md5,a117dfa747d475ef60b7d94c981467d5",
@@ -712,18 +655,10 @@
                 "SPAdes-MetaBAT2-prokarya-unrefined-sample2.bac120.markers_summary.tsv:md5,12a2d3d16d5d7eb7243a25ad8e5bece4",
                 "SPAdes-MetaBAT2-prokarya-unrefined-sample2.failed_genomes.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "SPAdes-MetaBAT2-prokarya-unrefined-sample2.translation_table_summary.tsv:md5,d9a86761ed285ac831267d33e6788145",
-                "gtdbtk_summary.tsv:md5,ba28be487cbc502164a75fce2e1d4434",
-                "MEGAHIT-sample1.tiara.txt:md5,aa21ea2d63de304a4d9ef67955fbb59f",
-                "MEGAHIT-sample2.tiara.txt:md5,a85501aa1c0670314f0c01b576d9dc9b",
-                "SPAdes-sample1.tiara.txt:md5,d8c85b864cc95f936c147ba963e4f307",
-                "SPAdes-sample2.tiara.txt:md5,d2d274385bdeb9e12cbe6bfdfa63de46",
-                "log_MEGAHIT-sample1.tiara.txt:md5,e8613e877541656d082da206634b9688",
-                "log_MEGAHIT-sample2.tiara.txt:md5,1f6183e81a9c53b3eefd5a05447460e2",
-                "log_SPAdes-sample1.tiara.txt:md5,9142f72599a4b201ea98151c82c43848",
-                "log_SPAdes-sample2.tiara.txt:md5,f8793f304a4b863de62480e8e30284bb"
+                "gtdbtk_summary.tsv:md5,ba28be487cbc502164a75fce2e1d4434"
             ]
         ],
-        "timestamp": "2026-11-30T09:40:34.41351714",
+        "timestamp": "2026-11-30T10:26:36.630947623",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -957,15 +892,15 @@
                 "multiqc_fastp.yaml:md5,5a6e5d9d10915ea75d9d4d0af4915f44",
                 "multiqc_fastqc.yaml:md5,e632f395558a7dd1cc447eff38b4d797",
                 "multiqc_fastqc_fastqc-1.yaml:md5,f7b8cf0246a32116f1daac594f60110d",
-                "multiqc_general_stats.yaml:md5,48999f2472b6870104ceaa518c307053",
+                "multiqc_general_stats.yaml:md5,168e8928ee477eaff41881c421942fd4",
                 "multiqc_gtdbtk.yaml:md5,0db25429c4b7557fa191020c47e50c7b",
-                "multiqc_seqkit_stats.yaml:md5,83fd10483937d760e254729488420496",
+                "multiqc_seqkit_stats.yaml:md5,b051561253b228f49ea547982df7ba9d",
                 "multiqc_seqkit_stats_seqkit-1.yaml:md5,b9b84255c682d0beb6c24b7ed5fabd7a",
                 "seqkit-stats-seqcounts-plot.yaml:md5,9ff51334c6c406269748c02f0b90b525",
                 "seqkit-stats-table.yaml:md5,7eea2b9d5fed1b0b9d562bb3fdfdf7d6"
             ]
         ],
-        "timestamp": "2026-11-30T09:40:35.637732389",
+        "timestamp": "2026-11-30T11:17:40.472394161",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"

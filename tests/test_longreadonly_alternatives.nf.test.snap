@@ -62,15 +62,15 @@
                 "Assembly/FLYE/QC/sample1/FLYE-sample1-assembly_stats.tsv"
             ],
             [
-                "FLYE-sample1.report:md5,892078317cee75b6ccd2bced168ef27e",
-                "FLYE-sample1_pypolca.fasta:md5,5eb5124a54f97719730f1505ab39923f",
+                "FLYE-sample1.report:md5,6e0b6256e4897438a9bee10062bc3b73",
+                "FLYE-sample1_pypolca.fasta:md5,cbee2b6d2e460518aadf82b1f2268a7c",
                 "FLYE-sample1.assembly.fasta.gz:md5,53258e85b662182cdfca51657f6e2ef7",
                 "FLYE-sample1.assembly_graph.gfa.gz:md5,d825d5dc8695e86389de53aa15da100b",
                 "FLYE-sample1.assembly_info.txt:md5,6f98c155dea1b25cf0f7d09a0a212884",
                 "FLYE-sample1-assembly_stats.tsv:md5,595d8f38c6f9ddb01d7b5afd9f44f3c0"
             ]
         ],
-        "timestamp": "2026-11-30T09:40:44.48465637",
+        "timestamp": "2026-11-30T10:48:17.673987496",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -79,16 +79,6 @@
     "binning": {
         "content": [
             [
-                "GenomeBinning/COMEBin/bins/FLYE-COMEBin-sample1/comebin_res_bins/FLYE-COMEBin-sample1.0.fa.gz",
-                "GenomeBinning/COMEBin/bins/FLYE-COMEBin-sample1/comebin_res_bins/FLYE-COMEBin-sample1.12.fa.gz",
-                "GenomeBinning/COMEBin/bins/FLYE-COMEBin-sample1/comebin_res_bins/FLYE-COMEBin-sample1.31.fa.gz",
-                "GenomeBinning/COMEBin/bins/FLYE-COMEBin-sample1/comebin_res_bins/FLYE-COMEBin-sample1.36.fa.gz",
-                "GenomeBinning/COMEBin/bins/FLYE-COMEBin-sample1/comebin_res_bins/FLYE-COMEBin-sample1.47.fa.gz",
-                "GenomeBinning/COMEBin/bins/FLYE-COMEBin-sample1/comebin_res_bins/FLYE-COMEBin-sample1.51.fa.gz",
-                "GenomeBinning/COMEBin/stats/FLYE-COMEBin-sample1/comebin.log",
-                "GenomeBinning/COMEBin/stats/FLYE-COMEBin-sample1/comebin_res.tsv",
-                "GenomeBinning/COMEBin/stats/FLYE-COMEBin-sample1/covembeddings.tsv",
-                "GenomeBinning/COMEBin/stats/FLYE-COMEBin-sample1/embeddings.tsv",
                 "GenomeBinning/MaxBin2/FLYE-MaxBin2-sample1.summary",
                 "GenomeBinning/MaxBin2/bins/FLYE-MaxBin2-sample1.001.fa.gz",
                 "GenomeBinning/MaxBin2/bins/FLYE-MaxBin2-sample1.002.fa.gz",
@@ -110,20 +100,6 @@
                 "GenomeBinning/MetaBinner/stats/FLYE-MetaBinner-sample1.tsv.gz",
                 "GenomeBinning/MetaBinner/unbinned/FLYE-MetaBinner-sample1.unbinned.fa.gz",
                 "GenomeBinning/MetaBinner/unbinned/discarded/FLYE-MetaBinner-sample1.unbinned.pooled.fa.gz",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/sample1-bacteria_odb10-busco.batch_summary.txt",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/sample1-bacteria_odb10-busco.log",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.0.fa.json",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.0.fa.txt",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.12.fa.json",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.12.fa.txt",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.31.fa.json",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.31.fa.txt",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.36.fa.json",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.36.fa.txt",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.47.fa.json",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.47.fa.txt",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.51.fa.json",
-                "GenomeBinning/QC/BUSCO/FLYE-COMEBin-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-COMEBin-sample1.51.fa.txt",
                 "GenomeBinning/QC/BUSCO/FLYE-MaxBin2-unclassified-unrefined-sample1/sample1-bacteria_odb10-busco.batch_summary.txt",
                 "GenomeBinning/QC/BUSCO/FLYE-MaxBin2-unclassified-unrefined-sample1/sample1-bacteria_odb10-busco.log",
                 "GenomeBinning/QC/BUSCO/FLYE-MaxBin2-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-MaxBin2-sample1.001.fa.json",
@@ -164,7 +140,6 @@
                 "GenomeBinning/QC/BUSCO/FLYE-SemiBin2-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-SemiBin2-sample1_3.fa.txt",
                 "GenomeBinning/QC/BUSCO/FLYE-SemiBin2-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-SemiBin2-sample1_4.fa.json",
                 "GenomeBinning/QC/BUSCO/FLYE-SemiBin2-unclassified-unrefined-sample1/short_summary.specific.bacteria_odb10.FLYE-SemiBin2-sample1_4.fa.txt",
-                "GenomeBinning/QC/FLYE-COMEBin-unclassified-unrefined-sample1-bin_stats.tsv",
                 "GenomeBinning/QC/FLYE-MaxBin2-unclassified-unrefined-sample1-bin_stats.tsv",
                 "GenomeBinning/QC/FLYE-MetaBAT2-unclassified-unrefined-sample1-bin_stats.tsv",
                 "GenomeBinning/QC/FLYE-MetaBinner-unclassified-unrefined-sample1-bin_stats.tsv",
@@ -183,19 +158,9 @@
                 "GenomeBinning/depths/contigs/FLYE-sample1-depth.txt.gz"
             ],
             [
-                "FLYE-COMEBin-sample1.0.fa.gz:md5,975cd54a838131b32b0f760e1a064972",
-                "FLYE-COMEBin-sample1.12.fa.gz:md5,d84bdd76bf074a02e0824aa216cf2d83",
-                "FLYE-COMEBin-sample1.31.fa.gz:md5,f532d4de38fb4f9169ab18c8dfa05112",
-                "FLYE-COMEBin-sample1.36.fa.gz:md5,8c3bf3c321dabc10cc5c4f3c56d4c848",
-                "FLYE-COMEBin-sample1.47.fa.gz:md5,17a186f2facbac4bd1286b592e37bf01",
-                "FLYE-COMEBin-sample1.51.fa.gz:md5,bf3c376b47e5fe526bece6bc28ce714e",
-                "comebin.log:md5,aa2cc7c1f2535e2610cea1ae499b650b",
-                "comebin_res.tsv:md5,9a3dd781c50dee56790ddbd343c113ec",
-                "covembeddings.tsv:md5,15960b53cc800face5d55ec53cf45f11",
-                "embeddings.tsv:md5,9682a44b3f5b6640cf0743351b3be988",
                 "FLYE-MaxBin2-sample1.summary:md5,5f1d7e19d8b99592b44c3b96230cb580",
                 "FLYE-MaxBin2-sample1.001.fa.gz:md5,9605025de0aadeb28b176edaae4aeee1",
-                "FLYE-MaxBin2-sample1.002.fa.gz:md5,cd3e4f82e987be8adaa4b8ee5b98a2ee",
+                "FLYE-MaxBin2-sample1.002.fa.gz:md5,d8a7d9db4561571e819cc73c27a0cc3b",
                 "FLYE-MaxBin2-sample1.003.fa.gz:md5,bc8624adf839f7ead3384370ff3c7aa3",
                 "FLYE-MaxBin2-sample1.tooshort.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "FLYE-MaxBin2-sample1.noclass.pooled.fa.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -204,33 +169,31 @@
                 "FLYE-MetaBAT2-sample1.3.fa.gz:md5,6d0df45526b7354635dfe1cbc2928ea6",
                 "FLYE-MetaBAT2-sample1.4.fa.gz:md5,961ae7e67991fce4a1f429d0e1eb986e",
                 "FLYE-MetaBAT2-sample1.5.fa.gz:md5,ec24425fcaad79041be4de792d91bb60",
-                "FLYE-MetaBAT2-sample1.lowDepth.fa.gz:md5,409da1bf97ca5387b94907bed417e346",
+                "FLYE-MetaBAT2-sample1.lowDepth.fa.gz:md5,b66b659fb5eecb2fb0d452dc5b3549ef",
                 "FLYE-MetaBAT2-sample1.tooShort.fa.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "FLYE-MetaBAT2-sample1.unbinned.pooled.fa.gz:md5,33f57530168211e8c27cf73075dce122",
                 "FLYE-MetaBinner-sample1.1.fa.gz:md5,1c22befd9243de46e41cd4ea7b565f63",
                 "FLYE-MetaBinner-sample1.2.fa.gz:md5,df80b153f680fd1b6e10109388fc3fd9",
                 "FLYE-MetaBinner-sample1.3.fa.gz:md5,9788612b9c7d73888e60a3c2deca5caa",
-                "FLYE-MetaBinner-sample1.metabinner.log.gz:md5,633e323b3a256982a2b5f1ef2c63ba5b",
-                "FLYE-MetaBinner-sample1.tsv.gz:md5,5f2d374294b928b37bf87de245a06d44",
-                "FLYE-MetaBinner-sample1.unbinned.fa.gz:md5,277ba10bca57e8362a5e731c158790bf",
-                "FLYE-MetaBinner-sample1.unbinned.pooled.fa.gz:md5,277ba10bca57e8362a5e731c158790bf",
-                "FLYE-COMEBin-unclassified-unrefined-sample1-bin_stats.tsv:md5,aeda455e1baae83eed8b6b228b9bbf44",
+                "FLYE-MetaBinner-sample1.tsv.gz:md5,8e9375df2d5a46d4db25dd059bbbf2ec",
+                "FLYE-MetaBinner-sample1.unbinned.fa.gz:md5,145a81f0f1a25b070ee7e0f0230e5f5e",
+                "FLYE-MetaBinner-sample1.unbinned.pooled.fa.gz:md5,145a81f0f1a25b070ee7e0f0230e5f5e",
                 "FLYE-MaxBin2-unclassified-unrefined-sample1-bin_stats.tsv:md5,d647cfbc758171dfc6497d9cd94c9033",
                 "FLYE-MetaBAT2-unclassified-unrefined-sample1-bin_stats.tsv:md5,67fe612d995565dbadc65c0f192588a2",
                 "FLYE-MetaBinner-unclassified-unrefined-sample1-bin_stats.tsv:md5,d8eb5f70c24ef5925e9edacc27c8f7a2",
                 "FLYE-SemiBin2-unclassified-unrefined-sample1-bin_stats.tsv:md5,0f2ddbc1020c65319f88dad2193f310e",
-                "seqkit_bin_summary.tsv:md5,c70a6d2f6f0f38090906996a4176eb0c",
+                "seqkit_bin_summary.tsv:md5,ebca4bc023cfe355c54b2cfa9254735a",
                 "FLYE-SemiBin2-sample1_0.fa.gz:md5,7fc9494fba4f1006965b699332e90c75",
                 "FLYE-SemiBin2-sample1_1.fa.gz:md5,65bffb3c936cc7d1f55e8a9ee6b015f6",
                 "FLYE-SemiBin2-sample1_2.fa.gz:md5,2c4125757b04d729419704300934316c",
                 "FLYE-SemiBin2-sample1_3.fa.gz:md5,7fb29066301ee915778d26c024bb834d",
                 "FLYE-SemiBin2-sample1_4.fa.gz:md5,c8e0c561bb4e164cb5934f0191887730",
-                "bin_summary.tsv:md5,9333d44974d73eac027be7b05b390b2c",
-                "contig_to_bin_map.tsv:md5,2e4385c0f5fdf8bb01a759bd3832acd9",
-                "bin_depths_summary.tsv:md5,f8dbf1b42b9decfc3721e05fbc744a62"
+                "bin_summary.tsv:md5,32777ee3b5a8e6b7c974c9fd7b929193",
+                "contig_to_bin_map.tsv:md5,19c830b908962112bfeba71c7b361044",
+                "bin_depths_summary.tsv:md5,807b5b542aa1370819a5f68201c0d6f5"
             ]
         ],
-        "timestamp": "2026-11-30T09:40:44.738598653",
+        "timestamp": "2026-11-30T10:48:17.921834715",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -258,7 +221,7 @@
     },
     "-profile longreadonly_alternatives": {
         "content": [
-            55,
+            50,
             {
                 "BIN_SUMMARY": {
                     "pandas": "1.4.3",
@@ -275,9 +238,6 @@
                 },
                 "BUSCO_UNTAR": {
                     "untar": 1.34
-                },
-                "COMEBIN_RUNCOMEBIN": {
-                    "comebin": "1.0.4"
                 },
                 "CONCAT_BUSCO_TSV": {
                     "qsv": "5.1.0"
@@ -380,7 +340,7 @@
                 }
             }
         ],
-        "timestamp": "2026-11-30T09:40:44.366303191",
+        "timestamp": "2026-11-30T10:48:17.572382765",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -568,7 +528,7 @@
             ],
             [
                 "bowtie2_pe_plot.yaml:md5,b695e6d79b3327fbbb4f651f944b9b50",
-                "busco_plot_bacteria_odb10.yaml:md5,6352dbc53409a0d12a288d9fff57e633",
+                "busco_plot_bacteria_odb10.yaml:md5,7280c3a0d993df602d749e39f6465ddc",
                 "fastp-insert-size-plot.yaml:md5,7dd77a0b131713cc4b5dbfe544f01802",
                 "fastp-seq-content-gc-plot_Read_1_After_filtering.yaml:md5,22aa2dcd4c0ecd537e525b7cf0c275c4",
                 "fastp-seq-content-gc-plot_Read_1_Before_filtering.yaml:md5,b35d3b8f931ead8f44539a017a9602ea",
@@ -602,20 +562,20 @@
                 "fastqc_sequence_length_distribution_plot.yaml:md5,3764799e1caf77f44aebc87147bccb41",
                 "fastqc_top_overrepresented_sequences_table.yaml:md5,4fc671294e1043ef42b9db5d4ec04e45",
                 "multiqc_bowtie2.yaml:md5,815daa40f1d7fe6615c314b7e27e7d22",
-                "multiqc_busco.yaml:md5,0fa2a73abb804028ff704fb50e7d6fe6",
+                "multiqc_busco.yaml:md5,c1b6f5a9e713afc4d4e6e364960706e9",
                 "multiqc_citations.yaml:md5,896b911b3983ad42e55b017cba319c3c",
                 "multiqc_fastp.yaml:md5,9a2b2bcfc13ff7b2aa582fa07eb9c751",
                 "multiqc_fastqc.yaml:md5,672d51ff24efc270d46cae52ed7f542c",
                 "multiqc_fastqc_fastqc-1.yaml:md5,4aa734c4f3c388814ec26088713dbef2",
-                "multiqc_general_stats.yaml:md5,754ce523022189abd61b63ae6cb1c67c",
+                "multiqc_general_stats.yaml:md5,310ee47d3724421fb24db3d7f71cd316",
                 "multiqc_seqkit_stats.yaml:md5,0b8f3df7b08376f6b128dd87fc954d68",
-                "multiqc_seqkit_stats_seqkit-1.yaml:md5,ec1ace58894cabde6cbc6608f4118964",
+                "multiqc_seqkit_stats_seqkit-1.yaml:md5,283c257facdfdddb6ae8c43a5a2cfbc4",
                 "porechop.yaml:md5,c3aaa3a6db61a82a65e2460b01e0ec95",
-                "seqkit-stats-seqcounts-plot.yaml:md5,677542e35feefb5284bec32e62210435",
-                "seqkit-stats-table.yaml:md5,36fb9b5d27ac19171e5423db97005e39"
+                "seqkit-stats-seqcounts-plot.yaml:md5,581811a5e0a36cdd638368ec23f0182b",
+                "seqkit-stats-table.yaml:md5,5b3632c9f10de8fdeff8ab837650e5d5"
             ]
         ],
-        "timestamp": "2026-11-30T09:40:45.054990276",
+        "timestamp": "2026-11-30T10:48:18.215624363",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -623,11 +583,11 @@
     },
     "summary-rows": {
         "content": [
-            "Bin summary: 22",
-            "BUSCO summary: 22",
-            "Bin depths summary: 22"
+            "Bin summary: 16",
+            "BUSCO summary: 16",
+            "Bin depths summary: 16"
         ],
-        "timestamp": "2026-11-30T09:40:45.512481981",
+        "timestamp": "2026-11-30T10:48:18.653151871",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"

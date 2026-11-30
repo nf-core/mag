@@ -169,13 +169,12 @@
             ],
             [
                 "MEGAHIT-group-0.contigs.fa.gz:md5,66a283ace22f29cf9edffc7032fdfe99",
-                "group-0-MEGAHIT_ALEoutput.txt:md5,71e34c61708f7e1dbd462631d4408da0",
                 "MEGAHIT-group-0-assembly_stats.tsv:md5,7a00463682d39d1053ed636da73443cb",
                 "MEGAHIT-group-0-sample1.bowtie2.log:md5,3f6b5847fd3d3fbc40abd10d2b6144be",
                 "MEGAHIT-group-0-sample2.bowtie2.log:md5,2fa82399d7298db3ed8781376beb988c"
             ]
         ],
-        "timestamp": "2026-11-30T09:36:26.25916099",
+        "timestamp": "2026-11-30T11:18:10.210638013",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -238,13 +237,12 @@
                 "MEGAHIT-MetaBAT2-prokarya-unrefined-group-0-bin_stats.tsv:md5,382182967c6be54e3f6c60d4030cbc65",
                 "checkm2_summary.tsv:md5,28e77a0d4e524da69eec4b7295953574",
                 "seqkit_bin_summary.tsv:md5,4018a2f8d7f087be5501f3bf73d0a4e2",
-                "tiara_summary.tsv:md5,8d709d0016e9bb2a98a9a0e2e11d016f",
                 "bin_summary.tsv:md5,2f3723702500cad1ed530ef6b7a41a7b",
                 "contig_to_bin_map.tsv:md5,a96479aca7c017035a6f5ad827fa1e28",
                 "bin_depths_summary.tsv:md5,d0657ca73c7082a92df6054497819ab6"
             ]
         ],
-        "timestamp": "2026-11-30T09:36:26.47299072",
+        "timestamp": "2026-11-30T10:27:02.497607188",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"

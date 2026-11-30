@@ -523,12 +523,11 @@
                 "MEGAHIT-MetaBAT2-prokarya-unrefined-sample2-bin_stats.tsv:md5,9131d79b06b72341d4448cb041eb137b",
                 "checkm_summary.tsv:md5,816c0a914fc066895535434762ab0d8e",
                 "seqkit_bin_summary.tsv:md5,284ecd17caa193ce7350c25444b50301",
-                "tiara_summary.tsv:md5,4c716b9f3d04765301e273d9cde8fdf2",
                 "contig_to_bin_map.tsv:md5,c7e0b3374e837520f7954d4d99382521",
                 "bin_depths_summary.tsv:md5,7999fb3db584b2232fee655bc07c3ac0"
             ]
         ],
-        "timestamp": "2026-11-30T09:38:58.210291558",
+        "timestamp": "2026-11-30T10:29:40.433555236",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -672,27 +671,6 @@
                 "Taxonomy/Tiara/log_MEGAHIT-sample2.tiara.txt"
             ],
             [
-                "MEGAHIT-MaxBin2-sample1-bins.ORF2LCA.txt:md5,e3ad68d9eefd845462dbb067ce24d067",
-                "MEGAHIT-MaxBin2-sample1-bins.bin2classification.txt:md5,baf761f3356be7388c2968ef5733cb96",
-                "MEGAHIT-MaxBin2-sample1-bins.concatenated.alignment.diamond:md5,85cbd9977769f0e2744122eeaf6cdca2",
-                "MEGAHIT-MaxBin2-sample1-bins.concatenated.predicted_proteins.faa:md5,4217e573cff461d0ccd53367d4d6acb2",
-                "MEGAHIT-MaxBin2-sample1-bins.concatenated.predicted_proteins.gff:md5,2500e0014e680fefcb711346bc190a7a",
-                "MEGAHIT-MaxBin2-sample1-bins_bin2classification.names.txt:md5,4e2eb8454a51bbf59ed128533165cf82",
-                "MEGAHIT-MaxBin2-sample1-bins_summary.txt:md5,75f906390075fd267ab167455d9d3d79",
-                "MEGAHIT-MetaBAT2-sample1-bins.ORF2LCA.txt:md5,0738ec477b2c2741600545a945c1374d",
-                "MEGAHIT-MetaBAT2-sample1-bins.bin2classification.txt:md5,2f5a27ee0123988f8e5ba60ada7a5048",
-                "MEGAHIT-MetaBAT2-sample1-bins.concatenated.alignment.diamond:md5,f6229f01e37ef93264f81a332a5fe0bf",
-                "MEGAHIT-MetaBAT2-sample1-bins.concatenated.predicted_proteins.faa:md5,e256e3e28f8e7bdf3c553507f580ee9e",
-                "MEGAHIT-MetaBAT2-sample1-bins.concatenated.predicted_proteins.gff:md5,c8b54a5f49d1c77cdd40a4c4c19d69a9",
-                "MEGAHIT-MetaBAT2-sample1-bins_bin2classification.names.txt:md5,fc96b4a2b71494146e54a50e0562e458",
-                "MEGAHIT-MetaBAT2-sample1-bins_summary.txt:md5,1bbdd92a5ce98d0b34ed08fc37209c4f",
-                "MEGAHIT-MetaBAT2-sample2-bins.ORF2LCA.txt:md5,89bc6fa94f3139cc7344060a185b203f",
-                "MEGAHIT-MetaBAT2-sample2-bins.bin2classification.txt:md5,9d504719b0c3c3b06f6251a5940f86c8",
-                "MEGAHIT-MetaBAT2-sample2-bins.concatenated.alignment.diamond:md5,a89afbed763cd20513af69e1c5996486",
-                "MEGAHIT-MetaBAT2-sample2-bins.concatenated.predicted_proteins.faa:md5,0fc1807544c29ef7e4c4a3fb4c7f7db2",
-                "MEGAHIT-MetaBAT2-sample2-bins.concatenated.predicted_proteins.gff:md5,61e4144faec4fabf75dd917eac21f564",
-                "MEGAHIT-MetaBAT2-sample2-bins_bin2classification.names.txt:md5,6af013b13fefa9a8a06fb56a44c9c21a",
-                "MEGAHIT-MetaBAT2-sample2-bins_summary.txt:md5,18aec1ecc7dbfef575217948fb5b3f16",
                 "bat_summary.tsv:md5,18db23998bfc487f6415822863a2619c",
                 "all-all-all-all-all_bins.bac120.msa.fasta.gz:md5,669e80bfcbf1bca46322607441bbda94",
                 "all-all-all-all-all_bins.bac120.user_msa.fasta.gz:md5,bd3b963fa162a8c550efc1b4c6fbc875",
@@ -703,14 +681,10 @@
                 "all-all-all-all-all_bins.bac120.markers_summary.tsv:md5,e911e354fd0c935bc22eb48171dbda39",
                 "all-all-all-all-all_bins.failed_genomes.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "all-all-all-all-all_bins.translation_table_summary.tsv:md5,89e74b70d6d2aa36e1019e185e237cbc",
-                "gtdbtk_summary.tsv:md5,b43c0dee7816366f2dc6129b23c3c4ff",
-                "MEGAHIT-sample1.tiara.txt:md5,5a70e42801b0764fccebfe91bc0a8862",
-                "MEGAHIT-sample2.tiara.txt:md5,6a7206b017ac57f8400674c9fd3716ac",
-                "log_MEGAHIT-sample1.tiara.txt:md5,fc8164afd2dabdcf43bc46afd18a3470",
-                "log_MEGAHIT-sample2.tiara.txt:md5,fff7129586c58a603106995f352b27a5"
+                "gtdbtk_summary.tsv:md5,b43c0dee7816366f2dc6129b23c3c4ff"
             ]
         ],
-        "timestamp": "2026-11-30T09:39:00.772477172",
+        "timestamp": "2026-11-30T10:29:40.821944063",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -1096,7 +1070,7 @@
                 "seqkit-stats-table.yaml:md5,9470be26965a2a272b92798557cc226e"
             ]
         ],
-        "timestamp": "2026-11-30T09:38:58.840076865",
+        "timestamp": "2026-11-30T11:00:41.461317955",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -1117,13 +1091,11 @@
                 "Ancient_DNA/variant_calling/freebayes/MEGAHIT-sample2.vcf.gz"
             ],
             [
-                "MEGAHIT-sample1_pydamage_filtered_results.csv:md5,067ab3ce0c5b1c61365264bb05dd6461",
-                "MEGAHIT-sample2_pydamage_filtered_results.csv:md5,84087cd5d8ea9b99130866f9ee1fa167",
                 "MEGAHIT-sample1.fa:md5,fb6185db3eb73d03b8681c4d6406b74e",
                 "MEGAHIT-sample2.fa:md5,8e91ab2d982ed5470aa64dc20f13965c"
             ]
         ],
-        "timestamp": "2026-11-30T09:38:56.717112284",
+        "timestamp": "2026-11-30T10:29:40.068516665",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
