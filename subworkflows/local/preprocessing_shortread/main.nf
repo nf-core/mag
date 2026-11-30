@@ -208,7 +208,8 @@ workflow SHORTREAD_PREPROCESSING {
             skip_cat: true
         }
 
-    CAT_FASTQ(ch_short_reads_forcat.cat.map { meta, reads -> [meta, reads.flatten()] })
+    // Sort runs by file name, so they are concatenated in the same order in every execution
+    CAT_FASTQ(ch_short_reads_forcat.cat.map { meta, reads -> [meta, reads.toSorted { files -> [files].flatten()[0].getName() }.flatten()] })
     ch_versions = ch_versions.mix(CAT_FASTQ.out.versions)
 
 
