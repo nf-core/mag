@@ -41,12 +41,13 @@
         "content": [
             "Flye: true",
             "NanoLyse: true",
+            "MetaBinner: true",
             "BUSCO: true"
         ],
-        "timestamp": "2026-04-22T16:49:16.048959838",
+        "timestamp": "2026-11-30T12:06:58.872554467",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
+            "nextflow": "26.10.6"
         }
     },
     "assembly": {
@@ -211,9 +212,9 @@
             "MaxBin2 produced unbinned/discarded output: true",
             "MetaBAT2 produced classified or unclassified output: true",
             "Bin summary non-empty: true",
-            "Bin summary row count matches bins: false"
+            "Bin summary row count matches bins: true"
         ],
-        "timestamp": "2026-11-30T09:40:47.083272136",
+        "timestamp": "2026-11-30T12:06:58.82221515",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
