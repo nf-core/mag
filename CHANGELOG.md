@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Fixed`
 
+- [#1143](https://github.com/nf-core/mag/pull/1143) - Concatenate the runs of a sample in a fixed order (by file name); they were concatenated in channel arrival order, which could change the assembly between executions (by @dialvarezs)
+- [#1143](https://github.com/nf-core/mag/pull/1143) - Sort the MetaBinner contig membership table, whose row order varied between executions (by @dialvarezs)
 - [#1136](https://github.com/nf-core/mag/pull/1136) - `--save_clipped_reads` now also saves paired-end AdapterRemoval reads, which were never published due to a mismatched file pattern (by @dialvarezs)
 - [#1136](https://github.com/nf-core/mag/pull/1136) - `--save_lambdaremoved_reads` now saves NanoLyse-filtered reads, which were never published due to a mismatched file pattern (by @dialvarezs)
 - [#1136](https://github.com/nf-core/mag/pull/1136) - `--save_assembly_mapped_reads` now saves long-read assembly mappings under `Assembly/<assembler>/QC/<id>/` instead of `Assembly/null/QC/<reads_id>/` (by @dialvarezs)
