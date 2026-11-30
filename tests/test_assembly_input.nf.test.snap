@@ -479,7 +479,7 @@
                 "GUNC.progenomes_2.1.maxCSS_level.tsv:md5,a811683f00e7a610e28d42f17c72e373",
                 "MEGAHIT-DASTool-unclassified-dastool_refined-sample1-bin_stats.tsv:md5,071c060a7cb0368dcd0bc8e0ff5af29a",
                 "SPAdes-DASTool-unclassified-dastool_refined-sample2-bin_stats.tsv:md5,0282fd3bb485c31832c673f4c1a37e85",
-                "checkm2_summary.tsv:md5,ce475fc061246db6e347e0d75e6c24bc",
+                "checkm2_summary.tsv:md5,3d80ac373037d9bc5b584b81084f63e8",
                 "gunc_summary.tsv:md5,bf226776b240ed8b1d0625531507151d",
                 "seqkit_bin_summary.tsv:md5,3f0f463157ea475286b5e70e5b6b92a6",
                 "bin_summary.tsv:md5,c986adab3884322127c06c790cc0dada",
@@ -487,7 +487,7 @@
                 "bin_depths_summary.tsv:md5,4428ab892e0c607f8060cdfe80825429"
             ]
         ],
-        "timestamp": "2026-11-30T09:46:32.049737451",
+        "timestamp": "2026-11-30T14:29:30.71017457",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"

@@ -105,6 +105,9 @@ workflow BIN_QC {
         ch_busco_summaries = BUSCO_BUSCO.out.batch_summary
             .map { _meta, summary -> [[id: 'busco'], summary] }
             .groupTuple()
+            .map { meta, summaries ->
+                [meta, summaries.toSorted { a, b -> a.getBaseName() <=> b.getBaseName() }]
+            }
         ch_multiqc_files = ch_multiqc_files.mix(
             BUSCO_BUSCO.out.short_summaries_txt.map { _meta, summary -> summary }.flatten()
         )
@@ -189,6 +192,9 @@ workflow BIN_QC {
         ch_checkm2_summaries = CHECKM2_PREDICT.out.checkm2_tsv
             .map { _meta, summary -> [[id: 'checkm2'], summary] }
             .groupTuple()
+            .map { meta, summaries ->
+                [meta, summaries.toSorted { a, b -> a.getBaseName() <=> b.getBaseName() }]
+            }
         ch_multiqc_files = ch_multiqc_files.mix(
             CHECKM2_PREDICT.out.checkm2_tsv.map { _meta, summary -> summary }.flatten()
         )
