@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
+- [#1143](https://github.com/nf-core/mag/pull/1143) - Replaced the test data with a synthetic metagenome of four bacteria, a eukaryote, a phage and ancient DNA reads (`test_data/v6` in nf-core/test-datasets), and moved Binette from `test_assembly_input` to `test_hybrid` (by @dialvarezs)
 - [#1142](https://github.com/nf-core/mag/pull/1142) - Replaced QUAST with SeqKit `stats` for assembly and bin statistics. Parameter `--skip_quast` was removed, and `bin_summary.tsv` now has only the `# contigs`, `Total length`, `Largest contig`, `GC (%)`, `N50`, `N90` and `L50` columns. BIgMAG metrics based on length thresholds, `auN`, `L90` and `# N's per 100 kbp` are no longer available (by @dialvarezs)
 - [#1136](https://github.com/nf-core/mag/pull/1136) - Migrated output publishing from `publishDir` to workflow outputs; output directory structure is unchanged (by @dialvarezs)
 - [#1104](https://github.com/nf-core/mag/pull/1104) - Updated to nf-core 4.1.0 template (by @dialvarezs)
@@ -28,6 +29,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Fixed`
 
+- [#1143](https://github.com/nf-core/mag/pull/1143) - Concatenate the runs of a sample in a fixed order (by file name); they were concatenated in channel arrival order, which could change the assembly between executions (by @dialvarezs)
+- [#1143](https://github.com/nf-core/mag/pull/1143) - Sort the MetaBinner contig membership table, whose row order varied between executions (by @dialvarezs)
+- [#1143](https://github.com/nf-core/mag/pull/1143) - Sort the per-bin BUSCO and CheckM2 summaries by file name before concatenating them, as CheckM already did; their row order varied between executions (by @dialvarezs)
 - [#1136](https://github.com/nf-core/mag/pull/1136) - `--save_clipped_reads` now also saves paired-end AdapterRemoval reads, which were never published due to a mismatched file pattern (by @dialvarezs)
 - [#1136](https://github.com/nf-core/mag/pull/1136) - `--save_lambdaremoved_reads` now saves NanoLyse-filtered reads, which were never published due to a mismatched file pattern (by @dialvarezs)
 - [#1136](https://github.com/nf-core/mag/pull/1136) - `--save_assembly_mapped_reads` now saves long-read assembly mappings under `Assembly/<assembler>/QC/<id>/` instead of `Assembly/null/QC/<reads_id>/` (by @dialvarezs)
