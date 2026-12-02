@@ -112,21 +112,8 @@ top_modules:
   - "bakta"
   - "gtdbtk"
 
-custom_data:
-  host_removal:
-    file_format: "tsv"
-    section_name: "Bowtie 2: host read removal"
-    description: "Reads are mapped against the host reference sequence. Only reads that do not align (concordantly) are kept for further analysis."
-    plot_type: "bargraph"
-    pconfig:
-      id: "host_removal_bargraph"
-      title: "Bowtie 2: reads mapped against host reference"
-      ylab: "# Reads"
-
 ## Sample name cleaning
 sp:
-  host_removal:
-    fn: "host_removal_metrics.tsv"
   adapterremoval:
     fn: "*_ar2.settings"
   filtlong:
