@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
-- [#1144](https://github.com/nf-core/mag/pull/1144) - Run SemiBin2 and COMEBin on a GPU with the `gpu` profile, e.g. `-profile docker,gpu` (by @dialvarezs)
+- [#1145](https://github.com/nf-core/mag/pull/1145) - Run SemiBin2 and COMEBin on a GPU with the `gpu` profile, e.g. `-profile docker,gpu` (by @dialvarezs)
 - [#1138](https://github.com/nf-core/mag/pull/1138) - Add bin refinement with [Binette](https://github.com/genotoul-bioinfo/Binette) (`--refine_bins_binette`), which can run alongside or instead of DAS Tool (by @JeanMainguy)
 - [#1138](https://github.com/nf-core/mag/pull/1138) - Add a `binner` column to `bin_summary.tsv`, giving the binner or refinement tool that produced each bin (by @JeanMainguy)
 - [#1051](https://github.com/nf-core/mag/pull/1051) - Add DeepMAsED assembly error detection to the MAG workflow as two sequential steps (`features` and `predict`) for short-read assemblies (by @SkyLexS).
@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
-- [#1144](https://github.com/nf-core/mag/pull/1144) - COMEBin now saves its embeddings as NumPy arrays (`embeddings.npy`, `covembeddings.npy`) instead of TSV files, plus `embedding_ids.txt` with the contig names in row order (by @dialvarezs)
+- [#1145](https://github.com/nf-core/mag/pull/1145) - COMEBin now saves its embeddings as NumPy arrays (`embeddings.npy`, `covembeddings.npy`) instead of TSV files, plus `embedding_ids.txt` with the contig names in row order (by @dialvarezs)
 - [#1143](https://github.com/nf-core/mag/pull/1143) - Replaced the test data with a synthetic metagenome of four bacteria, a eukaryote, a phage and ancient DNA reads (`test_data/v6` in nf-core/test-datasets), and moved Binette from `test_assembly_input` to `test_hybrid` (by @dialvarezs)
 - [#1142](https://github.com/nf-core/mag/pull/1142) - Replaced QUAST with SeqKit `stats` for assembly and bin statistics. Parameter `--skip_quast` was removed, and `bin_summary.tsv` now has only the `# contigs`, `Total length`, `Largest contig`, `GC (%)`, `N50`, `N90` and `L50` columns. BIgMAG metrics based on length thresholds, `auN`, `L90` and `# N's per 100 kbp` are no longer available (by @dialvarezs)
 - [#1136](https://github.com/nf-core/mag/pull/1136) - Migrated output publishing from `publishDir` to workflow outputs; output directory structure is unchanged (by @dialvarezs)
