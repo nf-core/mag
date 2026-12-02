@@ -325,6 +325,8 @@ If `-profile` is not specified, the pipeline will run locally and expect all sof
   - A generic configuration profile to enable [Wave](https://seqera.io/wave/) containers. Use together with one of the above (requires Nextflow `24.03.0-edge` or later).
 - `conda`
   - A generic configuration profile to be used with [Conda](https://conda.io/docs/). Please only use Conda as a last resort i.e. when it's not possible to run the pipeline with Docker, Singularity, Podman, Shifter, Charliecloud, or Apptainer.
+- `gpu`
+  - Runs SemiBin2 and COMEBin on a GPU, using CUDA-enabled containers or Conda environments. Combine it with a software profile, for example `-profile docker,gpu`. Docker, Singularity and Apptainer receive the flags that expose the host GPUs.
 
 ### `-resume`
 
