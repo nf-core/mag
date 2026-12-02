@@ -28,7 +28,7 @@ input:
   - ch_fasta:
       type: file
       description: |
-        Input genome fasta file used by Deacon. Meta must match the meta of ch_reads.
+        Input genome fasta file, or a pre-built Deacon index ending in `.idx`, used by Deacon. Meta must match the meta of ch_reads.
         Structure: [ val(meta), [ path(fasta) ] ]
   - ch_reference:
       type: directory

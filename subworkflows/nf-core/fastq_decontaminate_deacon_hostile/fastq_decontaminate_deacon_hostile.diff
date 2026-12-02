@@ -1,0 +1,19 @@
+Changes in component 'nf-core/fastq_decontaminate_deacon_hostile'
+Changes in 'fastq_decontaminate_deacon_hostile/meta.yml':
+--- subworkflows/nf-core/fastq_decontaminate_deacon_hostile/meta.yml
++++ subworkflows/nf-core/fastq_decontaminate_deacon_hostile/meta.yml
+@@ -28,7 +28,7 @@
+   - ch_fasta:
+       type: file
+       description: |
+-        Input genome fasta file used by Deacon. Meta must match the meta of ch_reads.
++        Input genome fasta file, or a pre-built Deacon index ending in `.idx`, used by Deacon. Meta must match the meta of ch_reads.
+         Structure: [ val(meta), [ path(fasta) ] ]
+   - ch_reference:
+       type: directory
+
+'subworkflows/nf-core/fastq_decontaminate_deacon_hostile/main.nf' is unchanged
+'subworkflows/nf-core/fastq_decontaminate_deacon_hostile/tests/nextflow.config' is unchanged
+'subworkflows/nf-core/fastq_decontaminate_deacon_hostile/tests/main.nf.test' is unchanged
+'subworkflows/nf-core/fastq_decontaminate_deacon_hostile/tests/main.nf.test.snap' is unchanged
+************************************************************
