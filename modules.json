@@ -51,6 +51,11 @@
                         "git_sha": "37067b1a7b2fbac52c87b937556cd4df3f31c2e4",
                         "installed_by": ["modules"]
                     },
+                    "bowtie2/build": {
+                        "branch": "master",
+                        "git_sha": "796f2973ba567710522580d4d8e4ab18ce8a08cc",
+                        "installed_by": ["modules"]
+                    },
                     "busco/busco": {
                         "branch": "master",
                         "git_sha": "3927a974459b80b8e24d73e00da029e8c7335c4d",
