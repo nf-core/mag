@@ -1,0 +1,37 @@
+Changes in component 'nf-core/hostile/clean'
+'modules/nf-core/hostile/clean/environment.yml' is unchanged
+Changes in 'hostile/clean/meta.yml':
+--- modules/nf-core/hostile/clean/meta.yml
++++ modules/nf-core/hostile/clean/meta.yml
+@@ -36,6 +36,8 @@
+         type: directory
+         description: |
+           Directory containing index file(s) corresponding to the preferred aligner (bowtie2 short reads or minimap for long reads).
++          Alternatively, a single minimap2 index or FASTA file, with reference_name set to its file name.
++          Within a directory, reference_name can also be a path to a Bowtie2 index prefix, e.g. `bowtie2/genome`.
+           Note that single end data is assumed to be long reads. If you have single-end short read you must supply both the BowTie2
+           indices AND explicitly specify `--aligner bowtie2`
+         ontologies:
+
+Changes in 'hostile/clean/main.nf':
+--- modules/nf-core/hostile/clean/main.nf
++++ modules/nf-core/hostile/clean/main.nf
+@@ -28,7 +28,12 @@
+     def sorted_reads = meta.single_end ? [reads].flatten() : reads.sort { read -> read.name }
+     def reads_cmd    = meta.single_end ? "--fastq1 ${sorted_reads[0]}" : "--fastq1 ${sorted_reads[0]} --fastq2 ${sorted_reads[1]}"
+     """
+-    export HOSTILE_CACHE_DIR=${reference_dir}
++    ## A directory is used as the Hostile cache; a single index file (e.g. a minimap2 .mmi) is passed by path in reference_name
++    if [ -d ${reference_dir} ]; then
++        export HOSTILE_CACHE_DIR=${reference_dir}
++    else
++        export HOSTILE_CACHE_DIR=\$PWD/hostile_cache
++    fi
+ 
+     ## Reorder the reads for reproducibility
+     ## Set offline as we never want this process to auto-download reference files as required input channel
+
+'modules/nf-core/hostile/clean/tests/nextflow.config' is unchanged
+'modules/nf-core/hostile/clean/tests/main.nf.test.snap' is unchanged
+'modules/nf-core/hostile/clean/tests/main.nf.test' is unchanged
+************************************************************

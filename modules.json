@@ -259,7 +259,8 @@
                     "hostile/clean": {
                         "branch": "master",
                         "git_sha": "967d4d52c6215df235c4445ad865084204eb2d8e",
-                        "installed_by": ["fastq_fetch_clean_hostile"]
+                        "installed_by": ["fastq_fetch_clean_hostile"],
+                        "patch": "modules/nf-core/hostile/clean/hostile-clean.diff"
                     },
                     "hostile/fetch": {
                         "branch": "master",
