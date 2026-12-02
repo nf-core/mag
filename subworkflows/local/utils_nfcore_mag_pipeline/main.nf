@@ -322,6 +322,12 @@ def validateInputParameters(hybrid) {
     if ([params.host_fasta, params.host_genome, params.host_deacon_index, params.hostile_index].count { ref -> ref } > 1) {
         error('[nf-core/mag] ERROR: More than one host reference is specified to remove host contamination! Invalid combination, please specify only one of --host_fasta, --host_genome, --host_deacon_index or --hostile_index.')
     }
+    if (params.host_deacon_index && params.host_removal_tool != 'deacon') {
+        error('[nf-core/mag] ERROR: --host_deacon_index requires --host_removal_tool deacon.')
+    }
+    if (params.hostile_index && params.host_removal_tool != 'hostile') {
+        error('[nf-core/mag] ERROR: --hostile_index requires --host_removal_tool hostile.')
+    }
     if (params.hostile_reference_dir && !params.hostile_index) {
         error('[nf-core/mag] ERROR: --hostile_reference_dir requires --hostile_index to name the index inside the directory.')
     }
@@ -500,9 +506,10 @@ def toolCitationText() {
     ].findAll { tool -> tool != '' }
     def text_shortread_qc = "Short read preprocessing was performed with ${shortread_qc_tools.join(', ')}."
 
+    def host_removal = params.host_fasta || params.host_genome || params.host_deacon_index || params.hostile_index
     def text_host_removal = [
-        params.hostile_index ? "Host reads were removed with Hostile (Constantinides et al. 2023)." : "",
-        (params.host_fasta || params.host_genome || params.host_deacon_index) ? "Host reads were removed with Deacon (Constantinides et al. 2025)." : "",
+        host_removal && params.host_removal_tool == 'hostile' ? "Host reads were removed with Hostile (Constantinides et al. 2023)." : "",
+        host_removal && params.host_removal_tool == 'deacon' ? "Host reads were removed with Deacon (Constantinides et al. 2025)." : "",
         !params.keep_phix ? "PhiX reads were removed from short reads with Deacon (Constantinides et al. 2025)." : "",
     ]
 
@@ -631,10 +638,11 @@ def toolBibliographyText() {
             references << "<li>Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics, 30(15), 2114-2120. doi: 10.1093/bioinformatics/btu170</li>"
         }
     }
-    if (params.host_fasta || params.host_genome || params.host_deacon_index || !params.keep_phix) {
+    def host_removal = params.host_fasta || params.host_genome || params.host_deacon_index || params.hostile_index
+    if ((host_removal && params.host_removal_tool == 'deacon') || !params.keep_phix) {
         references << "<li>Constantinides, B., Lees, J., & Crook, D. W. (2025). Deacon: fast sequence filtering and contaminant depletion. bioRxiv. doi: 10.1101/2025.06.09.658732</li>"
     }
-    if (params.hostile_index) {
+    if (host_removal && params.host_removal_tool == 'hostile') {
         references << "<li>Constantinides, B., Hunt, M., & Crook, D. W. (2023). Hostile: accurate decontamination of microbial host sequences. Bioinformatics, 39(12), btad728. doi: 10.1093/bioinformatics/btad728</li>"
     }
     if (!params.skip_binning || params.ancient_dna || params.run_ale || params.run_deepmased) {

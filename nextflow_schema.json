@@ -334,29 +334,36 @@
                     "pattern": "^[ATGCRYKMSWBDHVN]*$",
                     "description": "Reverse read adapter to be trimmed by AdapterRemoval for paired end data."
                 },
+                "host_removal_tool": {
+                    "type": "string",
+                    "default": "deacon",
+                    "enum": ["deacon", "hostile"],
+                    "description": "Tool used to remove host reads.",
+                    "help_text": "Deacon matches reads to the host by minimizers and also removes PhiX from short reads in the same pass. Hostile aligns reads to the host with Bowtie2 (short reads) or minimap2 (long reads); PhiX is then removed with Deacon in a separate step. With `--host_fasta` or `--host_genome`, the index for the selected tool is built by the pipeline."
+                },
                 "host_genome": {
                     "type": "string",
-                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_deacon_index` and `--hostile_index`. Host reads are removed with Deacon, using an index built from the iGenomes FASTA file.",
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_deacon_index` and `--hostile_index`. Host reads are removed with the tool set by `--host_removal_tool`, using an index built from the iGenomes FASTA file.",
                     "description": "Name of iGenomes reference for host contamination removal."
                 },
                 "host_fasta": {
                     "type": "string",
                     "description": "Fasta reference file for host contamination removal.",
-                    "help_text": "This parameter is mutually exclusive with `--host_genome`, `--host_deacon_index` and `--hostile_index`. The reference can be masked. Host reads are removed with Deacon, using an index built from this file.",
+                    "help_text": "This parameter is mutually exclusive with `--host_genome`, `--host_deacon_index` and `--hostile_index`. The reference can be masked. Host reads are removed with the tool set by `--host_removal_tool`, using an index built from this file.",
                     "format": "file-path",
                     "exists": true
                 },
                 "host_deacon_index": {
                     "type": "string",
-                    "description": "Pre-built Deacon index for host contamination removal.",
+                    "description": "Pre-built Deacon index for host contamination removal. Requires `--host_removal_tool deacon`.",
                     "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--hostile_index`. Use it to supply a pre-built index such as `panhuman-1.k31w15.idx` from https://github.com/bede/deacon. To combine it with PhiX removal, the index must use the default minimizer parameters of `deacon index build` (k=31, w=15).",
                     "format": "file-path",
                     "exists": true
                 },
                 "hostile_index": {
                     "type": "string",
-                    "description": "Name of a Hostile index for host contamination removal, e.g. `human-t2t-hla`.",
-                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--host_deacon_index`. Host reads are removed with Hostile instead of Deacon. The index is downloaded with `hostile index fetch` unless `--hostile_reference_dir` is set. PhiX reads are still removed with Deacon in a separate step. See https://github.com/bede/hostile for the available indexes."
+                    "description": "Name of a standard Hostile index for host contamination removal, e.g. `human-t2t-hla`. Requires `--host_removal_tool hostile`.",
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--host_deacon_index`. The index is downloaded with `hostile index fetch` unless `--hostile_reference_dir` is set. PhiX reads are still removed with Deacon in a separate step. See https://github.com/bede/hostile for the available indexes."
                 },
                 "hostile_reference_dir": {
                     "type": "string",

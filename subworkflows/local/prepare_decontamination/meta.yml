@@ -11,6 +11,8 @@ components:
   - deacon/index
   - deacon/indexunion
   - hostile/fetch
+  - bowtie2/build
+  - minimap2/index
 input:
   - ch_short_reads:
       description: Raw short reads, used to index PhiX only when short reads are present
@@ -21,6 +23,16 @@ input:
         - reads:
             type: file
             description: Short-read FASTQ files
+            pattern: "*.{fastq,fq}.gz"
+  - ch_long_reads:
+      description: Raw long reads, used to build the Hostile minimap2 index only when long reads are present
+      structure:
+        - meta:
+            type: map
+            description: Metadata map
+        - reads:
+            type: file
+            description: Long-read FASTQ files
             pattern: "*.{fastq,fq}.gz"
   - val_host_tool:
       type: val
@@ -37,9 +49,12 @@ output:
       type: file
       description: Deacon host index for long reads
       pattern: "*.idx"
-  - hostile_reference:
+  - shortread_hostile_reference:
       type: directory
-      description: Hostile index name and directory containing the index
+      description: Hostile index name (or Bowtie2 index prefix path) and the directory containing it, for short reads
+  - longread_hostile_reference:
+      type: directory
+      description: Hostile index name (or minimap2 index file name) and the directory or file containing it, for long reads
 authors:
   - "@dialvarezs"
 maintainers:

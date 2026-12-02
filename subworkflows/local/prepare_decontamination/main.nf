@@ -2,20 +2,24 @@
 // Prepare Deacon indexes and Hostile references for host and PhiX read removal
 //
 
-include { DEACON_INDEX      } from '../../../modules/nf-core/deacon/index/main'
-include { DEACON_INDEXUNION } from '../../../modules/nf-core/deacon/indexunion/main'
-include { HOSTILE_FETCH     } from '../../../modules/nf-core/hostile/fetch/main'
+include { DEACON_INDEX                             } from '../../../modules/nf-core/deacon/index/main'
+include { DEACON_INDEXUNION                        } from '../../../modules/nf-core/deacon/indexunion/main'
+include { HOSTILE_FETCH                            } from '../../../modules/nf-core/hostile/fetch/main'
+include { BOWTIE2_BUILD as BOWTIE2_HOSTILE_BUILD   } from '../../../modules/nf-core/bowtie2/build/main'
+include { MINIMAP2_INDEX as MINIMAP2_HOSTILE_INDEX } from '../../../modules/nf-core/minimap2/index/main'
 
 workflow PREPARE_DECONTAMINATION {
     take:
     ch_short_reads  // [val(meta), [path(fastq1), path(fastq2)]]
+    ch_long_reads   // [val(meta), path(fastq)]
     val_host_tool   // val(string): 'deacon', 'hostile' or null
     val_remove_phix // val(boolean)
 
     main:
+    def host_fasta = params.host_genome ? file(params.genomes[params.host_genome].fasta, checkIfExists: true) : params.host_fasta
+
     ch_fasta_for_deacon = channel.empty()
-    if (val_host_tool == 'deacon' && !params.host_deacon_index) {
-        def host_fasta = params.host_genome ? file(params.genomes[params.host_genome].fasta, checkIfExists: true) : params.host_fasta
+    if (val_host_tool == 'deacon' && host_fasta) {
         ch_fasta_for_deacon = ch_fasta_for_deacon.mix(channel.of([[id: 'host'], host_fasta]))
     }
     if (val_remove_phix) {
@@ -51,19 +55,37 @@ workflow PREPARE_DECONTAMINATION {
         ch_shortread_deacon_index = ch_deacon_index.phix.first()
     }
 
-    if (val_host_tool == 'hostile' && params.hostile_reference_dir) {
-        ch_hostile_reference = channel.value([params.hostile_index, params.hostile_reference_dir])
+    // Hostile references are [index name or path, directory or file], as expected by HOSTILE_CLEAN
+    if (val_host_tool == 'hostile' && params.hostile_index) {
+        if (params.hostile_reference_dir) {
+            ch_shortread_hostile_reference = channel.value([params.hostile_index, params.hostile_reference_dir])
+        }
+        else {
+            HOSTILE_FETCH(params.hostile_index)
+            ch_shortread_hostile_reference = HOSTILE_FETCH.out.reference.first()
+        }
+        ch_longread_hostile_reference = ch_shortread_hostile_reference
     }
     else if (val_host_tool == 'hostile') {
-        HOSTILE_FETCH(params.hostile_index)
-        ch_hostile_reference = HOSTILE_FETCH.out.reference.first()
+        // only build the index for the read types that are present
+        BOWTIE2_HOSTILE_BUILD(ch_short_reads.first().map { _meta, _reads -> [[id: 'host'], host_fasta] })
+        ch_shortread_hostile_reference = BOWTIE2_HOSTILE_BUILD.out.index
+            .map { _meta, index_dir -> ["bowtie2/${host_fasta.baseName}", index_dir] }
+            .first()
+
+        MINIMAP2_HOSTILE_INDEX(ch_long_reads.first().map { _meta, _reads -> [[id: 'host'], host_fasta] })
+        ch_longread_hostile_reference = MINIMAP2_HOSTILE_INDEX.out.index
+            .map { _meta, index -> [index.name, index] }
+            .first()
     }
     else {
-        ch_hostile_reference = channel.empty()
+        ch_shortread_hostile_reference = channel.empty()
+        ch_longread_hostile_reference = channel.empty()
     }
 
     emit:
-    shortread_deacon_index = ch_shortread_deacon_index // [val(meta), path(index)]
-    longread_deacon_index  = ch_host_deacon_index      // [val(meta), path(index)]
-    hostile_reference      = ch_hostile_reference      // [val(index_name), path(reference_dir)]
+    shortread_deacon_index      = ch_shortread_deacon_index      // [val(meta), path(index)]
+    longread_deacon_index       = ch_host_deacon_index           // [val(meta), path(index)]
+    shortread_hostile_reference = ch_shortread_hostile_reference // [val(index_name), path(reference)]
+    longread_hostile_reference  = ch_longread_hostile_reference  // [val(index_name), path(reference)]
 }

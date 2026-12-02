@@ -70,6 +70,7 @@ params {
     save_lambdaremoved_reads: Boolean
 
     // Decontamination options
+    host_removal_tool: String = 'deacon'
     host_fasta: Path?
     host_genome: String?
     host_deacon_index: Path?

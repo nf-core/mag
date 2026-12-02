@@ -88,15 +88,13 @@ workflow MAG {
     ////////////////////////////////////////////////////
 
     // Host and PhiX removal references; preprocessing is skipped with --assembly_input
-    def host_removal_tool = params.assembly_input
-        ? null
-        : params.hostile_index
-            ? 'hostile'
-            : (params.host_fasta || params.host_genome || params.host_deacon_index) ? 'deacon' : null
+    def remove_host = params.host_fasta || params.host_genome || params.host_deacon_index || params.hostile_index
+    def host_removal_tool = remove_host && !params.assembly_input ? params.host_removal_tool : null
     def remove_phix = !params.keep_phix && !params.skip_shortread_qc && !params.assembly_input
 
     PREPARE_DECONTAMINATION(
         ch_raw_short_reads,
+        ch_raw_long_reads,
         host_removal_tool,
         remove_phix,
     )
@@ -143,7 +141,7 @@ workflow MAG {
     SHORTREAD_PREPROCESSING(
         ch_raw_short_reads,
         PREPARE_DECONTAMINATION.out.shortread_deacon_index,
-        PREPARE_DECONTAMINATION.out.hostile_reference,
+        PREPARE_DECONTAMINATION.out.shortread_hostile_reference,
         host_removal_tool,
         params.skip_shortread_qc,
         params.skip_fastqc,
@@ -166,7 +164,7 @@ workflow MAG {
         ch_short_reads,
         ch_lambda_db,
         PREPARE_DECONTAMINATION.out.longread_deacon_index,
-        PREPARE_DECONTAMINATION.out.hostile_reference,
+        PREPARE_DECONTAMINATION.out.longread_hostile_reference,
         host_removal_tool,
         params.skip_longread_qc,
     )
