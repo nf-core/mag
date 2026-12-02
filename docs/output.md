@@ -88,7 +88,9 @@ FastQC is run for visualising the general quality metrics of the sequencing runs
 
 ### Host and PhiX read removal
 
-The pipeline removes host reads with [Deacon](https://github.com/bede/deacon) when `--host_fasta`, `--host_genome` or `--host_deacon_index` is set, or with [Hostile](https://github.com/bede/hostile) when `--hostile_index` is set.
+The pipeline removes reads matching the host reference given with `--host_fasta`, `--host_genome`, `--host_deacon_index` or `--hostile_index`.
+The tool is set with `--host_removal_tool`: [Deacon](https://github.com/bede/deacon) (default) or [Hostile](https://github.com/bede/hostile).
+With `--host_fasta` or `--host_genome`, the pipeline builds the index for the selected tool.
 Deacon also removes short reads matching the Illumina PhiX control, unless `--keep_phix` or `--skip_shortread_qc` is set.
 With Deacon, host and PhiX reads are removed in a single pass.
 With Hostile, PhiX reads are removed with Deacon in a separate step.
