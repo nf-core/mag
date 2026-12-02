@@ -107,30 +107,30 @@
                 "Annotation/Prodigal/SPAdesHybrid/group-0/SPAdesHybrid-group-0_prodigal_all.txt.gz"
             ],
             [
-                "SPAdesHybrid-MaxBin2-group-0.001.faa:md5,4b2462d8e7956f973ba8c6918aead73a",
-                "SPAdesHybrid-MaxBin2-group-0.001.ffn:md5,326e81b3ec0f8d8c1be56d3ca0cfe626",
-                "SPAdesHybrid-MaxBin2-group-0.001.fna:md5,5fdb14fa47562cd2cf0f4b09c66bc6e1",
-                "SPAdesHybrid-MaxBin2-group-0.001.gff3:md5,5d4e91305e1d6f40444af1e8da93ffd9",
-                "SPAdesHybrid-MaxBin2-group-0.001.hypotheticals.faa:md5,f51d0f9ffe36ccf7263b46b42edc1b5f",
-                "SPAdesHybrid-MaxBin2-group-0.001.hypotheticals.tsv:md5,e5c0b9763eea006d40129169a6137bb5",
-                "SPAdesHybrid-MaxBin2-group-0.001.tsv:md5,6d0060ddf51f929cc6d1556b7c84d02c",
-                "SPAdesHybrid-MaxBin2-group-0.001.txt:md5,e847ed2829e0cfb5350dc840bbae9831",
-                "SPAdesHybrid-MaxBin2-group-0.002.faa:md5,040e1bdea6eabb87f40cafc6b671ffe6",
-                "SPAdesHybrid-MaxBin2-group-0.002.ffn:md5,dac217026f723ec0fc187d3a4039ac33",
-                "SPAdesHybrid-MaxBin2-group-0.002.fna:md5,bc546cdf84c60acbffd6a212e516d7a5",
-                "SPAdesHybrid-MaxBin2-group-0.002.gff3:md5,06d0ed711fb4758538acf5c1c57b8b00",
-                "SPAdesHybrid-MaxBin2-group-0.002.hypotheticals.faa:md5,1e9bed6cc0e7c65fd105f60f4e0d0f26",
-                "SPAdesHybrid-MaxBin2-group-0.002.hypotheticals.tsv:md5,0e3dfb8c72ff21562d89d143f7ad062d",
-                "SPAdesHybrid-MaxBin2-group-0.002.tsv:md5,830c00c98965e3b4da45d68a9736930a",
-                "SPAdesHybrid-MaxBin2-group-0.002.txt:md5,b6209d148de9dda6b5091f86b771ee78",
-                "SPAdesHybrid-MaxBin2-group-0.003.faa:md5,14499cab5fc2affea9da0ef6f27d541b",
-                "SPAdesHybrid-MaxBin2-group-0.003.ffn:md5,5243477243ae3076f9cee510524ffcc2",
-                "SPAdesHybrid-MaxBin2-group-0.003.fna:md5,c837209a83ae0fb8c139f7017f34893f",
-                "SPAdesHybrid-MaxBin2-group-0.003.gff3:md5,6ca3d94c816a42908f28a9cfc67c88a8",
-                "SPAdesHybrid-MaxBin2-group-0.003.hypotheticals.faa:md5,69eaa885d60fedf9694014aa7b5aec50",
-                "SPAdesHybrid-MaxBin2-group-0.003.hypotheticals.tsv:md5,88a90d12f4e2695da35ce9cbbb692497",
-                "SPAdesHybrid-MaxBin2-group-0.003.tsv:md5,ee39f1aedeb89162bdbe047f6de94d4e",
-                "SPAdesHybrid-MaxBin2-group-0.003.txt:md5,709f11f8db10ab389c5ff7159993b4ed",
+                "SPAdesHybrid-MaxBin2-group-0.001.faa:md5,6a6c829b03f9ae821bd161180d338b47",
+                "SPAdesHybrid-MaxBin2-group-0.001.ffn:md5,bf26be9800335d062c54748173295abc",
+                "SPAdesHybrid-MaxBin2-group-0.001.fna:md5,e43520a60649f518bd85c5ff720e5e8b",
+                "SPAdesHybrid-MaxBin2-group-0.001.gff3:md5,6177f836c0d0207ab2cf9d838148d8a9",
+                "SPAdesHybrid-MaxBin2-group-0.001.hypotheticals.faa:md5,a680f10264b9574e1f2dfc6d481798df",
+                "SPAdesHybrid-MaxBin2-group-0.001.hypotheticals.tsv:md5,a0e0f23b7e74cddafb0ce60f3e920786",
+                "SPAdesHybrid-MaxBin2-group-0.001.tsv:md5,faed3c66aaa6a142c07d783a8519e07a",
+                "SPAdesHybrid-MaxBin2-group-0.001.txt:md5,40d6c7e2da3213883a8442a22bd8acc9",
+                "SPAdesHybrid-MaxBin2-group-0.002.faa:md5,b7f6f94ca7c8f6678e566792811372ed",
+                "SPAdesHybrid-MaxBin2-group-0.002.ffn:md5,b9c9c75b32112ddfc7d9d62408f1c929",
+                "SPAdesHybrid-MaxBin2-group-0.002.fna:md5,f69270f00945a529f2ef792eaede8081",
+                "SPAdesHybrid-MaxBin2-group-0.002.gff3:md5,ecd14c9eec4a9f9baf4a425708f26911",
+                "SPAdesHybrid-MaxBin2-group-0.002.hypotheticals.faa:md5,f27e2536baab647be49a90dad973df78",
+                "SPAdesHybrid-MaxBin2-group-0.002.hypotheticals.tsv:md5,2f346faf89eaf6144d71dbfdeb1e3eac",
+                "SPAdesHybrid-MaxBin2-group-0.002.tsv:md5,b88d1e977f980358e6eab308513d4ff8",
+                "SPAdesHybrid-MaxBin2-group-0.002.txt:md5,24033e4345385ae9edb2f9789b30cb8c",
+                "SPAdesHybrid-MaxBin2-group-0.003.faa:md5,df9802be2347d15432f38909f87184d3",
+                "SPAdesHybrid-MaxBin2-group-0.003.ffn:md5,e7790a30c11ec3e444800089e1a6bfca",
+                "SPAdesHybrid-MaxBin2-group-0.003.fna:md5,ea78b6137e7fa4e7b6e9553bc523d1c4",
+                "SPAdesHybrid-MaxBin2-group-0.003.gff3:md5,9a4e82811679d88564f08a118fc06921",
+                "SPAdesHybrid-MaxBin2-group-0.003.hypotheticals.faa:md5,be5f04ccea39ac9d688ffef7fd2188d3",
+                "SPAdesHybrid-MaxBin2-group-0.003.hypotheticals.tsv:md5,500eba0984879de07fb85fcb9b2329cc",
+                "SPAdesHybrid-MaxBin2-group-0.003.tsv:md5,d6545471cafeda7807f857610c27c833",
+                "SPAdesHybrid-MaxBin2-group-0.003.txt:md5,92c7cce8ded91a30ce53a97026194063",
                 "SPAdesHybrid-MaxBin2-group-0.004.faa:md5,48e7af268d529b3a2436fba98dc63d62",
                 "SPAdesHybrid-MaxBin2-group-0.004.ffn:md5,e36667387408b88bae09f71474802977",
                 "SPAdesHybrid-MaxBin2-group-0.004.fna:md5,0d5e9b667b9217eeddfca9078ba27f53",
@@ -139,53 +139,53 @@
                 "SPAdesHybrid-MaxBin2-group-0.004.hypotheticals.tsv:md5,5f9af91b2d3a0ed9e951418a3080bbf3",
                 "SPAdesHybrid-MaxBin2-group-0.004.tsv:md5,e9aec270fef9a4e947dbe7a83d4c0cfd",
                 "SPAdesHybrid-MaxBin2-group-0.004.txt:md5,943725b1ad2167def9682d0c144ce40f",
-                "SPAdesHybrid-MetaBAT2-group-0.1.faa:md5,6a6c829b03f9ae821bd161180d338b47",
-                "SPAdesHybrid-MetaBAT2-group-0.1.ffn:md5,bf26be9800335d062c54748173295abc",
-                "SPAdesHybrid-MetaBAT2-group-0.1.fna:md5,e43520a60649f518bd85c5ff720e5e8b",
-                "SPAdesHybrid-MetaBAT2-group-0.1.gff3:md5,6177f836c0d0207ab2cf9d838148d8a9",
-                "SPAdesHybrid-MetaBAT2-group-0.1.hypotheticals.faa:md5,a680f10264b9574e1f2dfc6d481798df",
-                "SPAdesHybrid-MetaBAT2-group-0.1.hypotheticals.tsv:md5,a0e0f23b7e74cddafb0ce60f3e920786",
-                "SPAdesHybrid-MetaBAT2-group-0.1.tsv:md5,faed3c66aaa6a142c07d783a8519e07a",
-                "SPAdesHybrid-MetaBAT2-group-0.1.txt:md5,40d6c7e2da3213883a8442a22bd8acc9",
-                "SPAdesHybrid-MetaBAT2-group-0.2.faa:md5,7a9b5b26d2c590100be5d89539ff4b66",
-                "SPAdesHybrid-MetaBAT2-group-0.2.ffn:md5,113901e86fbeaceb3c1ee5e2408954be",
-                "SPAdesHybrid-MetaBAT2-group-0.2.fna:md5,b19e30aa7d784c6455f048c3286fd0d5",
-                "SPAdesHybrid-MetaBAT2-group-0.2.gff3:md5,23bd77e3d700381d0f74948d13925452",
-                "SPAdesHybrid-MetaBAT2-group-0.2.hypotheticals.faa:md5,9f4ab5ef321443b73a708743694554df",
-                "SPAdesHybrid-MetaBAT2-group-0.2.hypotheticals.tsv:md5,128754149731581bc1ac567d915410f4",
-                "SPAdesHybrid-MetaBAT2-group-0.2.tsv:md5,bbfb33a25b9b5c5abb7537568d2ec54f",
-                "SPAdesHybrid-MetaBAT2-group-0.2.txt:md5,a9ff959e28ef7d13c2db3724981d8d4a",
-                "SPAdesHybrid-MetaBAT2-group-0.3.faa:md5,40d6e793936c376632f5456967092768",
-                "SPAdesHybrid-MetaBAT2-group-0.3.ffn:md5,f822447995f75641604a083a2f3eff88",
-                "SPAdesHybrid-MetaBAT2-group-0.3.fna:md5,c1f61a6dcd5e8669406c7526741c558a",
-                "SPAdesHybrid-MetaBAT2-group-0.3.gff3:md5,892b0ebad745c4ffcdae88c980d0bcd2",
-                "SPAdesHybrid-MetaBAT2-group-0.3.hypotheticals.faa:md5,c52e3d7bd3d5d542a90a28869924a927",
-                "SPAdesHybrid-MetaBAT2-group-0.3.hypotheticals.tsv:md5,398f64cca4ef6dac93619584f953b3e9",
-                "SPAdesHybrid-MetaBAT2-group-0.3.tsv:md5,64b6c405976032ec9131bc7a68d94721",
-                "SPAdesHybrid-MetaBAT2-group-0.3.txt:md5,fc6859060a79e88820d07aea5f2244b5",
-                "SPAdesHybrid-MetaBAT2-group-0.4.faa:md5,a4a4d9cec552c83eb7ac66466dbaad6b",
-                "SPAdesHybrid-MetaBAT2-group-0.4.ffn:md5,914745201d4151dee21aeae7057e6af8",
-                "SPAdesHybrid-MetaBAT2-group-0.4.fna:md5,626168b9a8a700b56275c978e67a9ad2",
-                "SPAdesHybrid-MetaBAT2-group-0.4.gff3:md5,300af964f86f99c6dfabaafd15d2af5f",
-                "SPAdesHybrid-MetaBAT2-group-0.4.hypotheticals.faa:md5,a4a4d9cec552c83eb7ac66466dbaad6b",
-                "SPAdesHybrid-MetaBAT2-group-0.4.hypotheticals.tsv:md5,dcbd729d827595e91673f4493fcbf21e",
-                "SPAdesHybrid-MetaBAT2-group-0.4.tsv:md5,f50f29e8dc98681c6740a8393d878562",
-                "SPAdesHybrid-MetaBAT2-group-0.4.txt:md5,ee70e3f3459ace3e5701f018a1b1096c",
-                "SPAdesHybrid-MetaBAT2-group-0.5.faa:md5,99ec533fae4ca4f671a486dbbd9bb6ab",
-                "SPAdesHybrid-MetaBAT2-group-0.5.ffn:md5,86302df6929515cefd84edf213c67cbb",
-                "SPAdesHybrid-MetaBAT2-group-0.5.fna:md5,cc7764348b80eb87127dbc4d206bf295",
-                "SPAdesHybrid-MetaBAT2-group-0.5.gff3:md5,6d5bcf8cf10f1168fd7648a0f0b8aba5",
-                "SPAdesHybrid-MetaBAT2-group-0.5.hypotheticals.faa:md5,e1d57ba520d41aaa5b62ba0b436fef36",
-                "SPAdesHybrid-MetaBAT2-group-0.5.hypotheticals.tsv:md5,59f1a60d5c43b0b70863d84a6fdb07f9",
-                "SPAdesHybrid-MetaBAT2-group-0.5.tsv:md5,5a2ff27b74072208f80186987d56e23c",
-                "SPAdesHybrid-MetaBAT2-group-0.5.txt:md5,d2c001129b2a039273ee4fe515839927",
-                "SPAdesHybrid-group-0_prodigal.faa.gz:md5,e834e6ecf64d048c541c74bcb05be6ed",
-                "SPAdesHybrid-group-0_prodigal.fna.gz:md5,35f1483ac49aefc196c72cb3e3766cd7",
-                "SPAdesHybrid-group-0_prodigal.gff.gz:md5,a358601447a4f6563978a9a7eccc9c99",
-                "SPAdesHybrid-group-0_prodigal_all.txt.gz:md5,5cac47207adfbbb186fc620c6b6e3c80"
+                "SPAdesHybrid-MetaBAT2-group-0.1.faa:md5,40d6e793936c376632f5456967092768",
+                "SPAdesHybrid-MetaBAT2-group-0.1.ffn:md5,f822447995f75641604a083a2f3eff88",
+                "SPAdesHybrid-MetaBAT2-group-0.1.fna:md5,c1f61a6dcd5e8669406c7526741c558a",
+                "SPAdesHybrid-MetaBAT2-group-0.1.gff3:md5,892b0ebad745c4ffcdae88c980d0bcd2",
+                "SPAdesHybrid-MetaBAT2-group-0.1.hypotheticals.faa:md5,c52e3d7bd3d5d542a90a28869924a927",
+                "SPAdesHybrid-MetaBAT2-group-0.1.hypotheticals.tsv:md5,398f64cca4ef6dac93619584f953b3e9",
+                "SPAdesHybrid-MetaBAT2-group-0.1.tsv:md5,64b6c405976032ec9131bc7a68d94721",
+                "SPAdesHybrid-MetaBAT2-group-0.1.txt:md5,fc6859060a79e88820d07aea5f2244b5",
+                "SPAdesHybrid-MetaBAT2-group-0.2.faa:md5,710e404cb8b72337f2f103c973222e23",
+                "SPAdesHybrid-MetaBAT2-group-0.2.ffn:md5,e2ddead03a5bd06cd56bf929963f7bef",
+                "SPAdesHybrid-MetaBAT2-group-0.2.fna:md5,5d044748f70b12944d33a17fc6e2748b",
+                "SPAdesHybrid-MetaBAT2-group-0.2.gff3:md5,a220109cb2cf2efc51285f94db9e2b3f",
+                "SPAdesHybrid-MetaBAT2-group-0.2.hypotheticals.faa:md5,710e404cb8b72337f2f103c973222e23",
+                "SPAdesHybrid-MetaBAT2-group-0.2.hypotheticals.tsv:md5,89cc8f2f44da351a34fcb200ab1a2f77",
+                "SPAdesHybrid-MetaBAT2-group-0.2.tsv:md5,625ca5fb4174520fe666781f6051edee",
+                "SPAdesHybrid-MetaBAT2-group-0.2.txt:md5,297efec0a40ec820753007a52acf1d3e",
+                "SPAdesHybrid-MetaBAT2-group-0.3.faa:md5,b8c35c38618d2e5a19a8518de6e63027",
+                "SPAdesHybrid-MetaBAT2-group-0.3.ffn:md5,a431d3b65e970d615dc6afed8b9f518e",
+                "SPAdesHybrid-MetaBAT2-group-0.3.fna:md5,3ebc84fcab80eaabee33a8a4a43c9bdb",
+                "SPAdesHybrid-MetaBAT2-group-0.3.gff3:md5,ecf54e7202a5285ecc4ef86fff600fa9",
+                "SPAdesHybrid-MetaBAT2-group-0.3.hypotheticals.faa:md5,ea946fd799b0d2dbfb73d66d0818e24f",
+                "SPAdesHybrid-MetaBAT2-group-0.3.hypotheticals.tsv:md5,efb29c038e35216142d74820775cbd56",
+                "SPAdesHybrid-MetaBAT2-group-0.3.tsv:md5,dd9e9207e2f04ad2fc8661536f8a3211",
+                "SPAdesHybrid-MetaBAT2-group-0.3.txt:md5,efdc8a22b3907b03ed42aa9135f1671f",
+                "SPAdesHybrid-MetaBAT2-group-0.4.faa:md5,99ec533fae4ca4f671a486dbbd9bb6ab",
+                "SPAdesHybrid-MetaBAT2-group-0.4.ffn:md5,86302df6929515cefd84edf213c67cbb",
+                "SPAdesHybrid-MetaBAT2-group-0.4.fna:md5,cc7764348b80eb87127dbc4d206bf295",
+                "SPAdesHybrid-MetaBAT2-group-0.4.gff3:md5,6d5bcf8cf10f1168fd7648a0f0b8aba5",
+                "SPAdesHybrid-MetaBAT2-group-0.4.hypotheticals.faa:md5,e1d57ba520d41aaa5b62ba0b436fef36",
+                "SPAdesHybrid-MetaBAT2-group-0.4.hypotheticals.tsv:md5,59f1a60d5c43b0b70863d84a6fdb07f9",
+                "SPAdesHybrid-MetaBAT2-group-0.4.tsv:md5,5a2ff27b74072208f80186987d56e23c",
+                "SPAdesHybrid-MetaBAT2-group-0.4.txt:md5,d2c001129b2a039273ee4fe515839927",
+                "SPAdesHybrid-MetaBAT2-group-0.5.faa:md5,6a6c829b03f9ae821bd161180d338b47",
+                "SPAdesHybrid-MetaBAT2-group-0.5.ffn:md5,bf26be9800335d062c54748173295abc",
+                "SPAdesHybrid-MetaBAT2-group-0.5.fna:md5,e43520a60649f518bd85c5ff720e5e8b",
+                "SPAdesHybrid-MetaBAT2-group-0.5.gff3:md5,6177f836c0d0207ab2cf9d838148d8a9",
+                "SPAdesHybrid-MetaBAT2-group-0.5.hypotheticals.faa:md5,a680f10264b9574e1f2dfc6d481798df",
+                "SPAdesHybrid-MetaBAT2-group-0.5.hypotheticals.tsv:md5,a0e0f23b7e74cddafb0ce60f3e920786",
+                "SPAdesHybrid-MetaBAT2-group-0.5.tsv:md5,faed3c66aaa6a142c07d783a8519e07a",
+                "SPAdesHybrid-MetaBAT2-group-0.5.txt:md5,40d6c7e2da3213883a8442a22bd8acc9",
+                "SPAdesHybrid-group-0_prodigal.faa.gz:md5,ef66e8214f24313e1893f61699594fb3",
+                "SPAdesHybrid-group-0_prodigal.fna.gz:md5,2473dc29a7cca806931c20df604b3614",
+                "SPAdesHybrid-group-0_prodigal.gff.gz:md5,21ccd1e4ade006300d114cd42d3c3aa9",
+                "SPAdesHybrid-group-0_prodigal_all.txt.gz:md5,a8dc5970a7f827e30bbf3954a8fb40f3"
             ]
         ],
-        "timestamp": "2026-11-30T09:36:04.661219976",
+        "timestamp": "2026-12-02T11:31:09.278974788",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -193,7 +193,7 @@
     },
     "-profile hybrid": {
         "content": [
-            77,
+            69,
             {
                 "BAKTA_BAKTA": {
                     "bakta": "1.12.0"
@@ -213,18 +213,6 @@
                 "BOWTIE2_ASSEMBLY_BUILD": {
                     "bowtie2": "2.4.2"
                 },
-                "BOWTIE2_HOST_REMOVAL_ALIGN": {
-                    "bowtie2": "2.4.2"
-                },
-                "BOWTIE2_HOST_REMOVAL_BUILD": {
-                    "bowtie2": "2.4.2"
-                },
-                "BOWTIE2_PHIX_REMOVAL_ALIGN": {
-                    "bowtie2": "2.4.2"
-                },
-                "BOWTIE2_PHIX_REMOVAL_BUILD": {
-                    "bowtie2": "2.4.2"
-                },
                 "BUSCO_BUSCO": {
                     "busco": "6.1.0"
                 },
@@ -242,6 +230,15 @@
                 },
                 "DASTOOL_FASTATOCONTIG2BIN": {
                     "dastool": "1.1.7"
+                },
+                "DEACON_FILTER": {
+                    "deacon": "0.20.0"
+                },
+                "DEACON_INDEX": {
+                    "deacon": "0.20.0"
+                },
+                "DEACON_INDEXUNION": {
+                    "deacon": "0.20.0"
                 },
                 "FASTP": {
                     "fastp": "1.0.1"
@@ -278,12 +275,6 @@
                 "METASPADESHYBRID": {
                     "spades": "4.1.0"
                 },
-                "MINIMAP2_HOST_ALIGN": {
-                    "minimap2": "2.29-r1283"
-                },
-                "MINIMAP2_HOST_INDEX": {
-                    "minimap2": "2.29-r1283"
-                },
                 "NANOLYSE": {
                     "nanolyse": "1.2.0"
                 },
@@ -311,15 +302,6 @@
                 "RENAME_PREDASTOOL": {
                     "coreutils": 9.5
                 },
-                "SAMTOOLS_HOSTREMOVED_INDEX": {
-                    "samtools": "1.22.1"
-                },
-                "SAMTOOLS_HOSTREMOVED_STATS": {
-                    "samtools": "1.22.1"
-                },
-                "SAMTOOLS_HOSTREMOVED_UNMAPPED": {
-                    "samtools": 1.21
-                },
                 "SEQKIT_SEQ_MINCONTIGSIZE": {
                     "seqkit": "2.13.0"
                 },
@@ -342,7 +324,7 @@
                 }
             }
         ],
-        "timestamp": "2026-11-30T09:35:57.169174318",
+        "timestamp": "2026-12-02T11:31:03.403119816",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -407,25 +389,21 @@
                 "QC_longreads/NanoPlot/sample2/raw_WeightedHistogramReadlength.html",
                 "QC_longreads/NanoPlot/sample2/raw_WeightedLogTransformed_HistogramReadlength.html",
                 "QC_longreads/NanoPlot/sample2/raw_Yield_By_Length.html",
-                "QC_longreads/minimap2/index/genome.hg38.chr21_10000bp_region.mmi",
-                "QC_longreads/samtools/stats/sample1_0.stats",
-                "QC_longreads/samtools/stats/sample2_0.stats"
+                "QC_longreads/host_removal/sample1_run0_longreads_deacon.json",
+                "QC_longreads/host_removal/sample2_run0_longreads_deacon.json"
             ],
             [
                 "sample1_run0_filtlong.fastq.gz:md5,02d161963855cfe86c117fd3c9069f23",
                 "sample2_run0_filtlong.fastq.gz:md5,296416499fe52741baa78a0f60416aa9",
-                "filtered_NanoStats.txt:md5,a96e70a646ee5f71a1fd12a3d2415f9c",
+                "filtered_NanoStats.txt:md5,077c26a900731540b2dd98f14c9faae5",
                 "raw_NanoStats.txt:md5,a3629dfcc7ffbbabd25b0783865b3b61",
                 "raw_NanoStats_post_filtering.txt:md5,53a8da951bca486cabc8b0da1e334750",
-                "filtered_NanoStats.txt:md5,f5affdf8b3be56228c1912c9d38f8a96",
+                "filtered_NanoStats.txt:md5,bae0c1a09754de372aadae3c96672f1d",
                 "raw_NanoStats.txt:md5,ffeaf4b1dd6f3f340e24f637a83f0cb3",
-                "raw_NanoStats_post_filtering.txt:md5,77f2ee88978cb59f1e9b7c09f5882a7c",
-                "genome.hg38.chr21_10000bp_region.mmi:md5,41d7183050e07736691ae550f3a736e5",
-                "sample1_0.stats:md5,acbbf8dda22b4c81f88dd429c37ff564",
-                "sample2_0.stats:md5,a395405dc542306726a763cc1b996b57"
+                "raw_NanoStats_post_filtering.txt:md5,77f2ee88978cb59f1e9b7c09f5882a7c"
             ]
         ],
-        "timestamp": "2026-11-30T09:35:58.536715796",
+        "timestamp": "2026-12-02T11:31:04.320639255",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -443,13 +421,13 @@
                 "Assembly/SPAdesHybrid/SPAdesHybrid-group-0.spades.log"
             ],
             [
-                "SPAdesHybrid-group-0-assembly_stats.tsv:md5,feb6e9ebaa501736f25aea70ad54a309",
-                "SPAdesHybrid-group-0.assembly.gfa.gz:md5,d55d79aadf780be98f2463c65b5ab32a",
-                "SPAdesHybrid-group-0.contigs.fa.gz:md5,0923533e9ac3fc31d1a32143677c079f",
-                "SPAdesHybrid-group-0.scaffolds.fa.gz:md5,9f66bb2bd43013e1880c04401769ac13"
+                "SPAdesHybrid-group-0-assembly_stats.tsv:md5,bf2b95f379603d3e49077e145c83f73e",
+                "SPAdesHybrid-group-0.assembly.gfa.gz:md5,8f2080278959a6900eeed739718bc1fa",
+                "SPAdesHybrid-group-0.contigs.fa.gz:md5,cb6f8e6b0f82d683507e614db69eacc7",
+                "SPAdesHybrid-group-0.scaffolds.fa.gz:md5,bda7137cb9c233dcfe9b02553eebe681"
             ]
         ],
-        "timestamp": "2026-11-30T09:36:00.366600394",
+        "timestamp": "2026-12-02T11:31:05.759222033",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -515,39 +493,39 @@
                 "GenomeBinning/depths/contigs/SPAdesHybrid-group-0-depth.txt.gz"
             ],
             [
-                "SPAdesHybrid-BinetteRefined-group-0.final_bins_quality_reports.tsv:md5,aadf3c3d59409699c763c0bc54e418c1",
+                "SPAdesHybrid-BinetteRefined-group-0.final_bins_quality_reports.tsv:md5,0145fd64eb76eac5fe26a9f913538066",
                 "SPAdesHybrid-BinetteRefined-group-0.1.fa.gz:md5,f0685320129ea28e2d3349acdbc74057",
                 "SPAdesHybrid-BinetteRefined-group-0.2.fa.gz:md5,2c85508f923a516ac9c03b9b6f057edd",
-                "SPAdesHybrid-BinetteRefined-group-0.3.fa.gz:md5,979bd9469afcd2e0d9d22833360512aa",
-                "SPAdesHybrid-BinetteRefined-group-0.4.fa.gz:md5,6083f061a00f3f2be7d2853730d71c90",
-                "SPAdesHybrid-BinetteRefined-group-0.input_bins_1.SPAdesHybrid-MaxBin2-group-0_contiglist.tsv:md5,50cacfd75d4207da64bd68f52c4909ad",
-                "SPAdesHybrid-BinetteRefined-group-0.input_bins_2.SPAdesHybrid-MetaBAT2-group-0_contiglist.tsv:md5,60f25a511c20a28300eaab4e1b6d0f82",
-                "SPAdesHybrid-BinetteUnbinned-group-0.fa.gz:md5,83d37234f3f6eab0c4c55b34bda136cb",
-                "SPAdesHybrid-MaxBin2-group-0.abundance:md5,804d0eb48932e27d918151cf3d5055c1",
-                "SPAdesHybrid-MaxBin2-group-0.summary:md5,beee7c4b44e4eeabe84f55cefc863312",
-                "SPAdesHybrid-MaxBin2-group-0.001.fa.gz:md5,434baec437597408b4907ef0055b261b",
-                "SPAdesHybrid-MaxBin2-group-0.002.fa.gz:md5,75e8dc60cefe9eeb434b8d9426b1e813",
-                "SPAdesHybrid-MaxBin2-group-0.003.fa.gz:md5,7ab4cf36ef09cd1c97baf99f169bc76e",
-                "SPAdesHybrid-MaxBin2-group-0.004.fa.gz:md5,201d674d1dc0ac5afbe14b9fb656ff8b",
+                "SPAdesHybrid-BinetteRefined-group-0.3.fa.gz:md5,287782d035bf2a1c7f13ed688101a5fc",
+                "SPAdesHybrid-BinetteRefined-group-0.4.fa.gz:md5,e70a5b191e9fc8f48162a58d7f55ccb7",
+                "SPAdesHybrid-BinetteRefined-group-0.input_bins_1.SPAdesHybrid-MaxBin2-group-0_contiglist.tsv:md5,13d1809161080ff1f71971f478af0447",
+                "SPAdesHybrid-BinetteRefined-group-0.input_bins_2.SPAdesHybrid-MetaBAT2-group-0_contiglist.tsv:md5,d22f1eb92e183982fc22d066dc21201e",
+                "SPAdesHybrid-BinetteUnbinned-group-0.fa.gz:md5,1c96746cf9b42572bb25f395b6529f22",
+                "SPAdesHybrid-MaxBin2-group-0.abundance:md5,20c4fe3142ba7288127277d335831302",
+                "SPAdesHybrid-MaxBin2-group-0.summary:md5,8768099be23d0247a3e976bb510dc6a5",
+                "SPAdesHybrid-MaxBin2-group-0.001.fa.gz:md5,c80cd43f96bf664a9497ba2e71e881c7",
+                "SPAdesHybrid-MaxBin2-group-0.002.fa.gz:md5,6279e307580adbfecff955afa4367045",
+                "SPAdesHybrid-MaxBin2-group-0.003.fa.gz:md5,88773f0870ce8a81d9bc102558efc6eb",
+                "SPAdesHybrid-MaxBin2-group-0.004.fa.gz:md5,65bc9df3f173da6f07ebd25c8b779c33",
                 "SPAdesHybrid-MaxBin2-group-0.tooshort.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "SPAdesHybrid-MaxBin2-group-0.noclass.pooled.fa.gz:md5,eea464d54f3f4df195a8ab28728ad1d7",
-                "SPAdesHybrid-MetaBAT2-group-0.1.fa.gz:md5,8a0300a23fc3d3b000e64da1ed88d8a1",
-                "SPAdesHybrid-MetaBAT2-group-0.2.fa.gz:md5,7cd4797f3aa14cf207e3a900ab9f0c1b",
-                "SPAdesHybrid-MetaBAT2-group-0.3.fa.gz:md5,0b1c84c22b2d79861ade2f7dc954345c",
-                "SPAdesHybrid-MetaBAT2-group-0.4.fa.gz:md5,62e0c903d34c21fdae2653c10ecd3902",
-                "SPAdesHybrid-MetaBAT2-group-0.5.fa.gz:md5,99c83e7c8a11618c47e0b7a5e466001a",
-                "SPAdesHybrid-MetaBAT2-group-0.lowDepth.fa.gz:md5,7b40a67ed6287c56de00ef7770eb5759",
+                "SPAdesHybrid-MaxBin2-group-0.noclass.pooled.fa.gz:md5,54acafffd914ce50ada6f852315e9688",
+                "SPAdesHybrid-MetaBAT2-group-0.1.fa.gz:md5,0b1c84c22b2d79861ade2f7dc954345c",
+                "SPAdesHybrid-MetaBAT2-group-0.2.fa.gz:md5,06c1a0c4ee8fedb06ac796b91c587500",
+                "SPAdesHybrid-MetaBAT2-group-0.3.fa.gz:md5,525e702458dfa5d0cfb616805c54831f",
+                "SPAdesHybrid-MetaBAT2-group-0.4.fa.gz:md5,23908451d062cc5d6bd8dc8338b4db66",
+                "SPAdesHybrid-MetaBAT2-group-0.5.fa.gz:md5,8a0300a23fc3d3b000e64da1ed88d8a1",
+                "SPAdesHybrid-MetaBAT2-group-0.lowDepth.fa.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "SPAdesHybrid-MetaBAT2-group-0.tooShort.fa.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "SPAdesHybrid-MetaBAT2-group-0.unbinned.pooled.fa.gz:md5,e7b7b233521850dba32c340a16f7f778",
-                "SPAdesHybrid-MaxBin2-unclassified-unrefined-group-0-bin_stats.tsv:md5,ff29759fe0d6f2fbfd525c9fd80f2c34",
-                "SPAdesHybrid-MetaBAT2-unclassified-unrefined-group-0-bin_stats.tsv:md5,98636fe558a4d61ed638cc36bd90cddc",
-                "seqkit_bin_summary.tsv:md5,f1e9a236fc07f85e9ded6095a5cfad2e",
-                "bin_summary.tsv:md5,80b537dfa989fb0d3ebaf6b19aeffc1a",
-                "contig_to_bin_map.tsv:md5,499cdc8fb098107ca63f4c89be58069f",
-                "bin_depths_summary.tsv:md5,a2d5a321d7307e85dbda0f35eb1cda21"
+                "SPAdesHybrid-MetaBAT2-group-0.unbinned.pooled.fa.gz:md5,9343257cad3f40e7fb5f17deed873477",
+                "SPAdesHybrid-MaxBin2-unclassified-unrefined-group-0-bin_stats.tsv:md5,50e8b5de65c48f02c1738514922f09cc",
+                "SPAdesHybrid-MetaBAT2-unclassified-unrefined-group-0-bin_stats.tsv:md5,cb3a0837d4b9dd38be790c1a988d855b",
+                "seqkit_bin_summary.tsv:md5,0a250b2b3b04f0aff13b365d2c43d2a2",
+                "bin_summary.tsv:md5,3f30b7166773707db96916e6808b44d1",
+                "contig_to_bin_map.tsv:md5,9d6c5e6a94cd05d8757306745414f9f8",
+                "bin_depths_summary.tsv:md5,4c928aae2a672ff0889e6f6902c2dca8"
             ]
         ],
-        "timestamp": "2026-11-30T09:36:02.336061318",
+        "timestamp": "2026-12-02T11:31:07.354511004",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -586,19 +564,15 @@
                 "QC_shortreads/fastqc/sample2_run0_raw_2_fastqc.html",
                 "QC_shortreads/fastqc/sample2_run0_trimmed_1_fastqc.html",
                 "QC_shortreads/fastqc/sample2_run0_trimmed_2_fastqc.html",
-                "QC_shortreads/remove_host/sample1_run0_host_removed.bowtie2.log",
-                "QC_shortreads/remove_host/sample2_run0_host_removed.bowtie2.log",
-                "QC_shortreads/remove_phix/sample1_run0_phix_removed.bowtie2.log",
-                "QC_shortreads/remove_phix/sample2_run0_phix_removed.bowtie2.log"
+                "QC_shortreads/host_removal/sample1_run0_shortreads_deacon.json",
+                "QC_shortreads/host_removal/sample2_run0_shortreads_deacon.json"
             ],
             [
                 "sample1_run0_fastp.fastp.json:md5,b5b52fd12786ccf7bd9ed20ba50fbf02",
-                "sample2_run0_fastp.fastp.json:md5,1955547d53dffe65866ae80947296ed6",
-                "sample1_run0_host_removed.bowtie2.log:md5,db34337b6dd178d08ad5e3489f7e8bd0",
-                "sample2_run0_host_removed.bowtie2.log:md5,d23a2be0cb83083384183cfed4acbafd"
+                "sample2_run0_fastp.fastp.json:md5,1955547d53dffe65866ae80947296ed6"
             ]
         ],
-        "timestamp": "2026-11-30T09:35:57.22900701",
+        "timestamp": "2026-12-02T11:31:03.423947495",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -610,6 +584,8 @@
                 "multiqc/multiqc_data/bakta_feature_types.yaml",
                 "multiqc/multiqc_data/bowtie2_pe_plot.yaml",
                 "multiqc/multiqc_data/busco_plot_bacteria_odb10.yaml",
+                "multiqc/multiqc_data/deacon_sequences_removed_vs_kept_plot.yaml",
+                "multiqc/multiqc_data/deacon_statistics_table.yaml",
                 "multiqc/multiqc_data/fastp-insert-size-plot.yaml",
                 "multiqc/multiqc_data/fastp-seq-content-gc-plot_Read_1_After_filtering.yaml",
                 "multiqc/multiqc_data/fastp-seq-content-gc-plot_Read_1_Before_filtering.yaml",
@@ -647,11 +623,11 @@
                 "multiqc/multiqc_data/multiqc.parquet",
                 "multiqc/multiqc_data/multiqc_bakta.yaml",
                 "multiqc/multiqc_data/multiqc_bowtie2.yaml",
-                "multiqc/multiqc_data/multiqc_bowtie2_bowtie2-1.yaml",
-                "multiqc/multiqc_data/multiqc_bowtie2_bowtie2-2.yaml",
                 "multiqc/multiqc_data/multiqc_busco.yaml",
                 "multiqc/multiqc_data/multiqc_citations.yaml",
                 "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_deacon.yaml",
+                "multiqc/multiqc_data/multiqc_deacon_deacon-1.yaml",
                 "multiqc/multiqc_data/multiqc_fastp.yaml",
                 "multiqc/multiqc_data/multiqc_fastqc.yaml",
                 "multiqc/multiqc_data/multiqc_fastqc_fastqc-1.yaml",
@@ -669,6 +645,9 @@
                 "multiqc/multiqc_plots/pdf/bowtie2_pe_plot-pct.pdf",
                 "multiqc/multiqc_plots/pdf/busco_plot_bacteria_odb10-cnt.pdf",
                 "multiqc/multiqc_plots/pdf/busco_plot_bacteria_odb10-pct.pdf",
+                "multiqc/multiqc_plots/pdf/deacon_sequences_removed_vs_kept_plot-cnt.pdf",
+                "multiqc/multiqc_plots/pdf/deacon_sequences_removed_vs_kept_plot-pct.pdf",
+                "multiqc/multiqc_plots/pdf/deacon_statistics_table.pdf",
                 "multiqc/multiqc_plots/pdf/fastp-insert-size-plot.pdf",
                 "multiqc/multiqc_plots/pdf/fastp-seq-content-gc-plot_Read_1_After_filtering.pdf",
                 "multiqc/multiqc_plots/pdf/fastp-seq-content-gc-plot_Read_1_Before_filtering.pdf",
@@ -712,6 +691,9 @@
                 "multiqc/multiqc_plots/png/bowtie2_pe_plot-pct.png",
                 "multiqc/multiqc_plots/png/busco_plot_bacteria_odb10-cnt.png",
                 "multiqc/multiqc_plots/png/busco_plot_bacteria_odb10-pct.png",
+                "multiqc/multiqc_plots/png/deacon_sequences_removed_vs_kept_plot-cnt.png",
+                "multiqc/multiqc_plots/png/deacon_sequences_removed_vs_kept_plot-pct.png",
+                "multiqc/multiqc_plots/png/deacon_statistics_table.png",
                 "multiqc/multiqc_plots/png/fastp-insert-size-plot.png",
                 "multiqc/multiqc_plots/png/fastp-seq-content-gc-plot_Read_1_After_filtering.png",
                 "multiqc/multiqc_plots/png/fastp-seq-content-gc-plot_Read_1_Before_filtering.png",
@@ -755,6 +737,9 @@
                 "multiqc/multiqc_plots/svg/bowtie2_pe_plot-pct.svg",
                 "multiqc/multiqc_plots/svg/busco_plot_bacteria_odb10-cnt.svg",
                 "multiqc/multiqc_plots/svg/busco_plot_bacteria_odb10-pct.svg",
+                "multiqc/multiqc_plots/svg/deacon_sequences_removed_vs_kept_plot-cnt.svg",
+                "multiqc/multiqc_plots/svg/deacon_sequences_removed_vs_kept_plot-pct.svg",
+                "multiqc/multiqc_plots/svg/deacon_statistics_table.svg",
                 "multiqc/multiqc_plots/svg/fastp-insert-size-plot.svg",
                 "multiqc/multiqc_plots/svg/fastp-seq-content-gc-plot_Read_1_After_filtering.svg",
                 "multiqc/multiqc_plots/svg/fastp-seq-content-gc-plot_Read_1_Before_filtering.svg",
@@ -795,9 +780,11 @@
                 "multiqc/multiqc_report.html"
             ],
             [
-                "bakta_feature_types.yaml:md5,a3a36068e69607498040332b9782cd3d",
-                "bowtie2_pe_plot.yaml:md5,dcb56e05b8a0f1f7f0f15049353a61d3",
-                "busco_plot_bacteria_odb10.yaml:md5,78905ac119fe374fd9638bf563a7da8d",
+                "bakta_feature_types.yaml:md5,2f4dfc39485762ff7f39ee8b6861fdbb",
+                "bowtie2_pe_plot.yaml:md5,acfd9a661807ab6eb45641d4c6abf646",
+                "busco_plot_bacteria_odb10.yaml:md5,6fa38e70567f1011400092205a2c8a4a",
+                "deacon_sequences_removed_vs_kept_plot.yaml:md5,7656ff1fa25863498db067aba866d7f9",
+                "deacon_statistics_table.yaml:md5,279a364a0971f9a2a5b66d8f6c5799fd",
                 "fastp-insert-size-plot.yaml:md5,e9f831cc522fd6065ee57b2350d23a1a",
                 "fastp-seq-content-gc-plot_Read_1_After_filtering.yaml:md5,1fc02253d315ab31875776fe14c1052d",
                 "fastp-seq-content-gc-plot_Read_1_Before_filtering.yaml:md5,bf368b5039b2897b9b8b25ee0382adde",
@@ -813,13 +800,13 @@
                 "fastp-seq-quality-plot_Read_2_Before_filtering.yaml:md5,fef8230cbee6c309783d4ca89011ef82",
                 "fastp_filtered_reads_plot.yaml:md5,e0b8d1e197fde4020a8bb540e44d189a",
                 "fastqc-1-status-check-heatmap.yaml:md5,db483525ccc81256c66139646125ce51",
-                "fastqc-1_per_base_n_content_plot.yaml:md5,c70b0b5ed84d79b19fdd1c3b27ba0275",
-                "fastqc-1_per_base_sequence_quality_plot.yaml:md5,6931a614c2071d50ebdbadfcbdbb83d9",
-                "fastqc-1_per_sequence_gc_content_plot_Counts.yaml:md5,2e59b528dc1c2d9a881f6add28672978",
-                "fastqc-1_per_sequence_gc_content_plot_Percentages.yaml:md5,d604011b27fe959a9531228c7a6a7706",
-                "fastqc-1_per_sequence_quality_scores_plot.yaml:md5,b050e9eae58165a37f78c09bde2c28c3",
-                "fastqc-1_sequence_counts_plot.yaml:md5,4f3e6b297bb4cab99e2d5c7d2ff61abc",
-                "fastqc-1_sequence_duplication_levels_plot.yaml:md5,8234c8bcc36999dfbf52a7aff9744249",
+                "fastqc-1_per_base_n_content_plot.yaml:md5,93807d9f10fbab27bf41008fa5ad3fc0",
+                "fastqc-1_per_base_sequence_quality_plot.yaml:md5,82cbd7e78511ba731928207dd2c6630d",
+                "fastqc-1_per_sequence_gc_content_plot_Counts.yaml:md5,17b820308c88c905565b11b193bae56a",
+                "fastqc-1_per_sequence_gc_content_plot_Percentages.yaml:md5,a763388dfb8965c7986ad0f7ee42f948",
+                "fastqc-1_per_sequence_quality_scores_plot.yaml:md5,059728dcac7dc33202520a1da100ba80",
+                "fastqc-1_sequence_counts_plot.yaml:md5,577c0ae277b02e89ab26ba18c24da92f",
+                "fastqc-1_sequence_duplication_levels_plot.yaml:md5,a14172d8dbede25a210be048c8d38ef5",
                 "fastqc-status-check-heatmap.yaml:md5,15410384f191f9e7ab2612c9de72d993",
                 "fastqc_per_base_n_content_plot.yaml:md5,07a97e229ee5cc9f8c0336ca4f76968c",
                 "fastqc_per_base_sequence_quality_plot.yaml:md5,571c61cbb032266013de6b5c89c54ad6",
@@ -828,26 +815,26 @@
                 "fastqc_per_sequence_quality_scores_plot.yaml:md5,06ae3141f140064f15b988f17257ec04",
                 "fastqc_sequence_counts_plot.yaml:md5,e719c75176fd30a938284d9f7ac3e3e7",
                 "fastqc_sequence_duplication_levels_plot.yaml:md5,c1d326f4d8361f7b03b05cfda6f2e510",
-                "fastqc_sequence_length_distribution_plot.yaml:md5,ca3225b3c7d9f671c4030154b6229890",
+                "fastqc_sequence_length_distribution_plot.yaml:md5,a9c0e9445f7190b04ef4f8ced0398570",
                 "fastqc_top_overrepresented_sequences_table.yaml:md5,1bb2745660ec721cdc51f73d448e84b3",
-                "multiqc_bakta.yaml:md5,04f970a73941a2485fc40eac3ef34938",
-                "multiqc_bowtie2.yaml:md5,ca7a08369ecea9394e0ae385f9c64bf2",
-                "multiqc_bowtie2_bowtie2-1.yaml:md5,cdfbe97566107ca81c8ba517e689f0f3",
-                "multiqc_bowtie2_bowtie2-2.yaml:md5,607704e7912f023cb4a16c4e290e7f12",
-                "multiqc_busco.yaml:md5,880dafac56e6dda7bf870e575a8c6300",
-                "multiqc_citations.yaml:md5,e357b47406c7d5d58d87ea02c1177785",
+                "multiqc_bakta.yaml:md5,4e60bac24c8ffe8f3dbed310afc69306",
+                "multiqc_bowtie2.yaml:md5,1559a9e9e14c021444f4de959dc4bdff",
+                "multiqc_busco.yaml:md5,ed1fb4ecf016d80b0bca167c4eccc6df",
+                "multiqc_citations.yaml:md5,6fa0990a0ede9e828b3689f0e9dfedd8",
+                "multiqc_deacon.yaml:md5,53b0462e2ea03d73e6a75049a917c1dd",
+                "multiqc_deacon_deacon-1.yaml:md5,4faa59fa8a2b260b3d4b16b8d1d93923",
                 "multiqc_fastp.yaml:md5,222a098eef4ac7a36e627bda0ef27544",
                 "multiqc_fastqc.yaml:md5,65dc911355f51fb6272969ada418d256",
-                "multiqc_fastqc_fastqc-1.yaml:md5,b24d998965804e8212d4f7b55f4aa517",
-                "multiqc_general_stats.yaml:md5,e16e4a0a6124f167d367704a59f864ba",
-                "multiqc_seqkit_stats.yaml:md5,79e459ace93e935649d68d722184bbf3",
-                "multiqc_seqkit_stats_seqkit-1.yaml:md5,97830197978bded18909bd30548538c7",
+                "multiqc_fastqc_fastqc-1.yaml:md5,a24eaad0033a86d38732ae52ab1655de",
+                "multiqc_general_stats.yaml:md5,a53f987186400220689d008d78ddd877",
+                "multiqc_seqkit_stats.yaml:md5,ced24fc559c08785db7b84b59ad209e9",
+                "multiqc_seqkit_stats_seqkit-1.yaml:md5,45e3c521ec6234d26cd1f7145f0ea4aa",
                 "porechop.yaml:md5,35d0002520a34030b8c009facc76ac23",
-                "seqkit-stats-seqcounts-plot.yaml:md5,5de5e5f4b91a679ab476ed64488ef540",
-                "seqkit-stats-table.yaml:md5,65bbea2ddf12a85224959ee4e19f0888"
+                "seqkit-stats-seqcounts-plot.yaml:md5,2e266173ede4bbaea4a0174140db7f13",
+                "seqkit-stats-table.yaml:md5,831e28bb540c3ed829345d81e9110d77"
             ]
         ],
-        "timestamp": "2026-11-30T09:36:07.250712442",
+        "timestamp": "2026-12-02T11:31:11.305472422",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"

@@ -10,15 +10,15 @@
                 "fastqc/sample2_run0_raw_2_fastqc.html",
                 "fastqc/sample2_run0_trimmed_1_fastqc.html",
                 "fastqc/sample2_run0_trimmed_2_fastqc.html",
-                "remove_phix/sample1_run0_phix_removed.bowtie2.log",
-                "remove_phix/sample2_run0_phix_removed.bowtie2.log"
+                "host_removal/sample1_run0_shortreads_deacon.json",
+                "host_removal/sample2_run0_shortreads_deacon.json"
             ],
             [
-                "sample1_run0_phix_removed.bowtie2.log:md5,59fe70fa8174f922584287ea1ed9a81a",
-                "sample2_run0_phix_removed.bowtie2.log:md5,3f5f78fc51ede6091e46644df90e2e5c"
+                "sample1_run0_shortreads_deacon.json:md5,01bb025e3deeda72d9eccf681560e4b7",
+                "sample2_run0_shortreads_deacon.json:md5,cc8ece76fd47ede44fa24e7aa418d009"
             ]
         ],
-        "timestamp": "2026-11-30T09:31:36.046256172",
+        "timestamp": "2026-12-02T11:49:34.039255643",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -28,11 +28,11 @@
         "content": [
             8,
             {
-                "BOWTIE2_PHIX_REMOVAL_ALIGN": {
-                    "bowtie2": "2.4.2"
+                "DEACON_FILTER": {
+                    "deacon": "0.20.0"
                 },
-                "BOWTIE2_PHIX_REMOVAL_BUILD": {
-                    "bowtie2": "2.4.2"
+                "DEACON_INDEX": {
+                    "deacon": "0.20.0"
                 },
                 "FASTQC_RAW": {
                     "fastqc": "0.13.0"
@@ -45,16 +45,17 @@
                 }
             }
         ],
-        "timestamp": "2026-10-28T00:39:17.798247259",
+        "timestamp": "2026-12-02T11:49:34.010888512",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.3"
+            "nextflow": "26.10.6"
         }
     },
     "multiqc": {
         "content": [
             [
-                "multiqc/multiqc_data/bowtie2_pe_plot.yaml",
+                "multiqc/multiqc_data/deacon_sequences_removed_vs_kept_plot.yaml",
+                "multiqc/multiqc_data/deacon_statistics_table.yaml",
                 "multiqc/multiqc_data/fastqc-1-status-check-heatmap.yaml",
                 "multiqc/multiqc_data/fastqc-1_per_base_n_content_plot.yaml",
                 "multiqc/multiqc_data/fastqc-1_per_base_sequence_quality_plot.yaml",
@@ -76,16 +77,17 @@
                 "multiqc/multiqc_data/llms-full.txt",
                 "multiqc/multiqc_data/multiqc.log",
                 "multiqc/multiqc_data/multiqc.parquet",
-                "multiqc/multiqc_data/multiqc_bowtie2.yaml",
                 "multiqc/multiqc_data/multiqc_citations.yaml",
                 "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_deacon.yaml",
                 "multiqc/multiqc_data/multiqc_fastqc.yaml",
                 "multiqc/multiqc_data/multiqc_fastqc_fastqc-1.yaml",
                 "multiqc/multiqc_data/multiqc_general_stats.yaml",
                 "multiqc/multiqc_data/multiqc_software_versions.yaml",
                 "multiqc/multiqc_data/multiqc_sources.yaml",
-                "multiqc/multiqc_plots/pdf/bowtie2_pe_plot-cnt.pdf",
-                "multiqc/multiqc_plots/pdf/bowtie2_pe_plot-pct.pdf",
+                "multiqc/multiqc_plots/pdf/deacon_sequences_removed_vs_kept_plot-cnt.pdf",
+                "multiqc/multiqc_plots/pdf/deacon_sequences_removed_vs_kept_plot-pct.pdf",
+                "multiqc/multiqc_plots/pdf/deacon_statistics_table.pdf",
                 "multiqc/multiqc_plots/pdf/fastqc-1-status-check-heatmap.pdf",
                 "multiqc/multiqc_plots/pdf/fastqc-1_per_base_n_content_plot.pdf",
                 "multiqc/multiqc_plots/pdf/fastqc-1_per_base_sequence_quality_plot.pdf",
@@ -106,8 +108,9 @@
                 "multiqc/multiqc_plots/pdf/fastqc_sequence_counts_plot-pct.pdf",
                 "multiqc/multiqc_plots/pdf/fastqc_sequence_duplication_levels_plot.pdf",
                 "multiqc/multiqc_plots/pdf/fastqc_top_overrepresented_sequences_table.pdf",
-                "multiqc/multiqc_plots/png/bowtie2_pe_plot-cnt.png",
-                "multiqc/multiqc_plots/png/bowtie2_pe_plot-pct.png",
+                "multiqc/multiqc_plots/png/deacon_sequences_removed_vs_kept_plot-cnt.png",
+                "multiqc/multiqc_plots/png/deacon_sequences_removed_vs_kept_plot-pct.png",
+                "multiqc/multiqc_plots/png/deacon_statistics_table.png",
                 "multiqc/multiqc_plots/png/fastqc-1-status-check-heatmap.png",
                 "multiqc/multiqc_plots/png/fastqc-1_per_base_n_content_plot.png",
                 "multiqc/multiqc_plots/png/fastqc-1_per_base_sequence_quality_plot.png",
@@ -128,8 +131,9 @@
                 "multiqc/multiqc_plots/png/fastqc_sequence_counts_plot-pct.png",
                 "multiqc/multiqc_plots/png/fastqc_sequence_duplication_levels_plot.png",
                 "multiqc/multiqc_plots/png/fastqc_top_overrepresented_sequences_table.png",
-                "multiqc/multiqc_plots/svg/bowtie2_pe_plot-cnt.svg",
-                "multiqc/multiqc_plots/svg/bowtie2_pe_plot-pct.svg",
+                "multiqc/multiqc_plots/svg/deacon_sequences_removed_vs_kept_plot-cnt.svg",
+                "multiqc/multiqc_plots/svg/deacon_sequences_removed_vs_kept_plot-pct.svg",
+                "multiqc/multiqc_plots/svg/deacon_statistics_table.svg",
                 "multiqc/multiqc_plots/svg/fastqc-1-status-check-heatmap.svg",
                 "multiqc/multiqc_plots/svg/fastqc-1_per_base_n_content_plot.svg",
                 "multiqc/multiqc_plots/svg/fastqc-1_per_base_sequence_quality_plot.svg",
@@ -153,7 +157,8 @@
                 "multiqc/multiqc_report.html"
             ],
             [
-                "bowtie2_pe_plot.yaml:md5,7b018e419df333d6d661751762c6de46",
+                "deacon_sequences_removed_vs_kept_plot.yaml:md5,77db7f22a30aa567ba65804e20de39a0",
+                "deacon_statistics_table.yaml:md5,583d143bc1f89dee81ea5c3fe9450c79",
                 "fastqc-1-status-check-heatmap.yaml:md5,c1ba482e8bfd7e9f1bac2d5182a90c4b",
                 "fastqc-1_per_base_n_content_plot.yaml:md5,54e4816213cbc3cb34d90dd74d729ed7",
                 "fastqc-1_per_base_sequence_quality_plot.yaml:md5,b2081680c7862acb9216f6c3025f9a4e",
@@ -172,14 +177,14 @@
                 "fastqc_sequence_counts_plot.yaml:md5,e719c75176fd30a938284d9f7ac3e3e7",
                 "fastqc_sequence_duplication_levels_plot.yaml:md5,c1d326f4d8361f7b03b05cfda6f2e510",
                 "fastqc_top_overrepresented_sequences_table.yaml:md5,1bb2745660ec721cdc51f73d448e84b3",
-                "multiqc_bowtie2.yaml:md5,8c69c98b8da8d055ce0deb12415c9411",
-                "multiqc_citations.yaml:md5,05dac77128eb2753da32070f6f51b242",
+                "multiqc_citations.yaml:md5,e701faa20120ecbbcd4476a3882476a5",
+                "multiqc_deacon.yaml:md5,27cc9da77e8b6b72d6ff6e6b3fa37735",
                 "multiqc_fastqc.yaml:md5,65dc911355f51fb6272969ada418d256",
                 "multiqc_fastqc_fastqc-1.yaml:md5,fa582f35ead2fbddf78cebe48f5b5438",
-                "multiqc_general_stats.yaml:md5,158e885d70583307e305eda6d16e01ef"
+                "multiqc_general_stats.yaml:md5,e6903a2ef644d1f9e40ba9724d062996"
             ]
         ],
-        "timestamp": "2026-11-30T09:31:36.010595363",
+        "timestamp": "2026-12-02T11:49:34.027021491",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
