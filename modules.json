@@ -442,8 +442,7 @@
                     "fastq_decontaminate_deacon_hostile": {
                         "branch": "master",
                         "git_sha": "01c364c6a13710d5be97b3db536012c79aba7dfd",
-                        "installed_by": ["subworkflows"],
-                        "patch": "subworkflows/nf-core/fastq_decontaminate_deacon_hostile/fastq_decontaminate_deacon_hostile.diff"
+                        "installed_by": ["subworkflows"]
                     },
                     "fastq_fetch_clean_hostile": {
                         "branch": "master",
