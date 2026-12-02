@@ -458,12 +458,13 @@ output {
             out.comebin_log >> 'GenomeBinning/COMEBin/stats/'
             out.comebin_embeddings >> 'GenomeBinning/COMEBin/stats/'
             out.comebin_covembeddings >> 'GenomeBinning/COMEBin/stats/'
+            out.comebin_embedding_ids >> 'GenomeBinning/COMEBin/stats/'
             out.metabinner_membership >> 'GenomeBinning/MetaBinner/stats/'
             out.metabinner_log >> 'GenomeBinning/MetaBinner/stats/'
             out.metabinner_bins >> 'GenomeBinning/MetaBinner/'
             out.metabinner_unbinned >> 'GenomeBinning/MetaBinner/unbinned/'
-            out.semibin_bins >> 'GenomeBinning/SemiBin2/'
-            out.semibin_log >> 'GenomeBinning/SemiBin2/log/'
+            out.semibin_bin >> "GenomeBinning/SemiBin2/bins/${out.semibin_bin?.name}"
+            out.semibin_log >> "GenomeBinning/SemiBin2/log/${meta.assembler}-SemiBin2-${meta.id}.SemiBinRun.log"
             out.unbinned >> "GenomeBinning/${meta.binner}/unbinned/"
             out.unbinned_pooled >> "GenomeBinning/${meta.binner}/unbinned/discarded/"
             out.dastool_contig2bin >> (params.refine_bins_dastool_savecontig2bin ? 'GenomeBinning/DASTool/fastatocontig2bin/' : null)

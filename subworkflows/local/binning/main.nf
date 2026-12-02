@@ -154,7 +154,6 @@ workflow BINNING {
         }
 
         COMEBIN_RUNCOMEBIN(ch_comebin_input)
-        ch_versions = ch_versions.mix(COMEBIN_RUNCOMEBIN.out.versions)
 
         ch_bins_for_seqkit = ch_bins_for_seqkit.mix(COMEBIN_RUNCOMEBIN.out.bins)
         ch_publish_comebin = COMEBIN_RUNCOMEBIN.out.bins
@@ -162,6 +161,7 @@ workflow BINNING {
             .join(COMEBIN_RUNCOMEBIN.out.log)
             .join(COMEBIN_RUNCOMEBIN.out.embeddings)
             .join(COMEBIN_RUNCOMEBIN.out.covembeddings)
+            .join(COMEBIN_RUNCOMEBIN.out.embedding_ids)
     }
 
     // MetaBinner
@@ -189,7 +189,6 @@ workflow BINNING {
         SEMIBIN_SINGLEEASYBIN(
             ch_semibin_input
         )
-        ch_versions = ch_versions.mix(SEMIBIN_SINGLEEASYBIN.out.versions)
 
         // must remove the additional metadata because "workflow DEPTHS" channel combination is sensitive to any additional fields!
         ch_semibin_bins = SEMIBIN_SINGLEEASYBIN.out.output_fasta.map { meta, bins ->
@@ -198,7 +197,9 @@ workflow BINNING {
         }
 
         ch_bins_for_seqkit = ch_bins_for_seqkit.mix(ch_semibin_bins)
-        ch_publish_semibin = SEMIBIN_SINGLEEASYBIN.out.output_fasta.join(SEMIBIN_SINGLEEASYBIN.out.log, remainder: true)
+        ch_publish_semibin = SEMIBIN_SINGLEEASYBIN.out.output_fasta
+            .flatMap { meta, bins -> [bins].flatten().collect { bin -> [meta, [semibin_bin: bin]] } }
+            .mix(SEMIBIN_SINGLEEASYBIN.out.log.map { meta, log -> [meta, [semibin_log: log]] })
     }
 
     // Performance note: grouping seqkit jobs by sample across binners locks
@@ -262,9 +263,9 @@ workflow BINNING {
             ch_publish_maxbin2.map { meta, bins, tooshort, summary, abundance -> [meta, [maxbin2_bins: bins, maxbin2_tooshort: tooshort, maxbin2_summary: summary, maxbin2_abundance: abundance]] },
             ch_publish_concoct_stats.map { meta, f -> [meta, [concoct_stats: f]] },
             ch_publish_concoct_bins.map { meta, f -> [meta, [concoct_bin: f]] },
-            ch_publish_comebin.map { meta, bins, tsv, log, embeddings, covembeddings -> [meta, [comebin_bins: bins, comebin_tsv: tsv, comebin_log: log, comebin_embeddings: embeddings, comebin_covembeddings: covembeddings]] },
+            ch_publish_comebin.map { meta, bins, tsv, log, embeddings, covembeddings, embedding_ids -> [meta, [comebin_bins: bins, comebin_tsv: tsv, comebin_log: log, comebin_embeddings: embeddings, comebin_covembeddings: covembeddings, comebin_embedding_ids: embedding_ids]] },
             ch_publish_metabinner.map { meta, membership, log, bins, unbinned -> [meta, [metabinner_membership: membership, metabinner_log: log, metabinner_bins: bins, metabinner_unbinned: unbinned]] },
-            ch_publish_semibin.map { meta, bins, log -> [meta, [semibin_bins: bins, semibin_log: log]] },
+            ch_publish_semibin,
             SPLIT_FASTA.out.unbinned.join(SPLIT_FASTA.out.pooled, remainder: true).map { meta, unbinned, pooled -> [meta, [unbinned: unbinned, unbinned_pooled: pooled]] },
         ) // [val(meta), val(record)]
 }

@@ -118,7 +118,7 @@
                     },
                     "comebin/runcomebin": {
                         "branch": "master",
-                        "git_sha": "6890e2209d0eb6c69dee5fcb5baf1108dbdfa523",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "concoct/concoct": {
@@ -359,9 +359,8 @@
                     },
                     "semibin/singleeasybin": {
                         "branch": "master",
-                        "git_sha": "70e28be74bc73c74f085d6478a0a5e07ee5606c1",
-                        "installed_by": ["modules"],
-                        "patch": "modules/nf-core/semibin/singleeasybin/semibin-singleeasybin.diff"
+                        "git_sha": "4d57978d16cd683fe03c690daff5b8360e739a92",
+                        "installed_by": ["modules"]
                     },
                     "seqkit/seq": {
                         "branch": "master",

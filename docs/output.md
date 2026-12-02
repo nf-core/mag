@@ -496,8 +496,9 @@ Note that CONCOCT does not output what it considers 'unbinned' contigs, therefor
   - `bins/[assembler]-[binner]-[sample/group]/comebin_res_bins/[assembler]-[binner]-[sample/group].*.fa.gz`: Genome bins retrieved from input assembly.
   - `stats/[assembler]-[binner]-[sample/group]/comebin.log`: COMEBin log file.
   - `stats/[assembler]-[binner]-[sample/group]/comebin_res.tsv`: TSV mapping the output clusters to contigs.
-  - `stats/[assembler]-[binner]-[sample/group]/covembeddings.tsv`: TSV describing the embeddings of the contigs.
-  - `stats/[assembler]-[binner]-[sample/group]/embeddings.tsv`: TSV describing the embeddings of the contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/covembeddings.npy`: NumPy array with the coverage embeddings of the contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/embeddings.npy`: NumPy array with the combined embeddings of the contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/embedding_ids.txt`: Contig names, in the row order of both embedding arrays.
 
 </details>
 
