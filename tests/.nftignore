@@ -46,10 +46,11 @@ multiqc/multiqc_plots/{svg,pdf,png}/*.{svg,pdf,png}
 multiqc/multiqc_report.html
 pipeline_info/*.{html,json,txt,yml}
 QC_longreads/NanoLyse/*.log
+QC_longreads/host_removal/*.json
 QC_longreads/NanoPlot/**/*.{html,png}
 QC_shortreads/fastp/**/*.html
 QC_shortreads/fastqc/*_fastqc.{html,zip}
-QC_shortreads/remove_phix/*.log
+QC_shortreads/host_removal/*.json
 Taxonomy/CAT/**/*.log
 Taxonomy/CAT/*/*/*/{bins,unbins}/*
 Taxonomy/GTDB-Tk/**/*.log
