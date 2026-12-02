@@ -336,38 +336,42 @@
                 },
                 "host_genome": {
                     "type": "string",
-                    "help_text": "This parameter is mutually exclusive with `--host_fasta`. Host read removal is done with Bowtie2. \nBoth the iGenomes FASTA file as well as corresponding, already pre-built Bowtie 2 index files will be used.",
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_deacon_index` and `--hostile_index`. Host reads are removed with Deacon, using an index built from the iGenomes FASTA file.",
                     "description": "Name of iGenomes reference for host contamination removal."
                 },
                 "host_fasta": {
                     "type": "string",
                     "description": "Fasta reference file for host contamination removal.",
-                    "help_text": "This parameter is mutually exclusive with `--host_genome`. The reference can be masked. Host read removal is done with Bowtie2.",
+                    "help_text": "This parameter is mutually exclusive with `--host_genome`, `--host_deacon_index` and `--hostile_index`. The reference can be masked. Host reads are removed with Deacon, using an index built from this file.",
                     "format": "file-path",
                     "exists": true
                 },
-                "host_fasta_bowtie2index": {
+                "host_deacon_index": {
                     "type": "string",
-                    "description": "Bowtie2 index directory corresponding to `--host_fasta` reference file for host contamination removal.",
-                    "help_text": "This parameter must be used in combination with `--host_fasta`, and should be a directory containing files from the output of `bowtie2-build`, i.e. files ending in `.bt2`",
+                    "description": "Pre-built Deacon index for host contamination removal.",
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--hostile_index`. Use it to supply a pre-built index such as `panhuman-1.k31w15.idx` from https://github.com/bede/deacon. To combine it with PhiX removal, the index must use the default minimizer parameters of `deacon index build` (k=31, w=15).",
+                    "format": "file-path",
+                    "exists": true
+                },
+                "hostile_index": {
+                    "type": "string",
+                    "description": "Name of a Hostile index for host contamination removal, e.g. `human-t2t-hla`.",
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--host_deacon_index`. Host reads are removed with Hostile instead of Deacon. The index is downloaded with `hostile index fetch` unless `--hostile_reference_dir` is set. PhiX reads are still removed with Deacon in a separate step. See https://github.com/bede/hostile for the available indexes."
+                },
+                "hostile_reference_dir": {
+                    "type": "string",
+                    "description": "Directory containing the Hostile index named with `--hostile_index`.",
+                    "help_text": "Use this to provide a pre-downloaded or custom Hostile index and skip the download. The directory must contain a Bowtie2 index (for short reads) and/or a FASTA file (for long reads) named after `--hostile_index`.",
                     "format": "directory-path",
                     "exists": true
                 },
-                "host_removal_verysensitive": {
-                    "type": "boolean",
-                    "description": "Use the `--very-sensitive` instead of the`--sensitive`setting for Bowtie 2 to map reads against the host genome."
-                },
-                "host_removal_save_ids": {
-                    "type": "boolean",
-                    "description": "Save the read IDs of removed host reads."
-                },
                 "save_hostremoved_reads": {
                     "type": "boolean",
-                    "description": "Specify to save input FASTQ files with host reads removed to --outdir."
+                    "description": "Specify to save input FASTQ files with host and PhiX reads removed to --outdir."
                 },
                 "keep_phix": {
                     "type": "boolean",
-                    "description": "Keep reads similar to the Illumina internal standard PhiX genome."
+                    "description": "Keep short reads similar to the Illumina internal standard PhiX genome."
                 },
                 "phix_reference": {
                     "type": "string",
@@ -389,10 +393,6 @@
                     "type": "boolean",
                     "description": "Skip running FastQC on short reads both before and after QC.",
                     "help": "Skips running FastQC on short reads. Most metrics are redundant with reports from adapter clipping tools, but some metrics are not available from adapter clipping tools. This option is useful to save time and resources when running the pipeline."
-                },
-                "save_phixremoved_reads": {
-                    "type": "boolean",
-                    "description": "Specify to save input FASTQ files with phiX reads removed to --outdir."
                 },
                 "bbnorm": {
                     "type": "boolean",

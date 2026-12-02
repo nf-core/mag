@@ -18,6 +18,8 @@ run_modules:
   - fastp
   - adapterremoval
   - custom_content
+  - hostile
+  - deacon
   - bowtie2
   - busco
   - seqkit
@@ -38,6 +40,8 @@ module_order:
   - fastp
   - adapterremoval
   - custom_content
+  - hostile
+  - deacon
   - bowtie2
   - busco
   - seqkit
@@ -65,16 +69,26 @@ top_modules:
       info: "After trimming and, if requested, contamination removal."
       path_filters:
         - "*trimmed*"
-  - "bowtie2":
-      name: "Bowtie2: PhiX removal"
-      info: "Mapping statistics of reads mapped against PhiX and subsequently removed."
+  - "hostile":
+      name: "Hostile: short read host removal"
+      info: "Short reads aligned to the host reference and subsequently removed."
       path_filters:
-        - "*_phix_removed.bowtie2.log"
-  - "bowtie2":
-      name: "Bowtie2: host removal"
-      info: "Mapping statistics of reads mapped against host genome and subsequently removed."
+        - "*_shortreads_hostile.json"
+  - "deacon":
+      name: "Deacon: short read host removal"
+      info: "Short reads matching the host and/or PhiX references and subsequently removed."
       path_filters:
-        - "*_host_removed.bowtie2.log"
+        - "*_shortreads_deacon.json"
+  - "hostile":
+      name: "Hostile: long read host removal"
+      info: "Long reads aligned to the host reference and subsequently removed."
+      path_filters:
+        - "*_longreads_hostile.json"
+  - "deacon":
+      name: "Deacon: long read host removal"
+      info: "Long reads matching the host reference and subsequently removed."
+      path_filters:
+        - "*_longreads_deacon.json"
   - "seqkit":
       name: "SeqKit: assembly"
       info: "Assembly statistics of raw assemblies."
@@ -83,9 +97,6 @@ top_modules:
   - "bowtie2":
       name: "Bowtie2: assembly"
       info: "Mapping statistics of reads mapped against assemblies."
-      path_filters_exclude:
-        - "*_host_removed.bowtie2.log"
-        - "*_phix_removed.bowtie2.log"
   - "bcftools"
   - custom_content
   - "seqkit":
@@ -126,8 +137,10 @@ sp:
 extra_fn_clean_exts:
   - ".bowtie2"
   - "_ar2"
-  - "host_removed"
-  - "phix_removed"
+  - "_shortreads_deacon"
+  - "_longreads_deacon"
+  - "_shortreads_hostile"
+  - "_longreads_hostile"
   - "_fastp"
   - "_trimmomatic_trim.log"
   - "_trimmomatic_trim"
@@ -205,10 +218,10 @@ table_columns_placement:
     percent_aligned: 4000
     aligned_total: 4100
     percent_discarded: 4200
-  "Bowtie2: PhiX removal":
-    overall_alignment_rate: 5000
-  "Bowtie2: host removal":
-    overall_alignment_rate: 6000
+  "Deacon: short read host removal":
+    seqs_removed: 5000
+  "Deacon: long read host removal":
+    seqs_removed: 6000
   "SeqKit: assembly: seqkit":
     N50: 10000
     sum_len: 11000
@@ -257,9 +270,11 @@ table_columns_name:
     median_sequence_length: "Median length (processed)"
     total_sequences: "M Seqs (processed)"
     percent_fails: "% Fails (processed)"
-  "Bowtie2: PhiX removal":
-    overall_alignment_rate: "% Aligned (PhiX)"
-  "Bowtie2: host removal":
-    overall_alignment_rate: "% Aligned (Host)"
+  "Deacon: short read host removal":
+    seqs_removed: "M Seqs removed (SR host)"
+    seqs_out: "M Seqs kept (SR host)"
+  "Deacon: long read host removal":
+    seqs_removed: "M Seqs removed (LR host)"
+    seqs_out: "M Seqs kept (LR host)"
   "Bowtie2: assembly":
     overall_alignment_rate: "% Aligned (Assem.)"

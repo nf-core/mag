@@ -12,17 +12,15 @@ include { CAT_FASTQ                                           } from '../../../m
 include { SEQTK_MERGEPE                                       } from '../../../modules/nf-core/seqtk/mergepe/main'
 include { BBMAP_BBNORM                                        } from '../../../modules/nf-core/bbmap/bbnorm/main'
 
-include { BOWTIE2_REMOVAL_BUILD as BOWTIE2_HOST_REMOVAL_BUILD } from '../../../modules/local/bowtie2_removal_build/main'
-include { BOWTIE2_REMOVAL_ALIGN as BOWTIE2_HOST_REMOVAL_ALIGN } from '../../../modules/local/bowtie2_removal_align/main'
-include { BOWTIE2_REMOVAL_BUILD as BOWTIE2_PHIX_REMOVAL_BUILD } from '../../../modules/local/bowtie2_removal_build/main'
-include { BOWTIE2_REMOVAL_ALIGN as BOWTIE2_PHIX_REMOVAL_ALIGN } from '../../../modules/local/bowtie2_removal_align/main'
+include { FASTQ_DECONTAMINATE_DEACON_HOSTILE as HOSTILE_HOSTREMOVAL } from '../../nf-core/fastq_decontaminate_deacon_hostile/main'
+include { FASTQ_DECONTAMINATE_DEACON_HOSTILE as DEACON_HOSTREMOVAL  } from '../../nf-core/fastq_decontaminate_deacon_hostile/main'
 
 workflow SHORTREAD_PREPROCESSING {
     take:
     ch_raw_short_reads   // [val(meta), [path(fastq1), path(fastq2)]] (mandatory)
-    ch_host_fasta        // [val(meta), path(fasta)]                  (optional)
-    ch_host_genome_index // path(fasta)                               (optional)
-    ch_phix_db_file      // [val(meta), path(fasta)]                  (optional)
+    ch_deacon_index      // [val(meta), path(index)]                  (optional)
+    ch_hostile_reference // [val(index_name), path(reference_dir)]    (optional)
+    val_host_tool        // val(string): 'deacon', 'hostile' or null
     val_skip_qc          // val(boolean)
     val_skip_fastqc      // val(boolean)
 
@@ -34,8 +32,6 @@ workflow SHORTREAD_PREPROCESSING {
     ch_publish_clipping_reads = channel.empty()
     ch_publish_hostremoval = channel.empty()
     ch_publish_hostremoval_reads = channel.empty()
-    ch_publish_phixremoval = channel.empty()
-    ch_publish_phixremoval_reads = channel.empty()
     ch_publish_bbnorm = channel.empty()
 
     if (!val_skip_fastqc) {
@@ -106,71 +102,31 @@ workflow SHORTREAD_PREPROCESSING {
             ch_short_reads_prepped = ch_raw_short_reads
         }
 
-        if (params.host_fasta || params.host_genome) {
-            if (params.host_fasta_bowtie2index) {
-                ch_host_bowtie2index = file(params.host_fasta_bowtie2index, checkIfExists: true)
-            }
-            else {
-                ch_host_fasta_for_build = ch_host_fasta
-                    .combine(ch_short_reads_prepped)
-                    .map { host_fasta, _meta, _reads ->
-                        host_fasta
-                    }
-                    .first()
-                // makes sure to only use the host fasta if the short read channel is not empty
-                BOWTIE2_HOST_REMOVAL_BUILD(
-                    ch_host_fasta_for_build
-                )
-                ch_versions = ch_versions.mix(BOWTIE2_HOST_REMOVAL_BUILD.out.versions)
+        ch_short_reads_for_merge = ch_short_reads_prepped
 
-                ch_host_bowtie2index = BOWTIE2_HOST_REMOVAL_BUILD.out.index
-            }
-        }
-        else if (params.host_genome) {
-            ch_host_bowtie2index = ch_host_genome_index
+        if (val_host_tool == 'hostile') {
+            HOSTILE_HOSTREMOVAL(ch_short_reads_for_merge, channel.empty(), ch_hostile_reference, null, 'hostile')
+            ch_short_reads_for_merge = HOSTILE_HOSTREMOVAL.out.fastq_filtered
+            ch_multiqc_files = ch_multiqc_files.mix(HOSTILE_HOSTREMOVAL.out.json)
+            ch_publish_hostremoval = ch_publish_hostremoval.mix(HOSTILE_HOSTREMOVAL.out.json)
         }
 
-        if (params.host_fasta || params.host_genome) {
-            BOWTIE2_HOST_REMOVAL_ALIGN(
-                ch_short_reads_prepped,
-                ch_host_bowtie2index,
+        // With Deacon, the index combines host and PhiX references to remove both in a single pass
+        if (val_host_tool == 'deacon' || (!params.keep_phix && !val_skip_qc)) {
+            DEACON_HOSTREMOVAL(
+                ch_short_reads_for_merge,
+                ch_short_reads_for_merge.combine(ch_deacon_index).map { meta, _reads, _index_meta, index -> [meta, index] },
+                [],
+                null,
+                'deacon',
             )
-            ch_versions = ch_versions.mix(BOWTIE2_HOST_REMOVAL_ALIGN.out.versions)
-
-            ch_short_reads_hostremoved = BOWTIE2_HOST_REMOVAL_ALIGN.out.reads
-            ch_multiqc_files = ch_multiqc_files.mix(BOWTIE2_HOST_REMOVAL_ALIGN.out.log)
-            ch_publish_hostremoval = ch_publish_hostremoval.mix(BOWTIE2_HOST_REMOVAL_ALIGN.out.log, BOWTIE2_HOST_REMOVAL_ALIGN.out.read_ids)
-            ch_publish_hostremoval_reads = BOWTIE2_HOST_REMOVAL_ALIGN.out.reads
-        }
-        else {
-            ch_short_reads_hostremoved = ch_short_reads_prepped
+            ch_short_reads_for_merge = DEACON_HOSTREMOVAL.out.fastq_filtered
+            ch_multiqc_files = ch_multiqc_files.mix(DEACON_HOSTREMOVAL.out.summary)
+            ch_publish_hostremoval = ch_publish_hostremoval.mix(DEACON_HOSTREMOVAL.out.summary)
         }
 
-        if (!params.keep_phix && !val_skip_qc) {
-            ch_phix_fasta_for_build = ch_phix_db_file
-                .combine(ch_short_reads_prepped)
-                .map { host_fasta, _meta, _reads ->
-                    host_fasta
-                }
-                .first()
-            BOWTIE2_PHIX_REMOVAL_BUILD(
-                ch_phix_fasta_for_build
-            )
-            ch_versions = ch_versions.mix(BOWTIE2_PHIX_REMOVAL_BUILD.out.versions)
-
-            BOWTIE2_PHIX_REMOVAL_ALIGN(
-                ch_short_reads_hostremoved,
-                BOWTIE2_PHIX_REMOVAL_BUILD.out.index,
-            )
-            ch_versions = ch_versions.mix(BOWTIE2_PHIX_REMOVAL_ALIGN.out.versions)
-
-            ch_short_reads_for_merge = BOWTIE2_PHIX_REMOVAL_ALIGN.out.reads
-            ch_multiqc_files = ch_multiqc_files.mix(BOWTIE2_PHIX_REMOVAL_ALIGN.out.log)
-            ch_publish_phixremoval = ch_publish_phixremoval.mix(BOWTIE2_PHIX_REMOVAL_ALIGN.out.log)
-            ch_publish_phixremoval_reads = BOWTIE2_PHIX_REMOVAL_ALIGN.out.reads
-        }
-        else {
-            ch_short_reads_for_merge = ch_short_reads_hostremoved
+        if (val_host_tool || (!params.keep_phix && !val_skip_qc)) {
+            ch_publish_hostremoval_reads = ch_short_reads_for_merge
         }
 
         /**
@@ -180,8 +136,8 @@ workflow SHORTREAD_PREPROCESSING {
          * - No host removal and *both* --keep_phix --skip_clipping
          */
         if (!val_skip_fastqc) {
-            if (!(val_skip_qc && !(params.host_fasta || params.host_genome))) {
-                if (!(params.keep_phix && params.skip_clipping && !(params.host_genome || params.host_fasta))) {
+            if (!(val_skip_qc && !val_host_tool)) {
+                if (!(params.keep_phix && params.skip_clipping && !val_host_tool)) {
                     FASTQC_TRIMMED(
                         ch_short_reads_for_merge
                     )
@@ -262,8 +218,6 @@ workflow SHORTREAD_PREPROCESSING {
             ch_publish_clipping_reads.map { meta, f -> [meta, [clipping_reads: f]] },
             ch_publish_hostremoval.map { meta, f -> [meta, [hostremoval: f]] },
             ch_publish_hostremoval_reads.map { meta, f -> [meta, [hostremoval_reads: f]] },
-            ch_publish_phixremoval.map { meta, f -> [meta, [phixremoval: f]] },
-            ch_publish_phixremoval_reads.map { meta, f -> [meta, [phixremoval_reads: f]] },
             ch_publish_bbnorm.map { meta, fastq, log -> [meta, [bbnorm_fastq: fastq, bbnorm_log: log]] },
         ) // [val(meta), val(record)]
 }

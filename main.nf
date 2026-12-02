@@ -48,7 +48,6 @@ params {
     adapterremoval_adapter2: String = 'AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGTAGATCTCGGTGGTCGCCGTATCATT'
     keep_phix: Boolean
     phix_reference: Path?
-    save_phixremoved_reads: Boolean
     skip_fastqc: Boolean
 
     // Long read preprocessing options
@@ -72,10 +71,10 @@ params {
 
     // Decontamination options
     host_fasta: Path?
-    host_fasta_bowtie2index: Path?
     host_genome: String?
-    host_removal_verysensitive: Boolean
-    host_removal_save_ids: Boolean
+    host_deacon_index: Path?
+    hostile_index: String?
+    hostile_reference_dir: Path?
     save_hostremoved_reads: Boolean
 
     // Other preprocessing options
@@ -384,10 +383,8 @@ output {
             out.fastqc >> 'QC_shortreads/fastqc/'
             out.clipping >> "QC_shortreads/${params.clip_tool}/${meta.id}/"
             out.clipping_reads >> (params.save_clipped_reads ? "QC_shortreads/${params.clip_tool}/${meta.id}/" : null)
-            out.hostremoval >> 'QC_shortreads/remove_host/'
-            out.hostremoval_reads >> (params.save_hostremoved_reads ? 'QC_shortreads/remove_host/' : null)
-            out.phixremoval >> 'QC_shortreads/remove_phix/'
-            out.phixremoval_reads >> (params.save_phixremoved_reads ? 'QC_shortreads/remove_phix/' : null)
+            out.hostremoval >> 'QC_shortreads/host_removal/'
+            out.hostremoval_reads >> (params.save_hostremoved_reads ? 'QC_shortreads/host_removal/' : null)
             out.bbnorm_fastq >> (params.save_bbnorm_reads ? 'bbmap/bbnorm/' : null)
             out.bbnorm_log >> (params.save_bbnorm_reads ? 'bbmap/bbnorm/logs/' : null)
         }
@@ -400,10 +397,8 @@ output {
             out.nanolyse >> 'QC_longreads/NanoLyse/'
             out.nanolyse_reads >> (params.save_lambdaremoved_reads ? 'QC_longreads/NanoLyse/' : null)
             out.nanoplot >> "QC_longreads/NanoPlot/${meta.id}/"
-            out.hostremoval_index >> 'QC_longreads/minimap2/index/'
-            out.hostremoval_bam >> (params.save_hostremoved_reads ? 'QC_longreads/minimap2/align/' : null)
-            out.hostremoval_fastq >> (params.save_hostremoved_reads ? 'QC_longreads/samtools/fastq/' : null)
-            out.hostremoval_stats >> 'QC_longreads/samtools/stats/'
+            out.hostremoval >> 'QC_longreads/host_removal/'
+            out.hostremoval_reads >> (params.save_hostremoved_reads ? 'QC_longreads/host_removal/' : null)
         }
     }
     assembly {
