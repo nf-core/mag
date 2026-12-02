@@ -317,7 +317,8 @@
                     "pypolca": "0.4.0"
                 },
                 "SEMIBIN_SINGLEEASYBIN": {
-                    "SemiBin": "2.2.0"
+                    "SemiBin": "2.6.1",
+                    "cuda": "no CUDA available"
                 },
                 "SEQKIT_SEQ_MINCONTIGSIZE": {
                     "seqkit": "2.13.0"
@@ -341,7 +342,7 @@
                 }
             }
         ],
-        "timestamp": "2026-11-30T10:48:17.572382765",
+        "timestamp": "2026-12-02T08:23:46.642413198",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
