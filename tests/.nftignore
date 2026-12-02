@@ -42,6 +42,7 @@ multiqc/multiqc_data/multiqc_sources.txt
 multiqc/multiqc_data/multiqc_sources.yaml
 multiqc/multiqc_data/multiqc.log
 multiqc/multiqc_data/multiqc.parquet
+multiqc/multiqc_data/multiqc_hostile*.yaml
 multiqc/multiqc_plots/{svg,pdf,png}/*.{svg,pdf,png}
 multiqc/multiqc_report.html
 pipeline_info/*.{html,json,txt,yml}

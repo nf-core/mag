@@ -843,8 +843,6 @@
                 "multiqc_fastqc.yaml:md5,65dc911355f51fb6272969ada418d256",
                 "multiqc_fastqc_fastqc-1.yaml:md5,834af1faf3322c108fe8b2063968648b",
                 "multiqc_general_stats.yaml:md5,803c2e897efe964284c2c761e8ecc2bf",
-                "multiqc_hostile.yaml:md5,27fc99d9034079802630048b18b215d0",
-                "multiqc_hostile_hostile-1.yaml:md5,28734681c9d1fcaf57d44148b0e0f265",
                 "multiqc_seqkit_stats.yaml:md5,2e05dafe453f4592697417a4a952faf7",
                 "multiqc_seqkit_stats_seqkit-1.yaml:md5,5338a6bc21ddd63df2fa8c982a0e3d5a",
                 "porechop.yaml:md5,35d0002520a34030b8c009facc76ac23",
