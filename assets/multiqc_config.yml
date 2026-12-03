@@ -75,7 +75,7 @@ top_modules:
       path_filters:
         - "*_shortreads_hostile.json"
   - "deacon":
-      name: "Deacon: short read host removal"
+      name: "Deacon: short read host/PhiX removal"
       info: "Short reads matching the host and/or PhiX references and subsequently removed."
       path_filters:
         - "*_shortreads_deacon.json"
@@ -205,7 +205,7 @@ table_columns_placement:
     percent_aligned: 4000
     aligned_total: 4100
     percent_discarded: 4200
-  "Deacon: short read host removal":
+  "Deacon: short read host/PhiX removal":
     seqs_removed: 5000
   "Deacon: long read host removal":
     seqs_removed: 6000
@@ -257,9 +257,9 @@ table_columns_name:
     median_sequence_length: "Median length (processed)"
     total_sequences: "M Seqs (processed)"
     percent_fails: "% Fails (processed)"
-  "Deacon: short read host removal":
-    seqs_removed: "M Seqs removed (SR host)"
-    seqs_out: "M Seqs kept (SR host)"
+  "Deacon: short read host/PhiX removal":
+    seqs_removed: "M Seqs removed (SR host/PhiX)"
+    seqs_out: "M Seqs kept (SR host/PhiX)"
   "Deacon: long read host removal":
     seqs_removed: "M Seqs removed (LR host)"
     seqs_out: "M Seqs kept (LR host)"

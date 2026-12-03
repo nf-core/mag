@@ -508,7 +508,7 @@ def toolCitationText() {
 
     def host_removal = params.host_fasta || params.host_genome || params.host_deacon_index || params.hostile_index
     def text_host_removal = [
-        host_removal && params.host_removal_tool == 'hostile' ? "Host reads were removed with Hostile (Constantinides et al. 2023)." : "",
+        host_removal && params.host_removal_tool == 'hostile' ? "Host reads were removed with Hostile (Constantinides et al. 2023), which uses Bowtie2 (Langmead and Salzberg 2012) for short reads and minimap2 (Li 2018) for long reads." : "",
         host_removal && params.host_removal_tool == 'deacon' ? "Host reads were removed with Deacon (Constantinides et al. 2025)." : "",
         !params.keep_phix ? "PhiX reads were removed from short reads with Deacon (Constantinides et al. 2025)." : "",
     ]
@@ -645,7 +645,7 @@ def toolBibliographyText() {
     if (host_removal && params.host_removal_tool == 'hostile') {
         references << "<li>Constantinides, B., Hunt, M., & Crook, D. W. (2023). Hostile: accurate decontamination of microbial host sequences. Bioinformatics, 39(12), btad728. doi: 10.1093/bioinformatics/btad728</li>"
     }
-    if (!params.skip_binning || params.ancient_dna || params.run_ale || params.run_deepmased) {
+    if (!params.skip_binning || params.ancient_dna || params.run_ale || params.run_deepmased || (host_removal && params.host_removal_tool == 'hostile')) {
         references << "<li>Langmead, B. and Salzberg, S. L. 2012 Fast gapped-read alignment with Bowtie 2. Nature methods, 9(4), p. 357–359. doi: 10.1038/nmeth.1923.</li>"
         // Note: we don't have a simple way to determine if long reads are present, so we add minimap2 at the same time as Bowtie2
         references << "<li>Li, H. (2018). Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics , 34(18), 3094–3100. doi: 10.1093/bioinformatics/bty191</li>"
