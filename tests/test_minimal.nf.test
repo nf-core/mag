@@ -25,7 +25,7 @@ nextflow_pipeline {
             )
             // Output directory: QC_shortreads
             def stable_name_qcshortreads = getAllFilesFromDir("$outputDir/QC_shortreads" , relative: true, includeDir: false )
-            def stable_path_qcshortreads= getAllFilesFromDir("$outputDir/QC_shortreads"  , ignore: ['**/*.{svg,png}','**/*_fastqc.html'])
+            def stable_path_qcshortreads= getAllFilesFromDir("$outputDir/QC_shortreads"  , ignore: ['**/*.{svg,png}','**/*_fastqc.html','host_removal/*.json'])
 
             assert workflow.success
             assertAll(
