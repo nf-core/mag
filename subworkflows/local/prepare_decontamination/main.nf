@@ -56,21 +56,21 @@ workflow PREPARE_DECONTAMINATION {
     }
 
     // Hostile references are [index name or path, directory or file], as expected by HOSTILE_CLEAN
-    if (val_host_tool == 'hostile' && params.hostile_index) {
-        if (params.hostile_reference_dir) {
-            ch_shortread_hostile_reference = channel.value([params.hostile_index, params.hostile_reference_dir])
+    if (val_host_tool == 'hostile' && params.host_hostile_index) {
+        if (params.host_hostile_reference_dir) {
+            ch_shortread_hostile_reference = channel.value([params.host_hostile_index, params.host_hostile_reference_dir])
         }
         else {
-            HOSTILE_FETCH(params.hostile_index)
+            HOSTILE_FETCH(params.host_hostile_index)
             ch_shortread_hostile_reference = HOSTILE_FETCH.out.reference.first()
         }
         ch_longread_hostile_reference = ch_shortread_hostile_reference
 
         // Without a .mmi, every long-read HOSTILE_CLEAN task would build it concurrently inside the user's directory
-        if (params.hostile_reference_dir && !file("${params.hostile_reference_dir}/${params.hostile_index}.mmi").exists()) {
+        if (params.host_hostile_reference_dir && !file("${params.host_hostile_reference_dir}/${params.host_hostile_index}.mmi").exists()) {
             MINIMAP2_HOSTILE_INDEX(
                 ch_long_reads.first().map { _meta, _reads ->
-                    [[id: 'host'], file("${params.hostile_reference_dir}/${params.hostile_index}.fa.gz", checkIfExists: true)]
+                    [[id: 'host'], file("${params.host_hostile_reference_dir}/${params.host_hostile_index}.fa.gz", checkIfExists: true)]
                 }
             )
             ch_longread_hostile_reference = MINIMAP2_HOSTILE_INDEX.out.index

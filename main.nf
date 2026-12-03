@@ -74,8 +74,8 @@ params {
     host_fasta: Path?
     host_genome: String?
     host_deacon_index: Path?
-    hostile_index: String?
-    hostile_reference_dir: Path?
+    host_hostile_index: String?
+    host_hostile_reference_dir: Path?
     save_hostremoved_reads: Boolean
 
     // Other preprocessing options

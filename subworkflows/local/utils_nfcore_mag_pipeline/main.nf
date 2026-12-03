@@ -319,19 +319,19 @@ def validateInputParameters(hybrid) {
     }
 
     // Check if parameters for host contamination removal are valid
-    if ([params.host_fasta, params.host_genome, params.host_deacon_index, params.hostile_index].count { ref -> ref } > 1) {
-        error('[nf-core/mag] ERROR: More than one host reference is specified to remove host contamination! Invalid combination, please specify only one of --host_fasta, --host_genome, --host_deacon_index or --hostile_index.')
+    if ([params.host_fasta, params.host_genome, params.host_deacon_index, params.host_hostile_index].count { ref -> ref } > 1) {
+        error('[nf-core/mag] ERROR: More than one host reference is specified to remove host contamination! Invalid combination, please specify only one of --host_fasta, --host_genome, --host_deacon_index or --host_hostile_index.')
     }
     if (params.host_deacon_index && params.host_removal_tool != 'deacon') {
         error('[nf-core/mag] ERROR: --host_deacon_index requires --host_removal_tool deacon.')
     }
-    if (params.hostile_index && params.host_removal_tool != 'hostile') {
-        error('[nf-core/mag] ERROR: --hostile_index requires --host_removal_tool hostile.')
+    if (params.host_hostile_index && params.host_removal_tool != 'hostile') {
+        error('[nf-core/mag] ERROR: --host_hostile_index requires --host_removal_tool hostile.')
     }
-    if (params.hostile_reference_dir && !params.hostile_index) {
-        error('[nf-core/mag] ERROR: --hostile_reference_dir requires --hostile_index to name the index inside the directory.')
+    if (params.host_hostile_reference_dir && !params.host_hostile_index) {
+        error('[nf-core/mag] ERROR: --host_hostile_reference_dir requires --host_hostile_index to name the index inside the directory.')
     }
-    if (hybrid && (params.host_fasta || params.host_genome || params.host_deacon_index || params.hostile_index) && params.longread_filtering_tool == "filtlong" && params.longreads_length_weight > 0) {
+    if (hybrid && (params.host_fasta || params.host_genome || params.host_deacon_index || params.host_hostile_index) && params.longread_filtering_tool == "filtlong" && params.longreads_length_weight > 0) {
         log.warn("[nf-core/mag]: The parameter --longreads_length_weight is ${params.longreads_length_weight}, causing the read length being more important for long read filtering than the read quality. Set --longreads_length_weight to 1 in order to assign equal weights.")
     }
     if (params.host_genome) {
@@ -506,7 +506,7 @@ def toolCitationText() {
     ].findAll { tool -> tool != '' }
     def text_shortread_qc = "Short read preprocessing was performed with ${shortread_qc_tools.join(', ')}."
 
-    def host_removal = params.host_fasta || params.host_genome || params.host_deacon_index || params.hostile_index
+    def host_removal = params.host_fasta || params.host_genome || params.host_deacon_index || params.host_hostile_index
     def text_host_removal = [
         host_removal && params.host_removal_tool == 'hostile' ? "Host reads were removed with Hostile (Constantinides et al. 2023), which uses Bowtie2 (Langmead and Salzberg 2012) for short reads and minimap2 (Li 2018) for long reads." : "",
         host_removal && params.host_removal_tool == 'deacon' ? "Host reads were removed with Deacon (Constantinides et al. 2025)." : "",
@@ -638,7 +638,7 @@ def toolBibliographyText() {
             references << "<li>Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics, 30(15), 2114-2120. doi: 10.1093/bioinformatics/btu170</li>"
         }
     }
-    def host_removal = params.host_fasta || params.host_genome || params.host_deacon_index || params.hostile_index
+    def host_removal = params.host_fasta || params.host_genome || params.host_deacon_index || params.host_hostile_index
     if ((host_removal && params.host_removal_tool == 'deacon') || !params.keep_phix) {
         references << "<li>Constantinides, B., Lees, J., & Crook, D. W. (2025). Deacon: fast sequence filtering and contaminant depletion. bioRxiv. doi: 10.1101/2025.06.09.658732</li>"
     }

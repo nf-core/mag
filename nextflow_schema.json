@@ -343,13 +343,13 @@
                 },
                 "host_genome": {
                     "type": "string",
-                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_deacon_index` and `--hostile_index`. Host reads are removed with the tool set by `--host_removal_tool`, using an index built from the iGenomes FASTA file.",
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_deacon_index` and `--host_hostile_index`. Host reads are removed with the tool set by `--host_removal_tool`, using an index built from the iGenomes FASTA file.",
                     "description": "Name of iGenomes reference for host contamination removal."
                 },
                 "host_fasta": {
                     "type": "string",
                     "description": "Fasta reference file for host contamination removal.",
-                    "help_text": "This parameter is mutually exclusive with `--host_genome`, `--host_deacon_index` and `--hostile_index`. The reference can be masked. Host reads are removed with the tool set by `--host_removal_tool`, using an index built from this file.",
+                    "help_text": "This parameter is mutually exclusive with `--host_genome`, `--host_deacon_index` and `--host_hostile_index`. The reference can be masked. Host reads are removed with the tool set by `--host_removal_tool`, using an index built from this file.",
                     "format": "file-path",
                     "exists": true
                 },
@@ -357,19 +357,19 @@
                     "type": "string",
                     "pattern": "\\.idx$",
                     "description": "Pre-built Deacon index for host contamination removal. Requires `--host_removal_tool deacon`.",
-                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--hostile_index`. Use it to supply a pre-built index such as `panhuman-1.k31w15.idx` from https://github.com/bede/deacon. To combine it with PhiX removal, the index must use the default minimizer parameters of `deacon index build` (k=31, w=15).",
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--host_hostile_index`. Use it to supply a pre-built index such as `panhuman-1.k31w15.idx` from https://github.com/bede/deacon. To combine it with PhiX removal, the index must use the default minimizer parameters of `deacon index build` (k=31, w=15).",
                     "format": "file-path",
                     "exists": true
                 },
-                "hostile_index": {
+                "host_hostile_index": {
                     "type": "string",
                     "description": "Name of a standard Hostile index for host contamination removal, e.g. `human-t2t-hla`. Requires `--host_removal_tool hostile`.",
-                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--host_deacon_index`. The index is downloaded with `hostile index fetch` unless `--hostile_reference_dir` is set. PhiX reads are still removed with Deacon in a separate step. See https://github.com/bede/hostile for the available indexes."
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--host_deacon_index`. The index is downloaded with `hostile index fetch` unless `--host_hostile_reference_dir` is set. PhiX reads are still removed with Deacon in a separate step. See https://github.com/bede/hostile for the available indexes."
                 },
-                "hostile_reference_dir": {
+                "host_hostile_reference_dir": {
                     "type": "string",
-                    "description": "Directory containing the Hostile index named with `--hostile_index`.",
-                    "help_text": "Use this to provide a pre-downloaded or custom Hostile index and skip the download. The directory must contain a Bowtie2 index (for short reads) and/or a FASTA file (for long reads) named after `--hostile_index`, as created by `hostile index fetch`. If the minimap2 index (`<name>.mmi`) is missing, the pipeline builds it from `<name>.fa.gz`.",
+                    "description": "Directory containing the Hostile index named with `--host_hostile_index`.",
+                    "help_text": "Use this to provide a pre-downloaded or custom Hostile index and skip the download. The directory must contain a Bowtie2 index (for short reads) and/or a FASTA file (for long reads) named after `--host_hostile_index`, as created by `hostile index fetch`. If the minimap2 index (`<name>.mmi`) is missing, the pipeline builds it from `<name>.fa.gz`.",
                     "format": "directory-path",
                     "exists": true
                 },

@@ -88,7 +88,7 @@ workflow MAG {
     ////////////////////////////////////////////////////
 
     // Host and PhiX removal references; preprocessing is skipped with --assembly_input
-    def remove_host = params.host_fasta || params.host_genome || params.host_deacon_index || params.hostile_index
+    def remove_host = params.host_fasta || params.host_genome || params.host_deacon_index || params.host_hostile_index
     def host_removal_tool = remove_host && !params.assembly_input ? params.host_removal_tool : null
     def remove_phix = !params.keep_phix && !params.skip_shortread_qc && !params.assembly_input
 
