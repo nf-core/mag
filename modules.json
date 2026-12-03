@@ -258,9 +258,8 @@
                     },
                     "hostile/clean": {
                         "branch": "master",
-                        "git_sha": "967d4d52c6215df235c4445ad865084204eb2d8e",
-                        "installed_by": ["fastq_fetch_clean_hostile"],
-                        "patch": "modules/nf-core/hostile/clean/hostile-clean.diff"
+                        "git_sha": "b60d049d9990d7c86cb15b8be51f1c110f787041",
+                        "installed_by": ["fastq_fetch_clean_hostile"]
                     },
                     "hostile/fetch": {
                         "branch": "master",
@@ -451,9 +450,8 @@
                     },
                     "fastq_index_filter_deacon": {
                         "branch": "master",
-                        "git_sha": "01c364c6a13710d5be97b3db536012c79aba7dfd",
-                        "installed_by": ["fastq_decontaminate_deacon_hostile"],
-                        "patch": "subworkflows/nf-core/fastq_index_filter_deacon/fastq_index_filter_deacon.diff"
+                        "git_sha": "542f3f4b943afc5a6e3a7232817e89be9811f6d6",
+                        "installed_by": ["fastq_decontaminate_deacon_hostile"]
                     },
                     "utils_nextflow_pipeline": {
                         "branch": "master",
