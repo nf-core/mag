@@ -140,7 +140,7 @@ The following sections provide non-exhaustive ideas for adapting tool choices wh
 
 ### Preprocessing
 
-Preprocessing of short and long reads does _not_ include host depletion by default. If samples were derived from a host organism (for example, mouse, or human), removing host-derived data can improve runtime and assembly quality.
+Preprocessing of short and long reads does _not_ include host depletion by default. If samples were derived from a host organism (for example, mouse, or human), removing host-derived data can improve runtime and assembly quality. Provide the host reference with `--host_fasta`, `--host_genome`, `--host_deacon_index` or `--host_hostile_index`; reads are removed with Deacon by default, or with Hostile with `--host_removal_tool hostile`.
 
 **Recommendation**: Omit or skip preprocessing steps only on a case-by-case basis with documented justification.
 

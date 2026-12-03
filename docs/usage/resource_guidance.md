@@ -52,11 +52,16 @@ The table is ordered first by 'Source' of defaults by specificity of definition,
 | PORECHOP_PORECHOP                    | 4   | 30.GB  | 4.h  | Named customisation   |
 | CONCOCT_CONCOCT                      | 12  | 24.GB  | 16.h | Named customisation   |
 | MINIMAP2_ASSEMBLY_ALIGN              | 8   | 32.GB  | 16.h | Named customisation   |
+| DEACON_INDEX                         | 8   | 20.GB  | 4.h  | Named customisation   |
 | METABAT2_METABAT2                    | 8   | 20.GB  | 8.h  | Named customisation   |
 | ALE                                  | 1   | 18.GB  | 4.h  | Named customisation   |
 | BUSCO_BUSCO                          | 6   | 16.GB  | 12.h | Named customisation   |
+| HOSTILE_CLEAN                        | 8   | 16.GB  | 6.h  | Named customisation   |
+| HOSTILE_FETCH                        | 1   | 16.GB  | 4.h  | Named customisation   |
 | MAG_DEPTHS                           | 1   | 16.GB  | 4.h  | Named customisation   |
 | MULTIQC                              | 1   | 16.GB  | 8.h  | Named customisation   |
+| DEACON_FILTER                        | 8   | 12.GB  | 4.h  | Named customisation   |
+| DEACON_INDEXUNION                    | 8   | 12.GB  | 4.h  | Named customisation   |
 | PYPOLCA_RUN                          | 2   | 12.GB  | 8.h  | Named customisation   |
 | NANOLYSE                             | 2   | 10.GB  | 3.h  | Named customisation   |
 | BOWTIE2_ASSEMBLY_ALIGN               | 8   | 8.GB   | 8.h  | Named customisation   |
@@ -72,6 +77,7 @@ The table is ordered first by 'Source' of defaults by specificity of definition,
 | RENAME_POSTDASTOOL                   | 1   | 1.GB   | 4.h  | Named customisation   |
 | RENAME_PREDASTOOL                    | 1   | 1.GB   | 4.h  | Named customisation   |
 | SEQKIT_STATS                         | 1   | 1.GB   | 4.h  | Named customisation   |
+| BOWTIE2_HOSTILE_BUILD                | 12  | 72.GB  | 16.h | Label: process_high   |
 | COMEBIN_RUNCOMEBIN                   | 12  | 72.GB  | 16.h | Label: process_high   |
 | GENOMAD_ENDTOEND                     | 12  | 72.GB  | 16.h | Label: process_high   |
 | ADAPTERREMOVAL                       | 6   | 36.GB  | 8.h  | Label: process_medium |
@@ -98,6 +104,7 @@ The table is ordered first by 'Source' of defaults by specificity of definition,
 | FIND_CONCATENATE                     | 2   | 12.GB  | 4.h  | Label: process_low    |
 | METABINNER_BINS                      | 2   | 12.GB  | 4.h  | Label: process_low    |
 | METABINNER_KMER                      | 2   | 12.GB  | 4.h  | Label: process_low    |
+| MINIMAP2_HOSTILE_INDEX               | 2   | 12.GB  | 4.h  | Label: process_low    |
 | MINIMAP2_INDEX                       | 2   | 12.GB  | 4.h  | Label: process_low    |
 | NANOPLOT                             | 2   | 12.GB  | 4.h  | Label: process_low    |
 | NANOQ                                | 2   | 12.GB  | 4.h  | Label: process_low    |
