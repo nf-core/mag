@@ -62,6 +62,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | QUAST     | 5.0.2            |             |
 | SemiBin2  | 2.2.0            | 2.6.1       |
 | COMEBin   | 1.0.4            | 1.1.0       |
+| Deacon    |                  | 0.20.0      |
+| Hostile   |                  | 2.0.2       |
 
 ### `Deprecated`
 
