@@ -368,7 +368,7 @@
                 "hostile_reference_dir": {
                     "type": "string",
                     "description": "Directory containing the Hostile index named with `--hostile_index`.",
-                    "help_text": "Use this to provide a pre-downloaded or custom Hostile index and skip the download. The directory must contain a Bowtie2 index (for short reads) and/or a FASTA file (for long reads) named after `--hostile_index`.",
+                    "help_text": "Use this to provide a pre-downloaded or custom Hostile index and skip the download. The directory must contain a Bowtie2 index (for short reads) and/or a FASTA file (for long reads) named after `--hostile_index`, as created by `hostile index fetch`. If the minimap2 index (`<name>.mmi`) is missing, the pipeline builds it from `<name>.fa.gz`.",
                     "format": "directory-path",
                     "exists": true
                 },
