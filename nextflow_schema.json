@@ -355,6 +355,7 @@
                 },
                 "host_deacon_index": {
                     "type": "string",
+                    "pattern": "\\.idx$",
                     "description": "Pre-built Deacon index for host contamination removal. Requires `--host_removal_tool deacon`.",
                     "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--hostile_index`. Use it to supply a pre-built index such as `panhuman-1.k31w15.idx` from https://github.com/bede/deacon. To combine it with PhiX removal, the index must use the default minimizer parameters of `deacon index build` (k=31, w=15).",
                     "format": "file-path",

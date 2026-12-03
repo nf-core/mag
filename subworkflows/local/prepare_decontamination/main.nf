@@ -68,8 +68,11 @@ workflow PREPARE_DECONTAMINATION {
 
         // Without a .mmi, every long-read HOSTILE_CLEAN task would build it concurrently inside the user's directory
         if (params.hostile_reference_dir && !file("${params.hostile_reference_dir}/${params.hostile_index}.mmi").exists()) {
-            def hostile_fasta = file("${params.hostile_reference_dir}/${params.hostile_index}.fa.gz")
-            MINIMAP2_HOSTILE_INDEX(ch_long_reads.first().map { _meta, _reads -> [[id: 'host'], hostile_fasta] })
+            MINIMAP2_HOSTILE_INDEX(
+                ch_long_reads.first().map { _meta, _reads ->
+                    [[id: 'host'], file("${params.hostile_reference_dir}/${params.hostile_index}.fa.gz", checkIfExists: true)]
+                }
+            )
             ch_longread_hostile_reference = MINIMAP2_HOSTILE_INDEX.out.index
                 .map { _meta, index -> [index.name, index] }
                 .first()
