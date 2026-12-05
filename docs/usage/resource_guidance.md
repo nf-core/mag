@@ -59,6 +59,7 @@ The table is ordered first by 'Source' of defaults by specificity of definition,
 | HOSTILE_CLEAN                        | 8   | 16.GB  | 6.h  | Named customisation   |
 | HOSTILE_FETCH                        | 1   | 16.GB  | 4.h  | Named customisation   |
 | MAG_DEPTHS                           | 1   | 16.GB  | 4.h  | Named customisation   |
+| MINIMAP2_HOSTILE_INDEX               | 2   | 16.GB  | 4.h  | Named customisation   |
 | MULTIQC                              | 1   | 16.GB  | 8.h  | Named customisation   |
 | DEACON_FILTER                        | 8   | 12.GB  | 4.h  | Named customisation   |
 | DEACON_INDEXUNION                    | 8   | 12.GB  | 4.h  | Named customisation   |
@@ -104,12 +105,10 @@ The table is ordered first by 'Source' of defaults by specificity of definition,
 | FIND_CONCATENATE                     | 2   | 12.GB  | 4.h  | Label: process_low    |
 | METABINNER_BINS                      | 2   | 12.GB  | 4.h  | Label: process_low    |
 | METABINNER_KMER                      | 2   | 12.GB  | 4.h  | Label: process_low    |
-| MINIMAP2_HOSTILE_INDEX               | 2   | 12.GB  | 4.h  | Label: process_low    |
 | MINIMAP2_INDEX                       | 2   | 12.GB  | 4.h  | Label: process_low    |
 | NANOPLOT                             | 2   | 12.GB  | 4.h  | Label: process_low    |
 | NANOQ                                | 2   | 12.GB  | 4.h  | Label: process_low    |
 | SAMTOOLS_INDEX                       | 2   | 12.GB  | 4.h  | Label: process_low    |
-| SAMTOOLS_UNMAPPED                    | 2   | 12.GB  | 4.h  | Label: process_low    |
 | SPLIT_FASTA                          | 2   | 12.GB  | 4.h  | Label: process_low    |
 | SUMMARISE_PYDAMAGEBINS               | 2   | 12.GB  | 4.h  | Label: process_low    |
 | CAT_FASTQ                            | 1   | 6.GB   | 4.h  | Label: process_single |
