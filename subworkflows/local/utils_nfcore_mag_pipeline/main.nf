@@ -506,11 +506,13 @@ def toolCitationText() {
     ].findAll { tool -> tool != '' }
     def text_shortread_qc = "Short read preprocessing was performed with ${shortread_qc_tools.join(', ')}."
 
-    def host_removal = params.host_fasta || params.host_genome || params.host_deacon_index || params.host_hostile_index
+    // same conditions as in workflows/mag.nf
+    def host_removal = (params.host_fasta || params.host_genome || params.host_deacon_index || params.host_hostile_index) && !params.assembly_input
+    def remove_phix = !params.keep_phix && !params.skip_shortread_qc && !params.assembly_input
     def text_host_removal = [
         host_removal && params.host_removal_tool == 'hostile' ? "Host reads were removed with Hostile (Constantinides et al. 2023), which uses Bowtie2 (Langmead and Salzberg 2012) for short reads and minimap2 (Li 2018) for long reads." : "",
         host_removal && params.host_removal_tool == 'deacon' ? "Host reads were removed with Deacon (Constantinides et al. 2025)." : "",
-        !params.keep_phix ? "PhiX reads were removed from short reads with Deacon (Constantinides et al. 2025)." : "",
+        remove_phix ? "PhiX reads were removed from short reads with Deacon (Constantinides et al. 2025)." : "",
     ]
 
     // Note: we don't have a simple way to determine if short or long reads are present, so we add a cite for both Bowtie2 and Minimap2 with a notice to suggest deletion when appropiate.
@@ -638,8 +640,10 @@ def toolBibliographyText() {
             references << "<li>Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics, 30(15), 2114-2120. doi: 10.1093/bioinformatics/btu170</li>"
         }
     }
-    def host_removal = params.host_fasta || params.host_genome || params.host_deacon_index || params.host_hostile_index
-    if ((host_removal && params.host_removal_tool == 'deacon') || !params.keep_phix) {
+    // same conditions as in workflows/mag.nf
+    def host_removal = (params.host_fasta || params.host_genome || params.host_deacon_index || params.host_hostile_index) && !params.assembly_input
+    def remove_phix = !params.keep_phix && !params.skip_shortread_qc && !params.assembly_input
+    if ((host_removal && params.host_removal_tool == 'deacon') || remove_phix) {
         references << "<li>Constantinides, B., Lees, J., & Crook, D. W. (2025). Deacon: fast sequence filtering and contaminant depletion. bioRxiv. doi: 10.1101/2025.06.09.658732</li>"
     }
     if (host_removal && params.host_removal_tool == 'hostile') {
