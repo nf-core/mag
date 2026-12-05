@@ -258,7 +258,7 @@
                     },
                     "hostile/clean": {
                         "branch": "master",
-                        "git_sha": "b60d049d9990d7c86cb15b8be51f1c110f787041",
+                        "git_sha": "80469512865567aee270efbf832fc53e304f62e8",
                         "installed_by": ["fastq_fetch_clean_hostile"]
                     },
                     "hostile/fetch": {
@@ -445,7 +445,7 @@
                     },
                     "fastq_fetch_clean_hostile": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "80469512865567aee270efbf832fc53e304f62e8",
                         "installed_by": ["fastq_decontaminate_deacon_hostile"]
                     },
                     "fastq_index_filter_deacon": {
