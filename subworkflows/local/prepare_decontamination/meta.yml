@@ -42,19 +42,43 @@ input:
       description: Whether to remove PhiX reads from short reads
 output:
   - shortread_deacon_index:
-      type: file
       description: Deacon index for short reads; the union of host and PhiX indexes when both are removed with Deacon
-      pattern: "*.idx"
+      structure:
+        - meta:
+            type: map
+            description: Metadata map
+        - index:
+            type: file
+            description: Deacon index
+            pattern: "*.idx"
   - longread_deacon_index:
-      type: file
       description: Deacon host index for long reads
-      pattern: "*.idx"
+      structure:
+        - meta:
+            type: map
+            description: Metadata map
+        - index:
+            type: file
+            description: Deacon index
+            pattern: "*.idx"
   - shortread_hostile_reference:
-      type: directory
-      description: Hostile index name (or Bowtie2 index prefix path) and the directory containing it, for short reads
+      description: Hostile reference for short reads
+      structure:
+        - index_name:
+            type: string
+            description: Hostile index name, or Bowtie2 index prefix path within the directory
+        - reference:
+            type: directory
+            description: Directory containing the index
   - longread_hostile_reference:
-      type: directory
-      description: Hostile index name (or minimap2 index file name) and the directory or file containing it, for long reads
+      description: Hostile reference for long reads
+      structure:
+        - index_name:
+            type: string
+            description: Hostile index name, or minimap2 index file name
+        - reference:
+            type: file
+            description: Directory containing the index, or the minimap2 index file itself
 authors:
   - "@dialvarezs"
 maintainers:

@@ -339,7 +339,7 @@
                     "default": "deacon",
                     "enum": ["deacon", "hostile"],
                     "description": "Tool used to remove host reads.",
-                    "help_text": "Deacon matches reads to the host by minimizers and also removes PhiX from short reads in the same pass. Hostile aligns reads to the host with Bowtie2 (short reads) or minimap2 (long reads); PhiX is then removed with Deacon in a separate step. With `--host_fasta` or `--host_genome`, the index for the selected tool is built by the pipeline."
+                    "help_text": "Deacon matches reads to the host by minimizers and also removes PhiX from short reads in the same pass. Hostile aligns reads to the host with Bowtie2 (short reads) or minimap2 (long reads); PhiX is then removed with Deacon in a separate step. With `--host_fasta` or `--host_genome`, the index for the selected tool is built by the pipeline. Hostile does not support large Bowtie2 indexes (`.bt2l`), which are created for genomes over about 4 Gbp, so use Deacon for such hosts."
                 },
                 "host_genome": {
                     "type": "string",
