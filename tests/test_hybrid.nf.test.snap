@@ -833,7 +833,7 @@
                 "fastqc_sequence_duplication_levels_plot.yaml:md5,c1d326f4d8361f7b03b05cfda6f2e510",
                 "fastqc_sequence_length_distribution_plot.yaml:md5,a802c0e09a1a9c412e23638b53fd909b",
                 "fastqc_top_overrepresented_sequences_table.yaml:md5,1bb2745660ec721cdc51f73d448e84b3",
-                "he_reads_plots.yaml:md5,17fe62076ddea25f8533be11935aa7e0",
+                "he_reads_plots.yaml:md5,b6aefd9877bdb7fa01efe75b7cacdf32",
                 "multiqc_bakta.yaml:md5,b5b3a8207d44c294b0ecc3d5ebd6b366",
                 "multiqc_bowtie2.yaml:md5,0b2a5e630a04d45c0a916ae8801b0ac0",
                 "multiqc_busco.yaml:md5,ed1fb4ecf016d80b0bca167c4eccc6df",
@@ -850,10 +850,10 @@
                 "seqkit-stats-table.yaml:md5,fd3c6015da2d3db1d586bdce203c0d6e"
             ]
         ],
-        "timestamp": "2026-12-02T12:08:32.978097634",
+        "timestamp": "2026-12-05T15:55:42.077575207",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.6"
+            "nextflow": "26.10.7"
         }
     },
     "summary-rows": {
