@@ -34,7 +34,7 @@ nextflow_pipeline {
 
             // Output directory: Assembly
             def stable_name_assembly = getAllFilesFromDir(
-                params.outdir, include: ['Assembly/**'], relative: true, includeDir: false
+                params.outdir, include: ['Assembly/**'], ignore: ['Assembly/MYLOASM/*/myloasm_*.log'], relative: true, includeDir: false
             )
             def stable_path_assembly = getAllFilesFromDir(
                 params.outdir, include: ['Assembly/**'], ignoreFile: 'tests/.nftignore'
@@ -47,6 +47,9 @@ nextflow_pipeline {
             )
             def flye_logs = getAllFilesFromDir(
                 params.outdir, include: ['Assembly/FLYE/*.flye.log']
+            )
+            def myloasm_logs = getAllFilesFromDir(
+                params.outdir, include: ['Assembly/MYLOASM/*/myloasm_*.log']
             )
 
             // Output directory: GenomeBinning
@@ -133,6 +136,7 @@ nextflow_pipeline {
 
                 { assert snapshot(
                     "Flye: ${flye_logs.collect { file -> path("${file}").readLines().any { line -> line.contains('Final assembly:') } }.every()}",
+                    "myloasm: ${myloasm_logs.collect { file -> path("${file}").readLines().any { line -> line.contains('Assembly completed.') } }.every()}",
                     "NanoLyse: ${nanolyse_logs.collect { file -> path("${file}").readLines().any { line -> line.contains('NanoLyse finished.') } }.every()}",
                     // The log ends with the last of the component binnings that MetaBinner combines
                     "MetaBinner: ${metabinner_logs.collect { file -> path("${file}").linesGzip.last().contains('3quarter_X_cov_logtrans') }.every()}",
