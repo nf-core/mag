@@ -45,9 +45,6 @@ nextflow_pipeline {
             def concoct_logs = getAllFilesFromDir(
                 params.outdir, include: ['GenomeBinning/CONCOCT/stats/*_log.txt']
             )
-            def busco_logs = getAllFilesFromDir(
-                params.outdir, include: ['GenomeBinning/QC/BUSCO/*/*-busco.log']
-            )
             def dastool_logs = getAllFilesFromDir(
                 params.outdir, include: ['GenomeBinning/DASTool/*.log']
             )
@@ -72,7 +69,7 @@ nextflow_pipeline {
             def dastool_unbins = getAllFilesFromDir(
                 params.outdir, include: ['GenomeBinning/DASTool/unbinned/*.fa.gz']
             )
-            def busco_summary = "${params.outdir}/GenomeBinning/QC/busco_summary.tsv"
+            def checkm2_summary = "${params.outdir}/GenomeBinning/QC/checkm2_summary.tsv"
             def bin_summary = "${params.outdir}/GenomeBinning/bin_summary.tsv"
 
             // Output directory: multiqc
@@ -106,10 +103,10 @@ nextflow_pipeline {
                 // CSV checks
                 { assert path(bin_summary).csv(sep: "\t").rowCount > 0 },
                 { assert path(bin_summary).csv(sep: "\t").rowCount == dastool_bins.size() },
-                { assert path(busco_summary).csv(sep: "\t").rowCount > 0 },
+                { assert path(checkm2_summary).csv(sep: "\t").rowCount > 0 },
                 { assert snapshot(
                     path(bin_summary).csv(sep: "\t").rowCount,
-                    path(busco_summary).csv(sep: "\t").rowCount,
+                    path(checkm2_summary).csv(sep: "\t").rowCount,
                 ).match("csv-rows") },
 
                 // Log checks
@@ -119,10 +116,6 @@ nextflow_pipeline {
                 },
                 { assert concoct_logs.collect {
                         log -> log.readLines().last().contains('CONCOCT Finished')
-                    }.every()
-                },
-                { assert busco_logs.collect {
-                        log -> log.readLines().any { it.contains('BUSCO analysis done.') }
                     }.every()
                 },
                 { assert dastool_logs.collect {

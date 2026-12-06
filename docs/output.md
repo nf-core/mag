@@ -202,7 +202,7 @@ Trimmed (short) reads are assembled with both megahit and SPAdes. Hybrid assembl
 - `Assembly/MEGAHIT/`
   - `[sample/group].contigs.fa.gz`: Compressed metagenome assembly in fasta format
   - `[sample/group].log`: Log file
-  - `QC/[sample/group]/`: Directory containing QUAST files and Bowtie2 mapping logs
+  - `QC/[sample/group]/`: Directory containing SeqKit statistics and Bowtie2 mapping logs
     - `MEGAHIT-[sample].bowtie2.log`: Bowtie2 log file indicating how many reads have been mapped from the sample that the metagenome was assembled from, only present if `--coassemble_group` is not set.
     - `MEGAHIT-[sample/group]-[sampleToMap].bowtie2.log`: Bowtie2 log file indicating how many reads have been mapped from the respective sample ("sampleToMap").
     - `MEGAHIT-[sample].[bam/bai]`: Optionally saved BAM file of the Bowtie2 mapping of reads against the assembly. These mappings are against the assembly filtered by `--min_contig_size` and are used for binning.
@@ -222,7 +222,7 @@ Trimmed (short) reads are assembled with both megahit and SPAdes. Hybrid assembl
   - `[sample/group].assembly.gfa.gz`: Compressed assembly graph in gfa format
   - `[sample/group].contigs.fa.gz`: Compressed assembled contigs in fasta format
   - `[sample/group].spades.log`: Log file
-  - `QC/[sample/group]/`: Directory containing QUAST files and Bowtie2 mapping logs
+  - `QC/[sample/group]/`: Directory containing SeqKit statistics and Bowtie2 mapping logs
     - `SPAdes-[sample].bowtie2.log`: Bowtie2 log file indicating how many reads have been mapped from the sample that the metagenome was assembled from, only present if `--coassemble_group` is not set.
     - `SPAdes-[sample/group]-[sampleToMap].bowtie2.log`: Bowtie2 log file indicating how many reads have been mapped from the respective sample ("sampleToMap").
     - `SPAdes-[sample].[bam/bai]`: Optionally saved BAM file of the Bowtie2 mapping of reads against the assembly. These mappings are against the assembly filtered by `--min_contig_size` and are used for binning.
@@ -242,7 +242,7 @@ SPAdesHybrid is a part of the [SPAdes](http://cab.spbu.ru/software/spades/) soft
   - `[sample/group].assembly.gfa.gz`: Compressed assembly graph in gfa format
   - `[sample/group].contigs.fa.gz`: Compressed assembled contigs in fasta format
   - `[sample/group].spades.log`: Log file
-  - `QC/[sample/group]/`: Directory containing QUAST files and Bowtie2 mapping logs
+  - `QC/[sample/group]/`: Directory containing SeqKit statistics and Bowtie2 mapping logs
     - `SPAdesHybrid-[sample].bowtie2.log`: Bowtie2 log file indicating how many reads have been mapped from the sample that the metagenome was assembled from, only present if `--coassemble_group` is not set.
     - `SPAdesHybrid-[sample/group]-[sampleToMap].bowtie2.log`: Bowtie2 log file indicating how many reads have been mapped from the respective sample ("sampleToMap").
     - `SPAdesHybrid-[sample].[bam/bai]`: Optionally saved BAM file of the Bowtie2 mapping of reads against the assembly. These mappings are against the assembly filtered by `--min_contig_size` and are used for binning.
@@ -263,7 +263,7 @@ SPAdesHybrid is a part of the [SPAdes](http://cab.spbu.ru/software/spades/) soft
   - `[sample/group].assembly_graph.gfa.gz`: Compressed assembly graph in gfa format
   - `[sample/group].assembly.fa.gz`: Compressed assembled contigs in fasta format
   - `[sample/group].flye.log`: Log file
-  - `QC/[sample/group]/`: Directory containing QUAST files
+  - `QC/[sample/group]/`: Directory containing SeqKit statistics
 
 </details>
 
@@ -277,7 +277,23 @@ SPAdesHybrid is a part of the [SPAdes](http://cab.spbu.ru/software/spades/) soft
 - `Assembly/METAMDBG/`
   - `[sample/group].contigs.fa.gz`: Compressed assembled contigs in fasta format
   - `[sample/group].metaMDBG.log`: Log file
-  - `QC/[sample/group]/`: Directory containing QUAST files
+  - `QC/[sample/group]/`: Directory containing SeqKit statistics
+
+</details>
+
+### myloasm
+
+[myloasm](https://github.com/bluenote-1577/myloasm) is a metagenome assembler for modern long reads (PacBio HiFi and Nanopore R10.4). It is not run on PacBio CLR reads.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `Assembly/MYLOASM/`
+  - `MYLOASM-[sample/group]/`
+    - `MYLOASM-[sample/group].assembly_primary.fa.gz`: Compressed assembled contigs in fasta format
+    - `MYLOASM-[sample/group].final_contig_graph.gfa.gz`: Compressed assembly graph in gfa format
+    - `myloasm_*.log`: Log file
+  - `QC/[sample/group]/`: Directory containing SeqKit statistics
 
 </details>
 
@@ -295,26 +311,15 @@ SPAdesHybrid is a part of the [SPAdes](http://cab.spbu.ru/software/spades/) soft
 
 </details>
 
-### Metagenome QC with QUAST
+### Metagenome QC with SeqKit
 
-[QUAST](http://cab.spbu.ru/software/quast/) is a tool that evaluates metagenome assemblies by computing various metrics. The QUAST output is also included in the MultiQC report, as well as in the assembly directories themselves.
+[SeqKit](https://bioinf.shenwei.me/seqkit/) `stats` computes basic assembly statistics, such as the number of contigs, total length, largest contig, GC content, N50 and N90. The statistics are included in the MultiQC report and in the assembly directories.
 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `Assembly/[assembler]/QC/[sample/group]/QUAST/`
-  - `report.*`: QUAST report in various formats, such as html, pdf, tex, tsv, or txt
-  - `transposed_report.*`: QUAST report that has been transposed into wide format (tex, tsv, or txt)
-  - `quast.log`: QUAST log file
-  - `metaquast.log`: MetaQUAST log file
-  - `icarus.html`: Icarus main menu with links to interactive viewers
-  - `icarus_viewers/contig_size_viewer.html`: Diagram of contigs that are ordered from longest to shortest
-  - `basic_stats/cumulative_plot.pdf`: Shows the growth of contig lengths (contigs are ordered from largest to shortest)
-  - `basic_stats/GC_content_plot.pdf`: Shows the distribution of GC content in the contigs
-  - `basic_stats/[assembler]-[sample/group]_GC_content_plot.pdf`: Histogram of the GC percentage for the contigs
-  - `basic_stats/Nx_plot.pdf`: Plot of Nx values as x varies from 0 to 100%.
-  - `predicted_genes/[assembler]-[sample/group].rna.gff`: Contig positions for rRNA genes in gff version 3 format
-  - `predicted_genes/barrnap.log`: Barrnap log file (ribosomal RNA predictor)
+- `Assembly/[assembler]/QC/[sample/group]/`
+  - `[assembler]-[sample/group]-assembly_stats.tsv`: SeqKit statistics of the assembly
 
 </details>
 
@@ -427,7 +432,7 @@ These depth files are used for downstream binning steps.
 
 </details>
 
-All the files and contigs in these folders will be assessed by QUAST and BUSCO.
+All the files and contigs in these folders will be assessed by SeqKit and BUSCO.
 
 All other files that were discarded by the tool, or from the low-quality unbinned contigs, can be found here.
 
@@ -459,7 +464,7 @@ Files in these two folders contain all contigs of an assembly.
 
 </details>
 
-All the files and contigs in these folders will be assessed by QUAST and BUSCO.
+All the files and contigs in these folders will be assessed by SeqKit and BUSCO.
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -492,7 +497,7 @@ Files in these two folders contain all contigs of an assembly.
 
 </details>
 
-All the files and contigs in these folders will be assessed by QUAST and BUSCO, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
+All the files and contigs in these folders will be assessed by SeqKit and BUSCO, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
 
 Note that CONCOCT does not output what it considers 'unbinned' contigs, therefore no 'discarded' contigs are produced here. You may still need to do your own manual curation of the resulting bins.
 
@@ -507,12 +512,13 @@ Note that CONCOCT does not output what it considers 'unbinned' contigs, therefor
   - `bins/[assembler]-[binner]-[sample/group]/comebin_res_bins/[assembler]-[binner]-[sample/group].*.fa.gz`: Genome bins retrieved from input assembly.
   - `stats/[assembler]-[binner]-[sample/group]/comebin.log`: COMEBin log file.
   - `stats/[assembler]-[binner]-[sample/group]/comebin_res.tsv`: TSV mapping the output clusters to contigs.
-  - `stats/[assembler]-[binner]-[sample/group]/covembeddings.tsv`: TSV describing the embeddings of the contigs.
-  - `stats/[assembler]-[binner]-[sample/group]/embeddings.tsv`: TSV describing the embeddings of the contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/covembeddings.npy`: NumPy array with the coverage embeddings of the contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/embeddings.npy`: NumPy array with the combined embeddings of the contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/embedding_ids.txt`: Contig names, in the row order of both embedding arrays.
 
 </details>
 
-All the files and contigs in these folders will be assessed by QUAST and BUSCO, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
+All the files and contigs in these folders will be assessed by SeqKit and BUSCO, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
 
 Note that COMEBin does not output what it considers 'unbinned' contigs, therefore no 'discarded' contigs are produced here. You may still need to do your own manual curation of the resulting bins.
 
@@ -531,7 +537,7 @@ Note that COMEBin does not output what it considers 'unbinned' contigs, therefor
 
 </details>
 
-All the files and contigs in these folders will be assessed by QUAST and binning QC tools, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
+All the files and contigs in these folders will be assessed by SeqKit and binning QC tools, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
 
 ### SemiBin2
 
@@ -546,7 +552,7 @@ All the files and contigs in these folders will be assessed by QUAST and binning
 
 </details>
 
-All the files and contigs in these folders will be assessed by QUAST and binning QC tools, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
+All the files and contigs in these folders will be assessed by SeqKit and binning QC tools, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
 
 Note that SemiBin2 does not output what it considers 'unbinned' contigs, therefore no 'discarded' contigs are produced here. You may still need to do your own manual curation of the resulting bins.
 
@@ -573,9 +579,31 @@ DAS Tool will remove contigs from bins that do not pass additional filtering cri
 
 </details>
 
-By default, only the raw bins (and unbinned contigs) from the actual binning methods, but not from the binning refinement with DAS Tool, will be used for downstream bin quality control, annotation and taxonomic classification. The parameter `--postbinning_input` can be used to change this behaviour.
+By default, only the raw bins (and unbinned contigs) from the actual binning methods, but not from the binning refinement with DAS Tool or Binette, will be used for downstream bin quality control, annotation and taxonomic classification. The parameter `--postbinning_input` can be used to change this behaviour.
 
 ⚠️ Due to the ability to perform downstream QC of both raw and refined bins in parallel (via `--postbinning_input`), bin names in DAS Tool's `*_allBins.eval` file will include `Refined`. However for this particular file, they _actually_ refer to the 'raw' input bins. The pipeline renames the input files prior to running DASTool to ensure they can be disambiguated from the original bin files in the downstream QC steps.
+
+### Binette
+
+[Binette](https://github.com/genotoul-bioinfo/Binette) is a bin refinement tool that builds new candidate bins from the intersections, differences and unions of the input bin sets. It assesses every candidate bin with CheckM2 and keeps the best non-redundant set of bins for each assembly. nf-core/mag runs it with `--refine_bins_binette`, using the bins of all enabled binners as input. Binette runs independently of DAS Tool, so both can be enabled at the same time.
+
+Binette needs a CheckM2 database. The pipeline uses the database given with `--checkm2_db`, or downloads one otherwise (see `--checkm2_db_version`).
+
+When Prodigal is run (i.e. without `--skip_prodigal`), Binette reuses its protein predictions instead of predicting genes again. In that case, Binette does not report the coding density of the bins. With `--ancient_dna`, Binette always predicts genes itself, as the binned contigs are damage-corrected.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `GenomeBinning/Binette/`
+  - `[assembler]-BinetteRefined-[sample/group].final_bins_quality_reports.tsv`: CheckM2 completeness and contamination, and Binette score, of the refined bins.
+  - `[assembler]-BinetteRefined-[sample/group].final_contig_to_bin.tsv`: Contig to bin assignment of the refined bins.
+  - `input_bins_quality_reports/[assembler]-BinetteRefined-[sample/group].*.tsv`: CheckM2 completeness and contamination of the input bins, one file per input bin set.
+  - `bins/[assembler]-BinetteRefined-[sample/group].*.fa.gz`: Refined bins in fasta format.
+  - `unbinned/[assembler]-BinetteUnbinned-[sample/group].fa.gz`: Contigs not assigned to any refined bin, in fasta format. Binette does not report these, so the pipeline derives them from the assembly and `final_contig_to_bin.tsv`.
+
+</details>
+
+Refined bins are only used for downstream bin quality control, annotation and taxonomic classification if `--postbinning_input` is set to `refined_bins_only` or `both`.
 
 ### Tiara
 
@@ -616,29 +644,16 @@ The pipeline also generates a 'contig to bin map' to help users explore track wh
   - `contig_to_bin_map.tsv`: Tab-separated file with columns: assembly ID, contig_id, binner, and bin ID, for all contigs of all bins (and refined bins, if activated) in the run.
 </details>
 
-### QC for metagenome assembled genomes with QUAST
+### QC for metagenome assembled genomes with SeqKit
 
-[QUAST](http://cab.spbu.ru/software/quast/) is a tool that evaluates genome assemblies by computing various metrics. The QUAST output is in the bin directories shown below. This QUAST output is not shown in the MultiQC report.
+[SeqKit](https://bioinf.shenwei.me/seqkit/) `stats` computes basic statistics for each bin, such as the number of contigs, total length, largest contig, GC content, N50 and N90. The statistics are included in the MultiQC report and in `bin_summary.tsv`, where the columns use QUAST names (`# contigs`, `Total length`, `Largest contig`, `GC (%)`, `N50`, `N90` and `L50`).
 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `GenomeBinning/QC/QUAST/[assembler]-[bin]/`
-  - `report.*`: QUAST report in various formats, such as html, pdf, tex, tsv, or txt
-  - `transposed_report.*`: QUAST report that has been transposed into wide format (tex, tsv, or txt)
-  - `quast.log`: QUAST log file
-  - `metaquast.log`: MetaQUAST log file
-  - `icarus.html`: Icarus main menu with links to interactive viewers
-  - `icarus_viewers/contig_size_viewer.html`: Diagram of contigs that are ordered from longest to shortest
-  - `basic_stats/cumulative_plot.pdf`: Shows the growth of contig lengths (contigs are ordered from largest to shortest)
-  - `basic_stats/GC_content_plot.pdf`: Shows the distribution of GC content in the contigs
-  - `basic_stats/[assembler]-[bin]_GC_content_plot.pdf`: Histogram of the GC percentage for the contigs
-  - `basic_stats/Nx_plot.pdf`: Plot of Nx values as x varies from 0 to 100%.
-  - `predicted_genes/[assembler]-[bin].rna.gff`: Contig positions for rRNA genes in gff version 3 format
-  - `predicted_genes/barrnap.log`: Barrnap log file (ribosomal RNA predictor)
 - `GenomeBinning/QC/`
-  - `[assembler]-[binner]-[domain]-[refinement]-[sample/group]-quast_summary.tsv`: QUAST output summarized per sample/condition.
-  - `quast_bin_summary.tsv`: QUAST output for all bins summarized
+  - `[assembler]-[binner]-[domain]-[refinement]-[sample/group]-bin_stats.tsv`: SeqKit statistics per sample/condition, one row per bin.
+  - `seqkit_bin_summary.tsv`: SeqKit statistics for all bins
 
 </details>
 
@@ -783,7 +798,7 @@ If `--gunc_save_db` is specified, the output directory will also contain the req
 
 Only bins passing a minimum completeness/contamination threshold (`--dereplicate_min_completeness`, default 50%; `--dereplicate_max_contamination`, default 10%) are dereplicated, since ANI estimates on poor-quality bins aren't trustworthy; bins below that threshold are excluded from clustering entirely rather than being force-assigned to a cluster, and consequently never reach GTDB-Tk, CAT/BAT or Prokka either, since those only run on cluster representatives. If every bin in a study happens to fail the threshold, dereplication is skipped for that run with a warning, rather than failing: [Galah crashes outright](https://github.com/wwood/galah/issues/75) rather than handling zero qualifying genomes gracefully. Leftover unbinned-contig pseudo-bins are excluded from clustering unconditionally, regardless of QC results, since they aren't real curated genomes; the same is true for GTDB-Tk classification whether or not `--dereplicate` is set (a bin QC tool would need to have assessed them for GTDB-Tk to consider them, which normally doesn't happen).
 
-Dereplication is off by default. Enable it with `--dereplicate` (requires `--run_checkm2`, `--run_checkm` and/or `--run_busco`, and cannot be combined with `--skip_binqc`, since Galah picks representatives using each bin's best-available completeness/contamination estimate -- see the [note on bin dereplication](usage.md#a-note-on-bin-dereplication) for how that estimate is chosen when more than one tool assessed a bin). When enabled, GTDB-Tk and the CAT/BAT bin-classification step run on cluster representatives only, and their taxonomic assignment is copied to the rest of each cluster in `bin_summary.tsv` (see [below](#additional-summary-for-binned-genomes)) rather than left blank. Prokka annotation also runs on representatives only by default; set `--dereplicate_annotate_all` to annotate every bin regardless of cluster membership, e.g. for pan-genome analyses that need per-strain gene content. MetaEuk (eukaryotic bins) and the CAT/BAT unbinned-contig classification leg are unaffected by dereplication, since neither of those operates on the set of bins being dereplicated.
+Dereplication is off by default. Enable it with `--dereplicate` (requires `--run_checkm2`, `--run_checkm` and/or `--run_busco`, and cannot be combined with `--skip_binqc`, since Galah picks representatives using each bin's best-available completeness/contamination estimate -- see the [note on bin dereplication](usage.md#a-note-on-bin-dereplication) for how that estimate is chosen when more than one tool assessed a bin). When enabled, GTDB-Tk and the CAT/BAT bin-classification step run on cluster representatives only, and their taxonomic assignment is copied to the rest of each cluster in `bin_summary.tsv` (see [below](#additional-summary-for-binned-genomes)) rather than left blank. Prokka and Bakta annotations also run on representatives only by default; set `--dereplicate_annotate_all` to annotate every bin regardless of cluster membership, e.g. for pan-genome analyses that need per-strain gene content. MetaEuk (eukaryotic bins) and the CAT/BAT unbinned-contig classification leg are unaffected by dereplication, since neither of those operates on the set of bins being dereplicated.
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -882,6 +897,28 @@ Whole genome annotation is the process of identifying features of interest in a 
 
 </details>
 
+### Bakta
+
+[Bakta](https://github.com/oschwengers/bakta) is a software tool for rapid, standardised annotation of bacterial MAGs. It detects and annotates tRNA, tmRNA, rRNA and ncRNA genes, CRISPR arrays, CDS, pseudogenes and small ORFs, and produces standards-compliant output files. Bakta is an alternative to [Prokka](#prokka) and can be run alongside or instead of it.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `Annotation/Bakta/[assembler]/`
+  - `[assembler]-[binner]-[bin].gff3`: annotation in GFF3 format, containing both sequences and annotations
+  - `[assembler]-[binner]-[bin].gbff`: annotation in multi-record GenBank format, containing both sequences and annotations
+  - `[assembler]-[binner]-[bin].embl`: annotation in multi-record EMBL format, containing both sequences and annotations
+  - `[assembler]-[binner]-[bin].fna`: nucleotide FASTA file of the input contig sequences
+  - `[assembler]-[binner]-[bin].faa`: protein FASTA file of the translated CDS and small ORF sequences
+  - `[assembler]-[binner]-[bin].ffn`: nucleotide FASTA file of all annotated features
+  - `[assembler]-[binner]-[bin].tsv`: tab-separated file of all annotated features
+  - `[assembler]-[binner]-[bin].hypotheticals.tsv`: tab-separated file with additional information on hypothetical protein CDS
+  - `[assembler]-[binner]-[bin].hypotheticals.faa`: protein FASTA file of the hypothetical protein CDS
+  - `[assembler]-[binner]-[bin].txt`: plain-text summary of the annotation, also included in the MultiQC report
+  - `[assembler]-[binner]-[bin].json`: all annotation and sequence information in machine-readable JSON format
+
+</details>
+
 ### MetaEuk
 
 In cases where eukaryotic genomes are recovered in binning, [MetaEuk](https://github.com/soedinglab/metaeuk) is also available to annotate eukaryotic genomes quickly with standards-compliant output files.
@@ -902,13 +939,13 @@ In cases where eukaryotic genomes are recovered in binning, [MetaEuk](https://gi
 <details markdown="1">
 <summary>Output files</summary>
 
-- `GenomeBinning/bin_summary.tsv`: Summary of bin sequencing depths together with any BUSCO, CheckM, CheckM2, QUAST, CAT, GTDB-Tk, pyDamage, [dereplication](#dereplication) results, when any activated.
+- `GenomeBinning/bin_summary.tsv`: Summary of bin sequencing depths together with any BUSCO, CheckM, CheckM2, SeqKit, CAT, GTDB-Tk, pyDamage, [dereplication](#dereplication) results, when any activated.
 
 </details>
 
 This `bin_summary.tsv` is the primary output file from nf-core/mag, giving the most comprehensive overview of the quality and taxonomic classification of all bins produced by the pipeline.
 
-This will also include rows for refined bins if `--refine_bins_dastool` binning refinement is performed.
+This will also include rows for refined bins if `--refine_bins_dastool` or `--refine_bins_binette` binning refinement is performed. The `binner` column gives the tool that produced each bin: the binner for raw bins, and `DASTool` or `Binette` for refined bins.
 Note that in contrast to the other tools, for CheckM the bin name given in the column "Bin Id" does not contain the ".fa" extension.
 
 All columns other than the primary `bin` key column, and the `Depth <sample name>` columns, will include a suffix specifying from which bin QC tool the column is derived from to distinguish identically named columns from different tools.
@@ -925,7 +962,7 @@ For non-representative bins, the `classification_gtdbtk` and `CAT_rank_catpack` 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `GenomeBinning/BIgMAG/bigmag_summary.tsv`: Summary of bin sequencing depths together with GUNC, QUAST, GTDB-Tk, BUSCO and CheckM2 results.
+- `GenomeBinning/BIgMAG/bigmag_summary.tsv`: Summary of bin sequencing depths together with GUNC, SeqKit, GTDB-Tk, BUSCO and CheckM2 results.
 
 </details>
 
@@ -999,7 +1036,7 @@ Summary tool-specific plots and tables of following tools are currently displaye
 - Adapter Removal
 - bowtie2
 - BUSCO
-- QUAST
+- SeqKit
 - PROKKA
 - BUSCO
 - CheckM

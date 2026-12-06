@@ -112,7 +112,7 @@ The assembly CSV file should contain the following columns:
 
 `id,group,assembler,fasta`
 
-Where `id` is the ID of the assembly, group is the assembly/binning group (see samplesheet information section for more details), `assembler` is the assembler used to produce the assembly (one of `MEGAHIT`, `SPAdes`, `SPAdesHybrid`, `Flye`, `MetaMDBG` or `myloasm`), and `fasta` is the path to the assembly fasta file. Input fasta files can be compressed or uncompressed, but compressed assemblies will be automatically uncompressed for use within the pipeline. The exact information required for each supplied assembly depends on whether the assemblies provided are single assemblies or group-wise co-assemblies. For the following example `--input` CSV:
+Where `id` is the ID of the assembly, group is the assembly/binning group (see samplesheet information section for more details), `assembler` is the assembler used to produce the assembly (one of `MEGAHIT`, `SPAdes`, `SPAdesHybrid`, `Flye`, `MetaMDBG` or `Myloasm`), and `fasta` is the path to the assembly fasta file. Input fasta files can be compressed or uncompressed, but compressed assemblies will be automatically uncompressed for use within the pipeline. The exact information required for each supplied assembly depends on whether the assemblies provided are single assemblies or group-wise co-assemblies. For the following example `--input` CSV:
 
 ```csv title="samplesheet.csv"
 sample,group,short_reads_1,short_reads_2,short_reads_platform
@@ -325,6 +325,8 @@ If `-profile` is not specified, the pipeline will run locally and expect all sof
   - A generic configuration profile to enable [Wave](https://seqera.io/wave/) containers. Use together with one of the above (requires Nextflow `24.03.0-edge` or later).
 - `conda`
   - A generic configuration profile to be used with [Conda](https://conda.io/docs/). Please only use Conda as a last resort i.e. when it's not possible to run the pipeline with Docker, Singularity, Podman, Shifter, Charliecloud, or Apptainer.
+- `gpu`
+  - Runs SemiBin2 and COMEBin on a GPU, using CUDA-enabled containers or Conda environments. Combine it with a software profile, for example `-profile docker,gpu`. Docker, Singularity and Apptainer receive the flags that expose the host GPUs.
 
 ### `-resume`
 
@@ -484,26 +486,37 @@ In this case, DAS Tool has not necessarily failed but was unable to complete the
 
 If you are regularly getting such errors, you can try reducing the `--refine_bins_dastool_threshold` value, which will modify the scoring threshold defined in the [DAS Tool publication](https://www.nature.com/articles/s41564-018-0171-1).
 
+### Choosing a refinement tool
+
+The pipeline supports two bin refinement tools, [DAS Tool](https://github.com/cmks/DAS_Tool) (`--refine_bins_dastool`) and [Binette](https://github.com/genotoul-bioinfo/Binette) (`--refine_bins_binette`).
+Both need at least two binners to be enabled.
+They run independently on the same input bins, so you can enable both and compare their refined bins.
+Each tool produces its own set of refined bins, and both sets are sent downstream when `--postbinning_input` is `refined_bins_only` or `both`.
+
+Binette assesses bin quality with CheckM2.
+It uses the database given with `--checkm2_db`, or downloads one otherwise.
+The same database is shared with CheckM2 bin QC (`--run_checkm2`), so it is only downloaded once.
+
 ### Reducing downstream runtime with `--postbinning_input`
 
 By default (`--postbinning_input raw_bins_only`), the raw output of every enabled binner is sent on to bin quality control (CheckM2/BUSCO).
 With more than one binner enabled, this means several likely redundant versions of the same underlying genome each pay the full CheckM2/BUSCO cost.
-Setting `--postbinning_input refined_bins_only` restricts this to DAS Tool's refined bins instead, which can substantially cut this cost whenever more than one binner is enabled; `both` runs it on both sets, useful for comparing raw vs. refined bins but paying the cost of both.
+Setting `--postbinning_input refined_bins_only` restricts this to the refined bins of DAS Tool and/or Binette instead, which can substantially cut this cost whenever more than one binner is enabled; `both` runs it on both sets, useful for comparing raw vs. refined bins but paying the cost of both.
 
-Taxonomic classification (GTDB-Tk, CAT/BAT) and Prokka annotation are affected differently, and it depends on whether `--dereplicate` is also set.
+Taxonomic classification (GTDB-Tk, CAT/BAT) and Prokka and Bakta annotation are affected differently, and it depends on whether `--dereplicate` is also set.
 Without dereplication, they too run directly on whatever `--postbinning_input` selects, so `refined_bins_only` reduces their cost the same way it does for CheckM2/BUSCO.
 With dereplication, they instead run only on Galah's cluster representatives, regardless of `--postbinning_input` -- so that parameter no longer directly bounds their cost.
 What it changes in that case is the pool Galah dereplicates from: `raw_bins_only` hands Galah every binner's bins together, so it ends up deduplicating across binners as well as across samples, while `refined_bins_only` gives Galah DAS Tool's already per-sample-deduplicated bins, a smaller and cleaner pool that's cheaper for Galah itself and less likely to cluster near-duplicate same-sample bins for uninteresting reasons.
 
 ## A note on bin dereplication
 
-With `--dereplicate`, [Galah](https://github.com/wwood/galah) clusters bins by average nucleotide identity (ANI) across the _whole study_ and picks one representative genome per cluster, using each bin's best-available completeness/contamination estimate to choose the representative (`--run_checkm2`, `--run_checkm` and/or `--run_busco` is required, and `--skip_binqc` must not be set). When more than one tool assessed the same bin, whichever tool's own reading clears the dereplication thresholds below is preferred -- the same any-tool-passes philosophy GTDB-Tk's own bin filter uses, so the two subworkflows agree on which bins are good enough; CheckM2 > CheckM > BUSCO priority only breaks a tie among readings that all pass, or applies when none of them do. This is different from DAS Tool's bin refinement above: DAS Tool picks the best bin definition among multiple binners for the _same_ sample/assembly, while dereplication clusters bins _across_ samples that likely represent the same organism, so GTDB-Tk, the CAT/BAT bin-classification leg, and Prokka annotation aren't run redundantly on near-identical genomes recovered independently from multiple samples.
+With `--dereplicate`, [Galah](https://github.com/wwood/galah) clusters bins by average nucleotide identity (ANI) across the _whole study_ and picks one representative genome per cluster, using each bin's best-available completeness/contamination estimate to choose the representative (`--run_checkm2`, `--run_checkm` and/or `--run_busco` is required, and `--skip_binqc` must not be set). When more than one tool assessed the same bin, whichever tool's own reading clears the dereplication thresholds below is preferred -- the same any-tool-passes philosophy GTDB-Tk's own bin filter uses, so the two subworkflows agree on which bins are good enough; CheckM2 > CheckM > BUSCO priority only breaks a tie among readings that all pass, or applies when none of them do. This is different from DAS Tool's bin refinement above: DAS Tool picks the best bin definition among multiple binners for the _same_ sample/assembly, while dereplication clusters bins _across_ samples that likely represent the same organism, so GTDB-Tk, the CAT/BAT bin-classification leg, and Prokka and Bakta annotation aren't run redundantly on near-identical genomes recovered independently from multiple samples.
 
 This is most worth enabling for multi-sample studies where the same organism is likely to be recovered independently in several samples; for single-sample runs, or studies where samples are unlikely to share organisms, dereplication has little to cluster and can safely be left off.
 
-Only bins passing `--dereplicate_min_completeness` (default 50%) and `--dereplicate_max_contamination` (default 10%) are dereplicated; bins below/above those are excluded from clustering entirely rather than being force-assigned to a cluster, since ANI estimates on poor-quality bins aren't trustworthy. Since GTDB-Tk, CAT/BAT and Prokka only see cluster representatives when `--dereplicate` is on, these bins never reach them either -- the same exclusion as for eukaryotic and leftover unbinned-contig bins, just via Galah's own quality filter rather than mag's. If every bin in a study happens to fail that threshold, dereplication is skipped for that run with a warning rather than failing the pipeline.
+Only bins passing `--dereplicate_min_completeness` (default 50%) and `--dereplicate_max_contamination` (default 10%) are dereplicated; bins below/above those are excluded from clustering entirely rather than being force-assigned to a cluster, since ANI estimates on poor-quality bins aren't trustworthy. Since GTDB-Tk, CAT/BAT, Prokka and Bakta only see cluster representatives when `--dereplicate` is on, these bins never reach them either -- the same exclusion as for eukaryotic and leftover unbinned-contig bins, just via Galah's own quality filter rather than mag's. If every bin in a study happens to fail that threshold, dereplication is skipped for that run with a warning rather than failing the pipeline.
 
-The ANI clustering threshold itself is `--dereplicate_ani` (default 95%, species-level). Prokka annotation runs on cluster representatives only by default; set `--dereplicate_annotate_all` to annotate every bin regardless of cluster membership, e.g. for pan-genome analyses that need per-strain gene content.
+The ANI clustering threshold itself is `--dereplicate_ani` (default 95%, species-level). Prokka and Bakta annotation run on cluster representatives only by default; set `--dereplicate_annotate_all` to annotate every bin regardless of cluster membership, e.g. for pan-genome analyses that need per-strain gene content.
 
 See [the output documentation](output.md#dereplication) for the resulting output files and the new `bin_summary.tsv` columns.
 

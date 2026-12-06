@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
+- [#1145](https://github.com/nf-core/mag/pull/1145) - Run SemiBin2 and COMEBin on a GPU with the `gpu` profile, e.g. `-profile docker,gpu` (by @dialvarezs)
+- [#1138](https://github.com/nf-core/mag/pull/1138) - Add bin refinement with [Binette](https://github.com/genotoul-bioinfo/Binette) (`--refine_bins_binette`), which can run alongside or instead of DAS Tool (by @JeanMainguy)
+- [#1138](https://github.com/nf-core/mag/pull/1138) - Add a `binner` column to `bin_summary.tsv`, giving the binner or refinement tool that produced each bin (by @JeanMainguy)
 - [#1051](https://github.com/nf-core/mag/pull/1051) - Add DeepMAsED assembly error detection to the MAG workflow as two sequential steps (`features` and `predict`) for short-read assemblies (by @SkyLexS).
 - [#1124](https://github.com/nf-core/mag/pull/1124) - Add `--max_contig_size` to discard contigs longer than a given length before binning, e.g. to remove host contigs (suggested by @prototaxites, by @dialvarezs)
 - [#1102](https://github.com/nf-core/mag/pull/1102) - Add new nf-core/mag ancient DNA mode publication citations (by @jfy133)
@@ -16,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
+- [#1145](https://github.com/nf-core/mag/pull/1145) - COMEBin now saves its embeddings as NumPy arrays (`embeddings.npy`, `covembeddings.npy`) instead of TSV files, plus `embedding_ids.txt` with the contig names in row order (by @dialvarezs)
+- [#1143](https://github.com/nf-core/mag/pull/1143) - Replaced the test data with a synthetic metagenome of four bacteria, a eukaryote, a phage and ancient DNA reads (`test_data/v6` in nf-core/test-datasets), and moved Binette from `test_assembly_input` to `test_hybrid` (by @dialvarezs)
+- [#1142](https://github.com/nf-core/mag/pull/1142) - Replaced QUAST with SeqKit `stats` for assembly and bin statistics. Parameter `--skip_quast` was removed, and `bin_summary.tsv` now has only the `# contigs`, `Total length`, `Largest contig`, `GC (%)`, `N50`, `N90` and `L50` columns. BIgMAG metrics based on length thresholds, `auN`, `L90` and `# N's per 100 kbp` are no longer available (by @dialvarezs)
+- [#1136](https://github.com/nf-core/mag/pull/1136) - Migrated output publishing from `publishDir` to workflow outputs; output directory structure is unchanged (by @dialvarezs)
 - [#1104](https://github.com/nf-core/mag/pull/1104) - Updated to nf-core 4.1.0 template (by @dialvarezs)
 - [#1103](https://github.com/nf-core/mag/pull/1103) - Support parameter types (by @dialvarezs)
 - [#1106](https://github.com/nf-core/mag/pull/1106) - Renamed `--skip_adapter_trimming` to `--skip_longread_adapter_trimming` (old name deprecated) and replaced `--skip_deepmased` with `--run_deepmased` (by @dialvarezs)
@@ -25,6 +32,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Fixed`
 
+- [#1143](https://github.com/nf-core/mag/pull/1143) - Concatenate the runs of a sample in a fixed order (by file name); they were concatenated in channel arrival order, which could change the assembly between executions (by @dialvarezs)
+- [#1143](https://github.com/nf-core/mag/pull/1143) - Sort the MetaBinner contig membership table, whose row order varied between executions (by @dialvarezs)
+- [#1143](https://github.com/nf-core/mag/pull/1143) - Sort the per-bin BUSCO and CheckM2 summaries by file name before concatenating them, as CheckM already did; their row order varied between executions (by @dialvarezs)
+- [#1136](https://github.com/nf-core/mag/pull/1136) - `--save_clipped_reads` now also saves paired-end AdapterRemoval reads, which were never published due to a mismatched file pattern (by @dialvarezs)
+- [#1136](https://github.com/nf-core/mag/pull/1136) - `--save_lambdaremoved_reads` now saves NanoLyse-filtered reads, which were never published due to a mismatched file pattern (by @dialvarezs)
+- [#1136](https://github.com/nf-core/mag/pull/1136) - `--save_assembly_mapped_reads` now saves long-read assembly mappings under `Assembly/<assembler>/QC/<id>/` instead of `Assembly/null/QC/<reads_id>/` (by @dialvarezs)
+- [#1136](https://github.com/nf-core/mag/pull/1136) - `--generate_bigmag_file` now publishes `GenomeBinning/BIgMAG/bigmag_summary.tsv`, which was never published due to a mismatched process selector (by @dialvarezs)
+- [#1140](https://github.com/nf-core/mag/pull/1140) - Fix numerical overflow in Tiara bin domain classification that labelled large eukaryotic bins as `prokarya` ([#1139](https://github.com/nf-core/mag/issues/1139), reported and fixed by @Farhana-Anika)
+- [#1135](https://github.com/nf-core/mag/pull/1135) - Replace `.toList().sort()` with `toSortedList()` in the read/assembly ID cross-validation, which relied on undocumented GPars behaviour (by @bentsherman)
 - [#1118](https://github.com/nf-core/mag/pull/1118) - Fix `--min_contig_size` not being applied by all binners ([#1100](https://github.com/nf-core/mag/issues/1100)): assemblies are now filtered before the binning read mapping, while ALE, DeepMAsED and ancient DNA validation use a separate mapping of each assembly's own reads against the unfiltered assemblies (reported by @cdiener, fix by @dialvarezs)
 - [#1118](https://github.com/nf-core/mag/pull/1118) - Fix DAS Tool never running with `--ancient_dna --skip_ancient_damagecorrection`, as it received an empty contigs channel (by @dialvarezs)
 - [#1123](https://github.com/nf-core/mag/pull/1123) - Fix long-read assemblies going through ancient DNA validation with `--ancient_dna`; they are now binned without damage evaluation or correction (reported by @jfy133, fix by @dialvarezs)
@@ -40,8 +56,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | --------- | ---------------- | ----------- |
 | MultiQC   | 1.34             | 1.35        |
 | nf-core   | 4.0.3            | 4.1.0       |
+| Nextflow  | 26.04.0          | 26.10.0     |
 | Galah     |                  | 0.4.2       |
 | DeepMAsED |                  | 0.3.1       |
+| QUAST     | 5.0.2            |             |
+| SemiBin2  | 2.2.0            | 2.6.1       |
+| COMEBin   | 1.0.4            | 1.1.0       |
 
 ### `Deprecated`
 

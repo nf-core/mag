@@ -15,6 +15,16 @@
                         "git_sha": "41dfa3f7c0ffabb96a6a813fe321c6d1cc5b6e46",
                         "installed_by": ["modules"]
                     },
+                    "bakta/bakta": {
+                        "branch": "master",
+                        "git_sha": "2080397432fcb0d079121dbacf22ce42ef175cec",
+                        "installed_by": ["modules"]
+                    },
+                    "bakta/baktadbdownload": {
+                        "branch": "master",
+                        "git_sha": "81fe5e6f07fa92ecfd1721373620e2538a1466eb",
+                        "installed_by": ["modules"]
+                    },
                     "bbmap/bbnorm": {
                         "branch": "master",
                         "git_sha": "41dfa3f7c0ffabb96a6a813fe321c6d1cc5b6e46",
@@ -34,6 +44,11 @@
                     "bcftools/view": {
                         "branch": "master",
                         "git_sha": "e753770db613ce014b3c4bc94f6cba443427b726",
+                        "installed_by": ["modules"]
+                    },
+                    "binette": {
+                        "branch": "master",
+                        "git_sha": "37067b1a7b2fbac52c87b937556cd4df3f31c2e4",
                         "installed_by": ["modules"]
                     },
                     "busco/busco": {
@@ -103,7 +118,7 @@
                     },
                     "comebin/runcomebin": {
                         "branch": "master",
-                        "git_sha": "6890e2209d0eb6c69dee5fcb5baf1108dbdfa523",
+                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
                     "concoct/concoct": {
@@ -158,7 +173,7 @@
                     },
                     "fastqc": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "18eb358065b06f2d3419e37383b002fe7db3da02",
                         "installed_by": ["modules"]
                     },
                     "filtlong": {
@@ -349,9 +364,8 @@
                     },
                     "semibin/singleeasybin": {
                         "branch": "master",
-                        "git_sha": "70e28be74bc73c74f085d6478a0a5e07ee5606c1",
-                        "installed_by": ["modules"],
-                        "patch": "modules/nf-core/semibin/singleeasybin/semibin-singleeasybin.diff"
+                        "git_sha": "4d57978d16cd683fe03c690daff5b8360e739a92",
+                        "installed_by": ["modules"]
                     },
                     "seqkit/seq": {
                         "branch": "master",
@@ -396,7 +410,8 @@
                     "fasta_binning_concoct": {
                         "branch": "master",
                         "git_sha": "6ae294906b568ca100ae7a68c24758c2509b650f",
-                        "installed_by": ["subworkflows"]
+                        "installed_by": ["subworkflows"],
+                        "patch": "subworkflows/nf-core/fasta_binning_concoct/fasta_binning_concoct.diff"
                     },
                     "utils_nextflow_pipeline": {
                         "branch": "master",
@@ -405,7 +420,7 @@
                     },
                     "utils_nfcore_pipeline": {
                         "branch": "master",
-                        "git_sha": "a3fb7351b1fdb2b1de282b765816bbea190e86a8",
+                        "git_sha": "6ef220fd9252b42fb3c50348bbdbcb6246730686",
                         "installed_by": ["subworkflows"]
                     },
                     "utils_nfschema_plugin": {

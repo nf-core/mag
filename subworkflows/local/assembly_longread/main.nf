@@ -6,13 +6,13 @@ include { FLYE         } from '../../../modules/nf-core/flye/main'
 include { METAMDBG_ASM } from '../../../modules/nf-core/metamdbg/asm/main'
 include { MYLOASM      } from '../../../modules/nf-core/myloasm/main'
 
-
 workflow LONGREAD_ASSEMBLY {
     take:
     ch_long_reads // [val(meta), path(fastq)] (mandatory)
 
     main:
     ch_assembled_contigs = channel.empty()
+    ch_publish = channel.empty()
     ch_versions = channel.empty()
 
     if (!params.skip_flye) {
@@ -49,6 +49,9 @@ workflow LONGREAD_ASSEMBLY {
             [meta_new, assembly]
         }
         ch_assembled_contigs = ch_assembled_contigs.mix(ch_flye_assemblies)
+        ch_publish = ch_publish
+            .mix(FLYE.out.fasta, FLYE.out.gfa, FLYE.out.txt, FLYE.out.log)
+            .map { meta, files -> [meta + [assembler: 'FLYE'], files] }
     }
 
     if (!params.skip_metamdbg) {
@@ -85,12 +88,15 @@ workflow LONGREAD_ASSEMBLY {
             [meta_new, assembly]
         }
         ch_assembled_contigs = ch_assembled_contigs.mix(ch_metamdbg_assemblies)
+        ch_publish = ch_publish.mix(
+            METAMDBG_ASM.out.contigs.mix(METAMDBG_ASM.out.log).map { meta, files -> [meta + [assembler: 'METAMDBG'], files] }
+        )
     }
 
     if (!params.skip_myloasm) {
-
+        // myloasm does not support PacBio CLR reads
         MYLOASM(
-            ch_long_reads
+            ch_long_reads.filter { meta, _reads -> meta.lr_platform != "PACBIO_CLR" }
         )
 
         ch_myloasm_assemblies = MYLOASM.out.contigs.map { meta, assembly ->
@@ -98,9 +104,13 @@ workflow LONGREAD_ASSEMBLY {
             [meta_new, assembly]
         }
         ch_assembled_contigs = ch_assembled_contigs.mix(ch_myloasm_assemblies)
+        ch_publish = ch_publish.mix(
+            MYLOASM.out.contigs.mix(MYLOASM.out.gfa, MYLOASM.out.log).map { meta, files -> [meta + [assembler: 'MYLOASM'], files] }
+        )
     }
 
     emit:
     assembled_contigs = ch_assembled_contigs
     versions          = ch_versions
+    publish           = ch_publish // [val(meta), path(files)]
 }

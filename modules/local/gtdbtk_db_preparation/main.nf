@@ -16,9 +16,7 @@ process GTDBTK_DB_PREPARATION {
     script:
     """
     mkdir database
-    # -m: don't restore archived mtimes; setting them on directories can fail with
-    # EPERM on some bind-mounted filesystems (e.g. Docker Desktop on macOS)
-    tar -xzf ${database} -C database --strip 1 -m
+    tar -xzf ${database} -C database --strip 1
 
     cat <<-END_VERSIONS > versions.yml
     "${task.process}":
