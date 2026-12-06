@@ -11,6 +11,7 @@ keywords:
 components:
   - flye
   - metamdbg/asm
+  - myloasm
 input:
   - ch_long_reads:
       description: Grouped long-read data
