@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#1099](https://github.com/nf-core/mag/pull/1099) - Fix invalid `--gunc_database_type` options to match the values accepted by `gunc download_db` ([#1098](https://github.com/nf-core/mag/issues/1098), reported by @cdiener, fix by @dialvarezs)
 - [#1105](https://github.com/nf-core/mag/pull/1105) - Fix corrupted bin paths when a process emits a single file: `java.nio.file.Path` is `Iterable` over its path segments, so list operations on an unwrapped output silently iterated the path components (by @dialvarezs)
 - [#1109](https://github.com/nf-core/mag/pull/1109) - Fix `--checkm_download_url` blocking parameter validation for every run (even with `--run_checkm` off) whenever Zenodo isn't reachable, by dropping its unconditional `exists` schema check (by @erikrikarddaniel)
+- [#1148](https://github.com/nf-core/mag/pull/1148) - Fix GTDB-Tk and dereplication crashing on BUSCO "No genes found" rows (empty metric columns); the updated `busco/busco` module moves them to a new `*-busco.batch_summary.no_genes.txt` output ([#1144](https://github.com/nf-core/mag/issues/1144)) (by @dialvarezs)
 
 ### `Dependencies`
 

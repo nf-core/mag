@@ -121,6 +121,7 @@ workflow BIN_QC {
         )
         ch_publish_busco = BUSCO_BUSCO.out.batch_summary.mix(
             BUSCO_BUSCO.out.batch_summary_failed,
+            BUSCO_BUSCO.out.batch_summary_no_genes,
             BUSCO_BUSCO.out.short_summaries_txt,
             BUSCO_BUSCO.out.short_summaries_json,
             BUSCO_BUSCO.out.log,
