@@ -58,7 +58,7 @@
                     },
                     "busco/busco": {
                         "branch": "master",
-                        "git_sha": "3927a974459b80b8e24d73e00da029e8c7335c4d",
+                        "git_sha": "478bcbf82f300e891dc33c6303b42be70f88c3ca",
                         "installed_by": ["modules"]
                     },
                     "cat/fastq": {
