@@ -218,7 +218,7 @@ workflow MAG {
 
         ch_assemblies_unzipped = ch_assemblies_split.ungzip.mix(GUNZIP_ASSEMBLYINPUT.out.gunzip)
         ch_shortread_assemblies = ch_assemblies_unzipped.filter { meta, _contigs -> meta.assembler.toUpperCase() in ['SPADES', 'SPADESHYBRID', 'MEGAHIT'] }
-        ch_longread_raw_assemblies = ch_assemblies_unzipped.filter { meta, _contigs -> meta.assembler.toUpperCase() in ['FLYE', 'METAMDBG'] }
+        ch_longread_raw_assemblies = ch_assemblies_unzipped.filter { meta, _contigs -> meta.assembler.toUpperCase() in ['FLYE', 'METAMDBG', 'MYLOASM'] }
     }
 
     if (params.run_pypolca) {

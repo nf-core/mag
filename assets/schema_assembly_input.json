@@ -19,7 +19,7 @@
             },
             "assembler": {
                 "type": "string",
-                "pattern": "MEGAHIT|SPAdes|SPAdesHybrid|Flye|MetaMDBG",
+                "pattern": "MEGAHIT|SPAdes|SPAdesHybrid|Flye|MetaMDBG|Myloasm",
                 "meta": ["assembler"]
             },
             "fasta": {
