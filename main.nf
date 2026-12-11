@@ -76,6 +76,7 @@ params {
     host_deacon_index: Path?
     host_hostile_index: String?
     host_hostile_reference_dir: Path?
+    host_hostile_minimap2_preset: String = 'map-ont'
     save_hostremoved_reads: Boolean
 
     // Other preprocessing options

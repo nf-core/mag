@@ -373,6 +373,13 @@
                     "format": "directory-path",
                     "exists": true
                 },
+                "host_hostile_minimap2_preset": {
+                    "type": "string",
+                    "default": "map-ont",
+                    "enum": ["map-ont", "lr:hq", "map-hifi", "map-pb"],
+                    "description": "minimap2 preset used to build the long read index for Hostile.",
+                    "help_text": "The preset sets the k-mer size, window size and homopolymer compression of the minimap2 index (`.mmi`), which are fixed once the index is built. The rest of the preset (chaining, scoring and thresholds) is always chosen per sample from the long read platform when mapping. Only applies to the index built by the pipeline, from `--host_fasta`/`--host_genome` or when `<name>.mmi` is missing in `--host_hostile_reference_dir`. Indexes downloaded with `hostile index fetch` are built with `map-ont`."
+                },
                 "save_hostremoved_reads": {
                     "type": "boolean",
                     "description": "Specify to save input FASTQ files with host and PhiX reads removed to --outdir."
