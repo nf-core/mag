@@ -506,7 +506,7 @@ Note that COMEBin does not output what it considers 'unbinned' contigs, therefor
 
 ### COMEBin-LLMopt
 
-[COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt) is a faster fork of COMEBin. It is only run with `--skip_comebinllmopt false`. When a CheckM2 database is available (`--checkm2_db`, CheckM2 bin QC or Binette refinement), it is used to select the final bins; otherwise COMEBin's own selection is used.
+[COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt) is a faster fork of COMEBin. It is run with a fixed seed (`--comebinllmopt_seed`), so results are reproducible on the same hardware. When a CheckM2 database is available (`--checkm2_db`, CheckM2 bin QC or Binette refinement), it is used to select the final bins; otherwise COMEBin's own selection is used.
 
 <details markdown="1">
 <summary>Output files</summary>

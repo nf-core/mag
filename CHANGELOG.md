@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
-- [#1150](https://github.com/nf-core/mag/pull/1150) - Add binner [COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt), a faster fork of COMEBin; it is opt-in with `--skip_comebinllmopt false` and uses the CheckM2 database for bin selection when one is set up (by @dialvarezs)
+- [#1150](https://github.com/nf-core/mag/pull/1150) - Add binner [COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt), a faster fork of COMEBin, enabled by default (`--skip_comebinllmopt` to disable) with a fixed seed (`--comebinllmopt_seed`); it uses the CheckM2 database for bin selection when one is set up (by @dialvarezs)
 - [#1145](https://github.com/nf-core/mag/pull/1145) - Run SemiBin2 and COMEBin on a GPU with the `gpu` profile, e.g. `-profile docker,gpu` (by @dialvarezs)
 - [#1138](https://github.com/nf-core/mag/pull/1138) - Add bin refinement with [Binette](https://github.com/genotoul-bioinfo/Binette) (`--refine_bins_binette`), which can run alongside or instead of DAS Tool (by @JeanMainguy)
 - [#1138](https://github.com/nf-core/mag/pull/1138) - Add a `binner` column to `bin_summary.tsv`, giving the binner or refinement tool that produced each bin (by @JeanMainguy)

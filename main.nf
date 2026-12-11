@@ -122,7 +122,8 @@ params {
     bin_min_size: Integer = 0
     bin_max_size: Integer?
     skip_comebin: Boolean
-    skip_comebinllmopt: Boolean = true
+    skip_comebinllmopt: Boolean
+    comebinllmopt_seed: Integer = 1
     skip_concoct: Boolean
     bin_concoct_chunksize: Integer = 10000
     bin_concoct_overlap: Integer = 0

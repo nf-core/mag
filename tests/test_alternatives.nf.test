@@ -63,6 +63,9 @@ nextflow_pipeline {
             def metabat2_unbins = getAllFilesFromDir(
                 params.outdir, include: ['GenomeBinning/MetaBAT2/{discarded,unbinned/*}/*.fa.gz']
             )
+            def comebinllmopt_bins = getAllFilesFromDir(
+                params.outdir, include: ['GenomeBinning/COMEBin-LLMopt/bins/*/comebin_res_bins/*.fa.gz']
+            )
             def bin_summary = path("${params.outdir}/GenomeBinning/bin_summary.tsv")
             def busco_summary = path("${params.outdir}/GenomeBinning/QC/busco_summary.tsv")
             def checkm2_summary = path("${params.outdir}/GenomeBinning/QC/checkm2_summary.tsv")
@@ -94,7 +97,7 @@ nextflow_pipeline {
                     "MetaBAT2 unbinned/discarded non-empty: ${metabat2_unbins.collect { file -> path("${file}").fasta.size() >= 0 }.every()}",
                     // Summary and result checks
                     "Bin summary non-empty: ${bin_summary.csv(sep: '\t').rowCount > 0}",
-                    "Bin summary row count matches bins: ${bin_summary.csv(sep: '\t').rowCount == metabat2_bins.size()}",
+                    "Bin summary row count matches bins: ${bin_summary.csv(sep: '\t').rowCount == metabat2_bins.size() + comebinllmopt_bins.size()}",
                     "BUSCO summary non-empty: ${busco_summary.csv(sep: '\t').rowCount > 0}",
                     "CheckM2 summary non-empty: ${checkm2_summary.csv(sep: '\t').rowCount > 0}",
                     "CheckM2 DIAMOND results non-empty: ${checkm2_diamond_results.collect { file -> path("${file}").text.readLines().size() > 1 }.every()}",

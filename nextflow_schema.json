@@ -866,9 +866,14 @@
                 },
                 "skip_comebinllmopt": {
                     "type": "boolean",
-                    "default": true,
                     "description": "Skip COMEBin-LLMopt Binning",
-                    "help_text": "COMEBin-LLMopt is a faster fork of COMEBin. It is skipped by default. If a CheckM2 database is set up (with `--checkm2_db`, CheckM2 bin QC or Binette), it is used to select the final bins."
+                    "help_text": "COMEBin-LLMopt is a faster fork of COMEBin. If a CheckM2 database is set up (with `--checkm2_db`, CheckM2 bin QC or Binette), it is used to select the final bins."
+                },
+                "comebinllmopt_seed": {
+                    "type": "integer",
+                    "default": 1,
+                    "description": "Random seed for COMEBin-LLMopt.",
+                    "help_text": "COMEBin-LLMopt is run by default with a fixed seed within this pipeline, thus producing reproducible results on the same hardware. You can set it also to any other positive integer to ensure reproducibility. Set the parameter to 0 to use a random seed."
                 },
                 "skip_metabinner": {
                     "type": "boolean",
