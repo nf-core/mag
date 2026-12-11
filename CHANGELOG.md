@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
+- [#1150](https://github.com/nf-core/mag/pull/1150) - Add binner [COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt), a faster fork of COMEBin, enabled by default (`--skip_comebinllmopt` to disable) with a fixed seed (`--comebinllmopt_seed`); it uses the CheckM2 database for bin selection when one is set up (by @dialvarezs)
 - [#1145](https://github.com/nf-core/mag/pull/1145) - Run SemiBin2 and COMEBin on a GPU with the `gpu` profile, e.g. `-profile docker,gpu` (by @dialvarezs)
 - [#1138](https://github.com/nf-core/mag/pull/1138) - Add bin refinement with [Binette](https://github.com/genotoul-bioinfo/Binette) (`--refine_bins_binette`), which can run alongside or instead of DAS Tool (by @JeanMainguy)
 - [#1138](https://github.com/nf-core/mag/pull/1138) - Add a `binner` column to `bin_summary.tsv`, giving the binner or refinement tool that produced each bin (by @JeanMainguy)
@@ -18,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Changed`
 
+- [#1146](https://github.com/nf-core/mag/pull/1146) - Replaced Bowtie2 (short reads) and minimap2 (long reads) host removal, and Bowtie2 PhiX removal, with [Deacon](https://github.com/bede/deacon) through the nf-core `fastq_decontaminate_deacon_hostile` subworkflow. For short reads, host and PhiX reads are removed in a single pass. [Hostile](https://github.com/bede/hostile) can be used instead with `--host_removal_tool hostile`, either with an index built from `--host_fasta`/`--host_genome` or with a standard Hostile index (`--host_hostile_index`, optionally `--host_hostile_reference_dir`). The minimap2 preset of the long read index built for Hostile can be set with `--host_hostile_minimap2_preset`. A pre-built Deacon index such as `panhuman-1` can be supplied with `--host_deacon_index`. Results are now in `QC_shortreads/host_removal/` and `QC_longreads/host_removal/`. Parameters `--host_fasta_bowtie2index`, `--host_removal_verysensitive`, `--host_removal_save_ids` and `--save_phixremoved_reads` were removed; `--save_hostremoved_reads` now also covers PhiX removal. `--host_genome` no longer requires a Bowtie2 index (by @dialvarezs)
 - [#1145](https://github.com/nf-core/mag/pull/1145) - COMEBin now saves its embeddings as NumPy arrays (`embeddings.npy`, `covembeddings.npy`) instead of TSV files, plus `embedding_ids.txt` with the contig names in row order (by @dialvarezs)
 - [#1143](https://github.com/nf-core/mag/pull/1143) - Replaced the test data with a synthetic metagenome of four bacteria, a eukaryote, a phage and ancient DNA reads (`test_data/v6` in nf-core/test-datasets), and moved Binette from `test_assembly_input` to `test_hybrid` (by @dialvarezs)
 - [#1142](https://github.com/nf-core/mag/pull/1142) - Replaced QUAST with SeqKit `stats` for assembly and bin statistics. Parameter `--skip_quast` was removed, and `bin_summary.tsv` now has only the `# contigs`, `Total length`, `Largest contig`, `GC (%)`, `N50`, `N90` and `L50` columns. BIgMAG metrics based on length thresholds, `auN`, `L90` and `# N's per 100 kbp` are no longer available (by @dialvarezs)
@@ -52,16 +54,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Dependencies`
 
-| Tool      | Previous version | New version |
-| --------- | ---------------- | ----------- |
-| MultiQC   | 1.34             | 1.35        |
-| nf-core   | 4.0.3            | 4.1.0       |
-| Nextflow  | 26.04.0          | 26.10.0     |
-| Galah     |                  | 0.4.2       |
-| DeepMAsED |                  | 0.3.1       |
-| QUAST     | 5.0.2            |             |
-| SemiBin2  | 2.2.0            | 2.6.1       |
-| COMEBin   | 1.0.4            | 1.1.0       |
+| Tool           | Previous version | New version |
+| -------------- | ---------------- | ----------- |
+| MultiQC        | 1.34             | 1.35        |
+| nf-core        | 4.0.3            | 4.1.0       |
+| Nextflow       | 26.04.0          | 26.10.0     |
+| Galah          |                  | 0.4.2       |
+| DeepMAsED      |                  | 0.3.1       |
+| QUAST          | 5.0.2            |             |
+| SemiBin2       | 2.2.0            | 2.6.1       |
+| COMEBin        | 1.0.4            | 1.1.0       |
+| Deacon         |                  | 0.20.0      |
+| Hostile        |                  | 2.0.2       |
+| COMEBin-LLMopt |                  | 1.1.2       |
 
 ### `Deprecated`
 

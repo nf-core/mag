@@ -334,40 +334,59 @@
                     "pattern": "^[ATGCRYKMSWBDHVN]*$",
                     "description": "Reverse read adapter to be trimmed by AdapterRemoval for paired end data."
                 },
+                "host_removal_tool": {
+                    "type": "string",
+                    "default": "deacon",
+                    "enum": ["deacon", "hostile"],
+                    "description": "Tool used to remove host reads.",
+                    "help_text": "Deacon matches reads to the host by minimizers and also removes PhiX from short reads in the same pass. Hostile aligns reads to the host with Bowtie2 (short reads) or minimap2 (long reads); PhiX is then removed with Deacon in a separate step. With `--host_fasta` or `--host_genome`, the index for the selected tool is built by the pipeline. Hostile does not support large Bowtie2 indexes (`.bt2l`), which are created for genomes over about 4 Gbp, so use Deacon for such hosts."
+                },
                 "host_genome": {
                     "type": "string",
-                    "help_text": "This parameter is mutually exclusive with `--host_fasta`. Host read removal is done with Bowtie2. \nBoth the iGenomes FASTA file as well as corresponding, already pre-built Bowtie 2 index files will be used.",
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_deacon_index` and `--host_hostile_index`. Host reads are removed with the tool set by `--host_removal_tool`, using an index built from the iGenomes FASTA file.",
                     "description": "Name of iGenomes reference for host contamination removal."
                 },
                 "host_fasta": {
                     "type": "string",
                     "description": "Fasta reference file for host contamination removal.",
-                    "help_text": "This parameter is mutually exclusive with `--host_genome`. The reference can be masked. Host read removal is done with Bowtie2.",
+                    "help_text": "This parameter is mutually exclusive with `--host_genome`, `--host_deacon_index` and `--host_hostile_index`. The reference can be masked. Host reads are removed with the tool set by `--host_removal_tool`, using an index built from this file.",
                     "format": "file-path",
                     "exists": true
                 },
-                "host_fasta_bowtie2index": {
+                "host_deacon_index": {
                     "type": "string",
-                    "description": "Bowtie2 index directory corresponding to `--host_fasta` reference file for host contamination removal.",
-                    "help_text": "This parameter must be used in combination with `--host_fasta`, and should be a directory containing files from the output of `bowtie2-build`, i.e. files ending in `.bt2`",
+                    "pattern": "\\.idx$",
+                    "description": "Pre-built Deacon index for host contamination removal. Requires `--host_removal_tool deacon`.",
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--host_hostile_index`. Use it to supply a pre-built index such as `panhuman-1.k31w15.idx` from https://github.com/bede/deacon. To combine it with PhiX removal, the index must use the default minimizer parameters of `deacon index build` (k=31, w=15).",
+                    "format": "file-path",
+                    "exists": true
+                },
+                "host_hostile_index": {
+                    "type": "string",
+                    "description": "Name of a standard Hostile index for host contamination removal, e.g. `human-t2t-hla`. Requires `--host_removal_tool hostile`.",
+                    "help_text": "This parameter is mutually exclusive with `--host_fasta`, `--host_genome` and `--host_deacon_index`. The index is downloaded with `hostile index fetch` unless `--host_hostile_reference_dir` is set. PhiX reads are still removed with Deacon in a separate step. See https://github.com/bede/hostile for the available indexes."
+                },
+                "host_hostile_reference_dir": {
+                    "type": "string",
+                    "description": "Directory containing the Hostile index named with `--host_hostile_index`.",
+                    "help_text": "Use this to provide a pre-downloaded or custom Hostile index and skip the download. The directory must contain a Bowtie2 index (for short reads) and/or a FASTA file (for long reads) named after `--host_hostile_index`, as created by `hostile index fetch`. If the minimap2 index (`<name>.mmi`) is missing, the pipeline builds it from `<name>.fa.gz`.",
                     "format": "directory-path",
                     "exists": true
                 },
-                "host_removal_verysensitive": {
-                    "type": "boolean",
-                    "description": "Use the `--very-sensitive` instead of the`--sensitive`setting for Bowtie 2 to map reads against the host genome."
-                },
-                "host_removal_save_ids": {
-                    "type": "boolean",
-                    "description": "Save the read IDs of removed host reads."
+                "host_hostile_minimap2_preset": {
+                    "type": "string",
+                    "default": "map-ont",
+                    "enum": ["map-ont", "lr:hq", "map-hifi", "map-pb"],
+                    "description": "minimap2 preset used to build the long read index for Hostile.",
+                    "help_text": "The preset sets the k-mer size, window size and homopolymer compression of the minimap2 index (`.mmi`), which are fixed once the index is built. The rest of the preset (chaining, scoring and thresholds) is always chosen per sample from the long read platform when mapping. Only applies to the index built by the pipeline, from `--host_fasta`/`--host_genome` or when `<name>.mmi` is missing in `--host_hostile_reference_dir`. Indexes downloaded with `hostile index fetch` are built with `map-ont`."
                 },
                 "save_hostremoved_reads": {
                     "type": "boolean",
-                    "description": "Specify to save input FASTQ files with host reads removed to --outdir."
+                    "description": "Specify to save input FASTQ files with host and PhiX reads removed to --outdir."
                 },
                 "keep_phix": {
                     "type": "boolean",
-                    "description": "Keep reads similar to the Illumina internal standard PhiX genome."
+                    "description": "Keep short reads similar to the Illumina internal standard PhiX genome."
                 },
                 "phix_reference": {
                     "type": "string",
@@ -389,10 +408,6 @@
                     "type": "boolean",
                     "description": "Skip running FastQC on short reads both before and after QC.",
                     "help": "Skips running FastQC on short reads. Most metrics are redundant with reports from adapter clipping tools, but some metrics are not available from adapter clipping tools. This option is useful to save time and resources when running the pipeline."
-                },
-                "save_phixremoved_reads": {
-                    "type": "boolean",
-                    "description": "Specify to save input FASTQ files with phiX reads removed to --outdir."
                 },
                 "bbnorm": {
                     "type": "boolean",
@@ -848,6 +863,17 @@
                 "skip_comebin": {
                     "type": "boolean",
                     "description": "Skip COMEBin Binning"
+                },
+                "skip_comebinllmopt": {
+                    "type": "boolean",
+                    "description": "Skip COMEBin-LLMopt Binning",
+                    "help_text": "COMEBin-LLMopt is a faster fork of COMEBin. If a CheckM2 database is set up (with `--checkm2_db`, CheckM2 bin QC or Binette), it is used to select the final bins."
+                },
+                "comebinllmopt_seed": {
+                    "type": "integer",
+                    "default": 1,
+                    "description": "Random seed for COMEBin-LLMopt.",
+                    "help_text": "COMEBin-LLMopt is run by default with a fixed seed within this pipeline, thus producing reproducible results on the same hardware. You can set it also to any other positive integer to ensure reproducibility. Set the parameter to 0 to use a random seed."
                 },
                 "skip_metabinner": {
                     "type": "boolean",

@@ -15,6 +15,7 @@ components:
   - metabat2/jgisummarizebamcontigdepths
   - maxbin2
   - comebin/runcomebin
+  - comebinllmopt/comebinllmopt
   - gunzip
   - semibin/singleeasybin
   - seqkit/stats
@@ -46,6 +47,16 @@ input:
   - val_bin_max_size:
       type: val
       description: Maximum bin size threshold for filtering
+  - ch_checkm2_db:
+      description: CheckM2 database used by COMEBin-LLMopt for bin selection, or an empty list if none is set up
+      structure:
+        - meta:
+            type: map
+            description: Empty meta map
+        - db:
+            type: file
+            description: CheckM2 DIAMOND database
+            pattern: "*.dmnd"
 output:
   - bins:
       description: Uncompressed FASTA files with binned sequences

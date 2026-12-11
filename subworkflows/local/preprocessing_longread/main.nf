@@ -13,14 +13,16 @@ include { NANOQ                            } from '../../../modules/nf-core/nano
 include { CAT_FASTQ as CAT_FASTQ_LONGREADS } from '../../../modules/nf-core/cat/fastq/main'
 
 // include other subworkflows here
-include { LONGREAD_HOSTREMOVAL             } from '../hostremoval_longread/main'
+include { FASTQ_DECONTAMINATE_DEACON_HOSTILE } from '../../nf-core/fastq_decontaminate_deacon_hostile/main'
 
 workflow LONGREAD_PREPROCESSING {
     take:
     ch_raw_long_reads // [val(meta), path(fastq)]                (mandatory)
     ch_short_reads    // [val(meta), path(fastq1), path(fastq2)]
     ch_lambda_db      // [val(meta), path(fasta)]
-    ch_host_fasta     // [val(meta), path(fasta)]
+    ch_deacon_index      // [val(meta), path(index)]
+    ch_hostile_reference // [val(index_name), path(reference_dir)]
+    val_host_tool        // val(string): 'deacon', 'hostile' or null
     val_skip_qc       // val(boolean)
 
     main:
@@ -32,6 +34,7 @@ workflow LONGREAD_PREPROCESSING {
     ch_publish_nanolyse_reads = channel.empty()
     ch_publish_filtering_reads = channel.empty()
     ch_publish_hostremoval = channel.empty()
+    ch_publish_hostremoval_reads = channel.empty()
 
     NANOPLOT_RAW(
         ch_raw_long_reads
@@ -133,15 +136,21 @@ workflow LONGREAD_PREPROCESSING {
         }
 
         // host removal long reads
-        if (params.host_fasta || params.host_genome) {
-            LONGREAD_HOSTREMOVAL(
+        if (val_host_tool) {
+            // single_end is only set for long reads when runs are merged, but Deacon and Hostile need it now
+            ch_long_reads = ch_long_reads.map { meta, reads -> [meta + [single_end: true], reads] }
+            FASTQ_DECONTAMINATE_DEACON_HOSTILE(
                 ch_long_reads,
-                ch_host_fasta,
+                ch_long_reads.combine(ch_deacon_index).map { meta, _reads, _index_meta, index -> [meta, index] },
+                val_host_tool == 'hostile' ? ch_hostile_reference : [],
+                null,
+                val_host_tool,
             )
-            ch_versions = ch_versions.mix(LONGREAD_HOSTREMOVAL.out.versions)
-            ch_multiqc_files = ch_multiqc_files.mix(LONGREAD_HOSTREMOVAL.out.multiqc_files)
-            ch_long_reads = LONGREAD_HOSTREMOVAL.out.reads
-            ch_publish_hostremoval = LONGREAD_HOSTREMOVAL.out.publish
+            ch_long_reads = FASTQ_DECONTAMINATE_DEACON_HOSTILE.out.fastq_filtered
+            ch_host_logs = FASTQ_DECONTAMINATE_DEACON_HOSTILE.out.summary.mix(FASTQ_DECONTAMINATE_DEACON_HOSTILE.out.json)
+            ch_multiqc_files = ch_multiqc_files.mix(ch_host_logs)
+            ch_publish_hostremoval = ch_host_logs
+            ch_publish_hostremoval_reads = ch_long_reads
         }
 
         /**
@@ -149,8 +158,8 @@ workflow LONGREAD_PREPROCESSING {
          * - No host removal and skip_qc (params.skip_longread_qc)
          * - No host removal and *all* --keep_lambda, --skip_longread_adapter_trimming, --skip_longread_filtering
          */
-        if (!(val_skip_qc && !(params.host_fasta || params.host_genome))) {
-            if (!((params.skip_longread_adapter_trimming || params.skip_adapter_trimming) && params.skip_longread_filtering && params.keep_lambda && !(params.host_fasta || params.host_genome))) {
+        if (!(val_skip_qc && !val_host_tool)) {
+            if (!((params.skip_longread_adapter_trimming || params.skip_adapter_trimming) && params.skip_longread_filtering && params.keep_lambda && !val_host_tool)) {
                 NANOPLOT_FILTERED(ch_long_reads)
                 ch_versions = ch_versions.mix(NANOPLOT_FILTERED.out.versions)
                 ch_publish_nanoplot = ch_publish_nanoplot.mix(NANOPLOT_FILTERED.out.html, NANOPLOT_FILTERED.out.png, NANOPLOT_FILTERED.out.txt)
@@ -192,6 +201,7 @@ workflow LONGREAD_PREPROCESSING {
             ch_publish_nanolyse.map { f -> [[:], [nanolyse: f]] },
             ch_publish_nanolyse_reads.map { meta, f -> [meta, [nanolyse_reads: f]] },
             ch_publish_nanoplot.map { meta, f -> [meta, [nanoplot: f]] },
-            ch_publish_hostremoval,
+            ch_publish_hostremoval.map { meta, f -> [meta, [hostremoval: f]] },
+            ch_publish_hostremoval_reads.map { meta, f -> [meta, [hostremoval_reads: f]] },
         ) // [val(meta), val(record)]
 }

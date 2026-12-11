@@ -86,28 +86,27 @@ FastQC is run for visualising the general quality metrics of the sequencing runs
 
 </details>
 
-### Remove PhiX sequences from short reads
+### Host and PhiX read removal
 
-The pipeline uses bowtie2 to map the reads against PhiX and removes mapped reads.
-
-<details markdown="1">
-<summary>Output files</summary>
-
-- `QC_shortreads/remove_phix/`
-  - `[sample].phix_removed.bowtie2.log`: Contains a brief log file indicating how many reads have been retained.
-
-</details>
-
-### Host read removal
-
-The pipeline uses bowtie2 to map short reads against the host reference genome specified with `--host_genome` or `--host_fasta` and removes mapped reads. The information about discarded and retained reads is also included in the MultiQC report.
+The pipeline removes reads matching the host reference given with `--host_fasta`, `--host_genome`, `--host_deacon_index` or `--host_hostile_index`.
+The tool is set with `--host_removal_tool`: [Deacon](https://github.com/bede/deacon) (default) or [Hostile](https://github.com/bede/hostile).
+With `--host_fasta` or `--host_genome`, the pipeline builds the index for the selected tool.
+Deacon also removes short reads matching the Illumina PhiX control, unless `--keep_phix` or `--skip_shortread_qc` is set.
+With Deacon, host and PhiX reads are removed in a single pass.
+With Hostile, PhiX reads are removed with Deacon in a separate step.
+Deacon and Hostile summaries are included in the MultiQC report.
 
 <details markdown="1">
 <summary>Output files</summary>
 
-- `QC_shortreads/remove_host/`
-  - `[sample].host_removed.bowtie2.log`: Contains the bowtie2 log file indicating how many reads have been mapped.
-  - `[sample].host_removed.mapped*.read_ids.txt`: Contains a file listing the read ids of discarded reads.
+- `QC_shortreads/host_removal/`
+  - `[sample]_run[run]_shortreads_deacon.json`: Deacon summary with the number of reads and bases removed and retained.
+  - `[sample]_run[run]_shortreads_hostile.json`: Hostile summary with the number of reads removed and retained.
+  - `*.fq.gz` or `*.fastq.gz`: Short reads after host and PhiX removal (only if `--save_hostremoved_reads` is set).
+- `QC_longreads/host_removal/`
+  - `[sample]_run[run]_longreads_deacon.json`: Deacon summary with the number of reads and bases removed and retained.
+  - `[sample]_run[run]_longreads_hostile.json`: Hostile summary with the number of reads removed and retained.
+  - `*.fq.gz` or `*.fastq.gz`: Long reads after host removal (only if `--save_hostremoved_reads` is set).
 
 </details>
 
@@ -157,7 +156,6 @@ The `--longreads_keep_percent` and `--longreads_length_weight` parameters only a
 
 Trimmed and filtered FASTQ output directories and files will only exist if `--save_porechop_reads` and/or `--save_filtered_longreads` (respectively) are provided to the run command.
 
-No direct host read removal is performed for long reads.
 The lower the parameter `--longreads_length_weight`, the higher the impact of the read qualities for filtering.
 For further documentation see the [filtlong online documentation](https://github.com/rrwick/Filtlong).
 
@@ -505,6 +503,26 @@ Note that CONCOCT does not output what it considers 'unbinned' contigs, therefor
 All the files and contigs in these folders will be assessed by SeqKit and BUSCO, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
 
 Note that COMEBin does not output what it considers 'unbinned' contigs, therefore no 'discarded' contigs are produced here. You may still need to do your own manual curation of the resulting bins.
+
+### COMEBin-LLMopt
+
+[COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt) is a faster fork of COMEBin. It is run with a fixed seed (`--comebinllmopt_seed`), so results are reproducible on the same hardware. When a CheckM2 database is available (`--checkm2_db`, CheckM2 bin QC or Binette refinement), it is used to select the final bins; otherwise COMEBin's own selection is used.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `GenomeBinning/COMEBin-LLMopt/`
+  - `bins/[assembler]-[binner]-[sample/group]/comebin_res_bins/[assembler]-[binner]-[sample/group].*.fa.gz`: Genome bins retrieved from input assembly.
+  - `stats/[assembler]-[binner]-[sample/group]/comebin.log`: COMEBin-LLMopt log file.
+  - `stats/[assembler]-[binner]-[sample/group]/comebin_res.tsv`: TSV mapping the output clusters to contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/final_selection.txt`: Bin selection method used for the final bins.
+  - `stats/[assembler]-[binner]-[sample/group]/covembeddings.npy`: NumPy array with the coverage embeddings of the contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/embeddings.npy`: NumPy array with the combined embeddings of the contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/embedding_ids.txt`: Contig names, in the row order of both embedding arrays.
+
+</details>
+
+All the files and contigs in these folders will be assessed by SeqKit and BUSCO, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
 
 ### MetaBinner
 
@@ -1011,7 +1029,7 @@ Because of aDNA damage, _de novo_ assemblers sometimes struggle to call a correc
 
 Results generated by MultiQC collate pipeline QC from supported tools e.g. FastQC. The pipeline has special steps which also allow the software versions to be reported in the MultiQC output for future traceability. For more information about how to use MultiQC reports, see <http://multiqc.info>.
 
-The general stats table at the top of the table will by default only display the most relevant pre- and post-processing statistics prior to assembly, i.e., FastQC, fastp/Adapter removal, and Bowtie2 PhiX and host removal mapping results.
+The general stats table at the top of the table will by default only display the most relevant pre- and post-processing statistics prior to assembly, i.e., FastQC, fastp/Adapter removal, and Deacon host and PhiX removal results (the MultiQC Hostile module does not add General Stats columns).
 
 Note that the FastQC raw and processed columns are right next to each other for improved visual comparability, however the processed columns represent the input reads _after_ fastp/Adapter Removal processing (the dedicated columns of which come directly after the two FastQC set of columns). Hover your cursor over each column name to see which tool the column is derived from.
 

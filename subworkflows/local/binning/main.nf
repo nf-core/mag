@@ -9,6 +9,7 @@ include { METABAT2_JGISUMMARIZEBAMCONTIGDEPTHS as METABAT2_JGISUMMARIZEBAMCONTIG
 include { METABAT2_JGISUMMARIZEBAMCONTIGDEPTHS as METABAT2_JGISUMMARIZEBAMCONTIGDEPTHS_LONGREAD  } from '../../../modules/nf-core/metabat2/jgisummarizebamcontigdepths/main'
 include { MAXBIN2                                                                                } from '../../../modules/nf-core/maxbin2/main'
 include { COMEBIN_RUNCOMEBIN                                                                     } from '../../../modules/nf-core/comebin/runcomebin/main'
+include { COMEBINLLMOPT_COMEBINLLMOPT                                                             } from '../../../modules/nf-core/comebinllmopt/comebinllmopt/main'
 include { SEMIBIN_SINGLEEASYBIN                                                                  } from '../../../modules/nf-core/semibin/singleeasybin/main'
 
 include { SEQKIT_STATS                                                                           } from '../../../modules/nf-core/seqkit/stats/main'
@@ -21,6 +22,7 @@ workflow BINNING {
     ch_assemblies // [val(meta), path(assembly), path(bams), path(bais)]
     val_bin_min_size // val(int)
     val_bin_max_size // val(int)
+    ch_checkm2_db // [val(meta), path(db)], or [] if no CheckM2 database is set up
 
     main:
 
@@ -31,6 +33,7 @@ workflow BINNING {
     ch_publish_concoct_stats = channel.empty()
     ch_publish_concoct_bins = channel.empty()
     ch_publish_comebin = channel.empty()
+    ch_publish_comebinllmopt = channel.empty()
     ch_publish_metabinner = channel.empty()
     ch_publish_semibin = channel.empty()
 
@@ -164,6 +167,26 @@ workflow BINNING {
             .join(COMEBIN_RUNCOMEBIN.out.embedding_ids)
     }
 
+    // COMEBin-LLMopt
+    if (!params.skip_comebinllmopt) {
+        ch_comebinllmopt_input = ch_assemblies.map { meta, assembly, bams, _bais ->
+            def meta_new = meta + [binner: 'COMEBin-LLMopt']
+            [meta_new, assembly, bams]
+        }
+
+        // without a database, COMEBin-LLMopt falls back to COMEBin's own bin selection
+        COMEBINLLMOPT_COMEBINLLMOPT(ch_comebinllmopt_input, ch_checkm2_db ?: [[:], []])
+
+        ch_bins_for_seqkit = ch_bins_for_seqkit.mix(COMEBINLLMOPT_COMEBINLLMOPT.out.bins)
+        ch_publish_comebinllmopt = COMEBINLLMOPT_COMEBINLLMOPT.out.bins
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.tsv)
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.log)
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.embeddings)
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.covembeddings)
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.embedding_ids)
+            .join(COMEBINLLMOPT_COMEBINLLMOPT.out.final_selection)
+    }
+
     // MetaBinner
     if (!params.skip_metabinner) {
         BINNING_METABINNER(
@@ -264,6 +287,7 @@ workflow BINNING {
             ch_publish_concoct_stats.map { meta, f -> [meta, [concoct_stats: f]] },
             ch_publish_concoct_bins.map { meta, f -> [meta, [concoct_bin: f]] },
             ch_publish_comebin.map { meta, bins, tsv, log, embeddings, covembeddings, embedding_ids -> [meta, [comebin_bins: bins, comebin_tsv: tsv, comebin_log: log, comebin_embeddings: embeddings, comebin_covembeddings: covembeddings, comebin_embedding_ids: embedding_ids]] },
+            ch_publish_comebinllmopt.map { meta, bins, tsv, log, embeddings, covembeddings, embedding_ids, final_selection -> [meta, [comebinllmopt_bins: bins, comebinllmopt_tsv: tsv, comebinllmopt_log: log, comebinllmopt_embeddings: embeddings, comebinllmopt_covembeddings: covembeddings, comebinllmopt_embedding_ids: embedding_ids, comebinllmopt_final_selection: final_selection]] },
             ch_publish_metabinner.map { meta, membership, log, bins, unbinned -> [meta, [metabinner_membership: membership, metabinner_log: log, metabinner_bins: bins, metabinner_unbinned: unbinned]] },
             ch_publish_semibin,
             SPLIT_FASTA.out.unbinned.join(SPLIT_FASTA.out.pooled, remainder: true).map { meta, unbinned, pooled -> [meta, [unbinned: unbinned, unbinned_pooled: pooled]] },
