@@ -15,8 +15,7 @@ components:
   - cat/fastq
   - seqtk/mergepe
   - bbmap/bbnorm
-  - bowtie2/removal/build
-  - bowtie2/removal/align
+  - fastq_decontaminate_deacon_hostile
 input:
   - ch_raw_short_reads:
       description: Raw short-read sequencing data
@@ -32,18 +31,16 @@ input:
             type: file
             description: Second pair of raw short-read FASTQ files
             pattern: "*.{fastq,fq}.gz"
-  - ch_host_fasta:
+  - ch_deacon_index:
       type: file
-      description: Host genome reference for contamination removal (optional)
-      pattern: "*.{fasta,fa,fna}"
-  - ch_host_genome_index:
-      type: file
-      description: Pre-built host genome index for contamination removal (optional)
-      pattern: "*"
-  - ch_phix_db_file:
-      type: file
-      description: PhiX reference for spike-in removal (optional)
-      pattern: "*.{fasta,fa,fna}"
+      description: Deacon index for host (and PhiX, for short reads) removal (optional)
+      pattern: "*.idx"
+  - ch_hostile_reference:
+      type: directory
+      description: Hostile index name and directory, used when the host removal tool is Hostile (optional)
+  - val_host_tool:
+      type: val
+      description: Host removal tool, either 'deacon' or 'hostile', or null to skip host removal
   - val_skip_qc:
       type: val
       description: Boolean flag to skip quality control steps
