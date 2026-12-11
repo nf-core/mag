@@ -1,7 +1,7 @@
 {
     "-profile test_alternatives": {
         "content": [
-            52,
+            42,
             {
                 "ALE": {
                     "ale": 20180904
@@ -26,10 +26,6 @@
                 },
                 "CHECKM2_PREDICT": {
                     "checkm2": "1.1.0"
-                },
-                "COMEBINLLMOPT_COMEBINLLMOPT": {
-                    "comebin-llmopt": "1.1.2",
-                    "cuda": "no CUDA available"
                 },
                 "CONCAT_BUSCO_TSV": {
                     "qsv": "5.1.0"
@@ -113,10 +109,10 @@
                 }
             }
         ],
-        "timestamp": "2026-12-11T15:08:56.081842261",
+        "timestamp": "2026-12-02T11:17:50.240806697",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.6"
         }
     },
     "qc": {
@@ -187,18 +183,6 @@
     "binning": {
         "content": [
             [
-                "GenomeBinning/COMEBin-LLMopt/bins/MEGAHIT-COMEBin-LLMopt-group-0/comebin_res_bins/MEGAHIT-COMEBin-LLMopt-group-0.0.fa.gz",
-                "GenomeBinning/COMEBin-LLMopt/bins/MEGAHIT-COMEBin-LLMopt-group-0/comebin_res_bins/MEGAHIT-COMEBin-LLMopt-group-0.1.fa.gz",
-                "GenomeBinning/COMEBin-LLMopt/bins/MEGAHIT-COMEBin-LLMopt-group-0/comebin_res_bins/MEGAHIT-COMEBin-LLMopt-group-0.33.fa.gz",
-                "GenomeBinning/COMEBin-LLMopt/bins/MEGAHIT-COMEBin-LLMopt-group-0/comebin_res_bins/MEGAHIT-COMEBin-LLMopt-group-0.34.fa.gz",
-                "GenomeBinning/COMEBin-LLMopt/bins/MEGAHIT-COMEBin-LLMopt-group-0/comebin_res_bins/MEGAHIT-COMEBin-LLMopt-group-0.35.fa.gz",
-                "GenomeBinning/COMEBin-LLMopt/bins/MEGAHIT-COMEBin-LLMopt-group-0/comebin_res_bins/MEGAHIT-COMEBin-LLMopt-group-0.36.fa.gz",
-                "GenomeBinning/COMEBin-LLMopt/stats/MEGAHIT-COMEBin-LLMopt-group-0/comebin.log",
-                "GenomeBinning/COMEBin-LLMopt/stats/MEGAHIT-COMEBin-LLMopt-group-0/comebin_res.tsv",
-                "GenomeBinning/COMEBin-LLMopt/stats/MEGAHIT-COMEBin-LLMopt-group-0/covembeddings.npy",
-                "GenomeBinning/COMEBin-LLMopt/stats/MEGAHIT-COMEBin-LLMopt-group-0/embedding_ids.txt",
-                "GenomeBinning/COMEBin-LLMopt/stats/MEGAHIT-COMEBin-LLMopt-group-0/embeddings.npy",
-                "GenomeBinning/COMEBin-LLMopt/stats/MEGAHIT-COMEBin-LLMopt-group-0/final_selection.txt",
                 "GenomeBinning/MetaBAT2/bins/MEGAHIT-MetaBAT2-group-0.1.fa.gz",
                 "GenomeBinning/MetaBAT2/bins/MEGAHIT-MetaBAT2-group-0.2.fa.gz",
                 "GenomeBinning/MetaBAT2/bins/MEGAHIT-MetaBAT2-group-0.3.fa.gz",
@@ -206,22 +190,6 @@
                 "GenomeBinning/MetaBAT2/discarded/MEGAHIT-MetaBAT2-group-0.lowDepth.fa.gz",
                 "GenomeBinning/MetaBAT2/discarded/MEGAHIT-MetaBAT2-group-0.tooShort.fa.gz",
                 "GenomeBinning/MetaBAT2/unbinned/discarded/MEGAHIT-MetaBAT2-group-0.unbinned.pooled.fa.gz",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-eukarya-unrefined-group-0/group-0-bacteria_odb10-busco.batch_summary.txt",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-eukarya-unrefined-group-0/group-0-bacteria_odb10-busco.log",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-eukarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.0.fa.json",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-eukarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.0.fa.txt",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-eukarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.35.fa.json",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-eukarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.35.fa.txt",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/group-0-bacteria_odb10-busco.batch_summary.txt",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/group-0-bacteria_odb10-busco.log",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.1.fa.json",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.1.fa.txt",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.33.fa.json",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.33.fa.txt",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.34.fa.json",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.34.fa.txt",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.36.fa.json",
-                "GenomeBinning/QC/BUSCO/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-COMEBin-LLMopt-group-0.36.fa.txt",
                 "GenomeBinning/QC/BUSCO/MEGAHIT-MetaBAT2-eukarya-unrefined-group-0/group-0-bacteria_odb10-busco.batch_summary.txt",
                 "GenomeBinning/QC/BUSCO/MEGAHIT-MetaBAT2-eukarya-unrefined-group-0/group-0-bacteria_odb10-busco.log",
                 "GenomeBinning/QC/BUSCO/MEGAHIT-MetaBAT2-eukarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-MetaBAT2-group-0.3.fa.json",
@@ -234,14 +202,6 @@
                 "GenomeBinning/QC/BUSCO/MEGAHIT-MetaBAT2-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-MetaBAT2-group-0.2.fa.txt",
                 "GenomeBinning/QC/BUSCO/MEGAHIT-MetaBAT2-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-MetaBAT2-group-0.4.fa.json",
                 "GenomeBinning/QC/BUSCO/MEGAHIT-MetaBAT2-prokarya-unrefined-group-0/short_summary.specific.bacteria_odb10.MEGAHIT-MetaBAT2-group-0.4.fa.txt",
-                "GenomeBinning/QC/CheckM2/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/checkm2.log",
-                "GenomeBinning/QC/CheckM2/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/diamond_output/DIAMOND_RESULTS.tsv",
-                "GenomeBinning/QC/CheckM2/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/protein_files/MEGAHIT-COMEBin-LLMopt-group-0.1.faa",
-                "GenomeBinning/QC/CheckM2/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/protein_files/MEGAHIT-COMEBin-LLMopt-group-0.33.faa",
-                "GenomeBinning/QC/CheckM2/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/protein_files/MEGAHIT-COMEBin-LLMopt-group-0.34.faa",
-                "GenomeBinning/QC/CheckM2/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/protein_files/MEGAHIT-COMEBin-LLMopt-group-0.36.faa",
-                "GenomeBinning/QC/CheckM2/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0/quality_report.tsv",
-                "GenomeBinning/QC/CheckM2/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0_checkm2_report.tsv",
                 "GenomeBinning/QC/CheckM2/MEGAHIT-MetaBAT2-prokarya-unrefined-group-0/checkm2.log",
                 "GenomeBinning/QC/CheckM2/MEGAHIT-MetaBAT2-prokarya-unrefined-group-0/diamond_output/DIAMOND_RESULTS.tsv",
                 "GenomeBinning/QC/CheckM2/MEGAHIT-MetaBAT2-prokarya-unrefined-group-0/protein_files/MEGAHIT-MetaBAT2-group-0.1.faa",
@@ -249,8 +209,6 @@
                 "GenomeBinning/QC/CheckM2/MEGAHIT-MetaBAT2-prokarya-unrefined-group-0/protein_files/MEGAHIT-MetaBAT2-group-0.4.faa",
                 "GenomeBinning/QC/CheckM2/MEGAHIT-MetaBAT2-prokarya-unrefined-group-0/quality_report.tsv",
                 "GenomeBinning/QC/CheckM2/MEGAHIT-MetaBAT2-prokarya-unrefined-group-0_checkm2_report.tsv",
-                "GenomeBinning/QC/MEGAHIT-COMEBin-LLMopt-eukarya-unrefined-group-0-bin_stats.tsv",
-                "GenomeBinning/QC/MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0-bin_stats.tsv",
                 "GenomeBinning/QC/MEGAHIT-MetaBAT2-eukarya-unrefined-group-0-bin_stats.tsv",
                 "GenomeBinning/QC/MEGAHIT-MetaBAT2-prokarya-unrefined-group-0-bin_stats.tsv",
                 "GenomeBinning/QC/busco_summary.tsv",
@@ -263,17 +221,6 @@
                 "GenomeBinning/depths/contigs/MEGAHIT-group-0-depth.txt.gz"
             ],
             [
-                "MEGAHIT-COMEBin-LLMopt-group-0.0.fa.gz:md5,691bf6cec06a3df0be176f85ca833c1d",
-                "MEGAHIT-COMEBin-LLMopt-group-0.1.fa.gz:md5,77fed59607e9af127d46ce903adf6700",
-                "MEGAHIT-COMEBin-LLMopt-group-0.33.fa.gz:md5,60ef154ef6216bdbce37a77e91a088fd",
-                "MEGAHIT-COMEBin-LLMopt-group-0.34.fa.gz:md5,fb13644c5e17c5bfb365c1eb49f9f500",
-                "MEGAHIT-COMEBin-LLMopt-group-0.35.fa.gz:md5,da12dffac9b3a82fd498de5dcf85fae1",
-                "MEGAHIT-COMEBin-LLMopt-group-0.36.fa.gz:md5,85e10f413531c324063508df2452eb0e",
-                "comebin_res.tsv:md5,8702a9bb9a084bede21845c36273044b",
-                "covembeddings.npy:md5,d42389232d2050a26063a32b2a5d36ba",
-                "embedding_ids.txt:md5,daf931918b37c445da0dd7c789d77c28",
-                "embeddings.npy:md5,0cbc41ea649c614f43770bdc1a8093fa",
-                "final_selection.txt:md5,3c9bf2eef06271d6fc74be52baaa49f8",
                 "MEGAHIT-MetaBAT2-group-0.1.fa.gz:md5,3416931e57386a334ade3de556b99988",
                 "MEGAHIT-MetaBAT2-group-0.2.fa.gz:md5,d0ade952c6777989493fc39a5a2bdb79",
                 "MEGAHIT-MetaBAT2-group-0.3.fa.gz:md5,155e52251fbb23eef4cf8d607000d72c",
@@ -281,32 +228,24 @@
                 "MEGAHIT-MetaBAT2-group-0.lowDepth.fa.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "MEGAHIT-MetaBAT2-group-0.tooShort.fa.gz:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "MEGAHIT-MetaBAT2-group-0.unbinned.pooled.fa.gz:md5,b1fd8be8368841a12584a35137bbd496",
-                "MEGAHIT-COMEBin-LLMopt-group-0.1.faa:md5,4f4f13dfce291dc68569802dac4346f8",
-                "MEGAHIT-COMEBin-LLMopt-group-0.33.faa:md5,34db1af7c2592bf1d77aab7d830ed187",
-                "MEGAHIT-COMEBin-LLMopt-group-0.34.faa:md5,a92296a58091222856297df76627496e",
-                "MEGAHIT-COMEBin-LLMopt-group-0.36.faa:md5,8daa4cf729ac536a3ce648e9d28032ec",
-                "quality_report.tsv:md5,a189d24c89a044450b2f8881bfef261e",
-                "MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0_checkm2_report.tsv:md5,a189d24c89a044450b2f8881bfef261e",
                 "MEGAHIT-MetaBAT2-group-0.1.faa:md5,83c1a62e6645b8647e68a09e2f15ab99",
                 "MEGAHIT-MetaBAT2-group-0.2.faa:md5,4d5c9a114985ff0ee4e38c3db9e73d77",
                 "MEGAHIT-MetaBAT2-group-0.4.faa:md5,8ce23ca2bcd9ba7a52872d114188a195",
                 "quality_report.tsv:md5,28e77a0d4e524da69eec4b7295953574",
                 "MEGAHIT-MetaBAT2-prokarya-unrefined-group-0_checkm2_report.tsv:md5,28e77a0d4e524da69eec4b7295953574",
-                "MEGAHIT-COMEBin-LLMopt-eukarya-unrefined-group-0-bin_stats.tsv:md5,0cde6462daca4407b3356920e440eda4",
-                "MEGAHIT-COMEBin-LLMopt-prokarya-unrefined-group-0-bin_stats.tsv:md5,cb782161f4d093ee70b3e9d93ab23778",
                 "MEGAHIT-MetaBAT2-eukarya-unrefined-group-0-bin_stats.tsv:md5,5a84b5851b1666b819cafa330d27f0dd",
                 "MEGAHIT-MetaBAT2-prokarya-unrefined-group-0-bin_stats.tsv:md5,382182967c6be54e3f6c60d4030cbc65",
-                "checkm2_summary.tsv:md5,d4a4c808479a2d02d2a7a0bf6cde257c",
-                "seqkit_bin_summary.tsv:md5,6e233145551c5c69e95e2a5fdfe26c71",
-                "bin_summary.tsv:md5,6054c84101d79f12c60996d67230a44a",
-                "contig_to_bin_map.tsv:md5,808c773416478a14eb52bd371848173f",
-                "bin_depths_summary.tsv:md5,b985cf16885ec54f823bb9020f02bae7"
+                "checkm2_summary.tsv:md5,28e77a0d4e524da69eec4b7295953574",
+                "seqkit_bin_summary.tsv:md5,4018a2f8d7f087be5501f3bf73d0a4e2",
+                "bin_summary.tsv:md5,2f3723702500cad1ed530ef6b7a41a7b",
+                "contig_to_bin_map.tsv:md5,a96479aca7c017035a6f5ad827fa1e28",
+                "bin_depths_summary.tsv:md5,d0657ca73c7082a92df6054497819ab6"
             ]
         ],
-        "timestamp": "2026-12-11T15:08:56.223912137",
+        "timestamp": "2026-11-30T10:27:02.497607188",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.6"
         }
     },
     "content-checks": {
@@ -473,8 +412,8 @@
             ],
             [
                 "bowtie2_pe_plot.yaml:md5,79d0f9050d864cfd0caf3ba4c93e920e",
-                "busco_plot_bacteria_odb10.yaml:md5,c354ea68acd9895bc9f05f4cf5957406",
-                "checkm2-first-table.yaml:md5,f2a208bc5862cfe12802d78fb6db71e2",
+                "busco_plot_bacteria_odb10.yaml:md5,4349d305b69984d6092835c9beec4672",
+                "checkm2-first-table.yaml:md5,dc92aec92812856989f8bb6f9fe0c0bd",
                 "deacon_sequences_removed_vs_kept_plot.yaml:md5,ef3e652a1fcb127d9a81e55a3b019fff",
                 "deacon_statistics_table.yaml:md5,2a5268ea42275092c67ad96e033d0ba3",
                 "fastqc-1-status-check-heatmap.yaml:md5,db483525ccc81256c66139646125ce51",
@@ -496,39 +435,39 @@
                 "fastqc_sequence_length_distribution_plot.yaml:md5,044eaca1efb29cd82eb8da80a19b0182",
                 "fastqc_top_overrepresented_sequences_table.yaml:md5,1bb2745660ec721cdc51f73d448e84b3",
                 "multiqc_bowtie2.yaml:md5,9674e31ed9b7a08ac11ac5931f93d9cf",
-                "multiqc_busco.yaml:md5,7eb9742738759749695daaf589e20a50",
-                "multiqc_checkm2.yaml:md5,6639f02cc7f905d68deec6bb0f9d3a97",
+                "multiqc_busco.yaml:md5,07844de9b2837448dc70d570c13e0212",
+                "multiqc_checkm2.yaml:md5,6dc815e220a9fd0105727ac4422d2cef",
                 "multiqc_citations.yaml:md5,de34dbce497cd0358b06fe09bbb8ba5f",
                 "multiqc_deacon.yaml:md5,cd6414a5cc5eebfd1a953f16ce775f54",
                 "multiqc_fastqc.yaml:md5,65dc911355f51fb6272969ada418d256",
                 "multiqc_fastqc_fastqc-1.yaml:md5,d3bd78d0ef47975c33fb3b619b1c0713",
-                "multiqc_general_stats.yaml:md5,2ae1b5a5923793c2b3c74cfdacbd0bf8",
+                "multiqc_general_stats.yaml:md5,2b4484d1a6d2014363133a653238ff0d",
                 "multiqc_seqkit_stats.yaml:md5,b8d538d0e6aa00334a556d0b5396bffc",
-                "multiqc_seqkit_stats_seqkit-1.yaml:md5,e9ab842ce8ae6310f38e86fb2e2d51e7",
+                "multiqc_seqkit_stats_seqkit-1.yaml:md5,8af2dc9f032dac945b41ede171693f5a",
                 "multiqc_trimmomatic.yaml:md5,e98bff7e492fdd9353c5b2286645a4af",
-                "seqkit-stats-seqcounts-plot.yaml:md5,085d65a2bc390f9cf404cc211b8ce874",
-                "seqkit-stats-table.yaml:md5,67a3f338c0753875c3d291e3db98e55b",
+                "seqkit-stats-seqcounts-plot.yaml:md5,6749eb9295ebf4f559a9c277ca74b48e",
+                "seqkit-stats-table.yaml:md5,44fab2fc82fb329f5e808b3868deab82",
                 "trimmomatic_plot.yaml:md5,e17048b56cc23c0583c05a9a918003b7"
             ]
         ],
-        "timestamp": "2026-12-11T15:08:56.347192387",
+        "timestamp": "2026-12-02T11:17:50.395826804",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.6"
         }
     },
     "summary-rows": {
         "content": [
-            "Bin summary: 10",
-            "BUSCO summary: 10",
-            "CheckM2 summary: 7",
-            "CheckM2 DIAMOND results: [143, 137]",
-            "Tiara summary: 10"
+            "Bin summary: 4",
+            "BUSCO summary: 4",
+            "CheckM2 summary: 3",
+            "CheckM2 DIAMOND results: [137]",
+            "Tiara summary: 4"
         ],
-        "timestamp": "2026-12-11T15:08:56.784257885",
+        "timestamp": "2026-11-30T09:36:27.386281521",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.8"
+            "nextflow": "26.10.6"
         }
     }
 }

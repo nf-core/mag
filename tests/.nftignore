@@ -13,7 +13,6 @@ Assembly/MEGAHIT/QC/*/*.bowtie2.log
 GenomeBinning/CONCOCT/stats/*_{original,PCA_components,PCA_transformed}_data_gt1000.csv
 GenomeBinning/CONCOCT/stats/*_log.txt
 GenomeBinning/CONCOCT/stats/*.tsv
-GenomeBinning/COMEBin-LLMopt/stats/*/comebin.log
 GenomeBinning/DASTool/*.log
 GenomeBinning/Binette/*.final_contig_to_bin.tsv
 GenomeBinning/depths/**/*-depth.txt.gz
