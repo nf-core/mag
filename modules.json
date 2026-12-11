@@ -126,6 +126,11 @@
                         "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
                         "installed_by": ["modules"]
                     },
+                    "comebinllmopt/comebinllmopt": {
+                        "branch": "master",
+                        "git_sha": "a342ffe191dfabbd1e0650f06c3b44ee767581be",
+                        "installed_by": ["modules"]
+                    },
                     "concoct/concoct": {
                         "branch": "master",
                         "git_sha": "a879e19d974dc8899b85e2863a7820dbca84c888",

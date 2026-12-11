@@ -455,6 +455,7 @@ workflow MAG {
             },
             params.bin_min_size,
             params.bin_max_size,
+            ch_checkm2_db,
         )
         ch_versions = ch_versions.mix(BINNING.out.versions)
         ch_publish_binning = ch_publish_binning.mix(BINNING.out.metabat2depths.map { item -> toPublish('depths_contigs', item) })

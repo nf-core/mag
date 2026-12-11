@@ -66,7 +66,7 @@ If you are limited in the number of references, cite according to the version yo
 
   > De Coster W, D'Hert S, Schultz DT, Cruts M, Van Broeckhoven C. NanoPack: visualizing and processing long-read sequencing data. Bioinformatics. 2018 Aug 1;34(15):2666-2669. doi: 10.1093/bioinformatics/bty149
 
-- [COMEBin](https://doi.org/10.1038/s41467-023-44290-z)
+- [COMEBin](https://doi.org/10.1038/s41467-023-44290-z), also cited for [COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt)
 
   > Wang Z, You R, Han H, Liu W, Sun F, Zhu S. Effective binning of metagenomic contigs using contrastive multi-view representation learning. Nat Commun. 2024 Jan 17;15(1):585. doi: 10.1038/s41467-023-44290-z. PMID: 38233391; PMCID: PMC10794208.
 

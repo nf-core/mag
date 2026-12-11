@@ -356,7 +356,7 @@ def validateInputParameters(hybrid) {
 
     // Check more than one binner is run for bin refinement
     // If the number of run binners (i.e., number of not-skipped) is more than one, otherwise throw an error
-    def n_binners = [params.skip_metabat2, params.skip_maxbin2, params.skip_concoct, params.skip_metabinner, params.skip_comebin, params.skip_semibin].count(false)
+    def n_binners = [params.skip_metabat2, params.skip_maxbin2, params.skip_concoct, params.skip_metabinner, params.skip_comebin, params.skip_comebinllmopt, params.skip_semibin].count(false)
     if (params.refine_bins_dastool && n_binners < 2) {
         error('[nf-core/mag] ERROR: Bin refinement with --refine_bins_dastool requires at least two binners to be running (not skipped). Check input.')
     }
@@ -565,6 +565,7 @@ def toolCitationText() {
         !params.skip_maxbin2 ? "MaxBin2 (Wu et al. 2015)" : "",
         !params.skip_concoct ? "CONCOCT (Alneberg et al. 2014)" : "",
         !params.skip_comebin ? "COMEBin (Wang et al. 2024)" : "",
+        !params.skip_comebinllmopt ? "COMEBin-LLMopt (a fork of COMEBin, Wang et al. 2024)" : "",
         !params.skip_metabinner ? "MetaBinner (Wang et al. 2023)" : "",
         !params.skip_semibin ? "SemiBin2 (Pan et al. 2022)" : "",
     ].findAll { tool -> tool != '' }
@@ -731,7 +732,7 @@ def toolBibliographyText() {
         if (!params.skip_concoct) {
             references << "<li>Alneberg, J., Bjarnason, B. S., de Bruijn, I., Schirmer, M., Quick, J., Ijaz, U. Z., Lahti, L., Loman, N. J., Andersson, A. F., & Quince, C. (2014). Binning metagenomic contigs by coverage and composition. Nature Methods, 11(11), 1144–1146. doi: 10.1038/nmeth.3103</li>"
         }
-        if (!params.skip_comebin) {
+        if (!params.skip_comebin || !params.skip_comebinllmopt) {
             references << "<li>Wang, Z., You, R., Han, H., Liu, W., Sun, F., & Zhu, S. (2024). Effective binning of metagenomic contigs using contrastive multi-view representation learning. Nat Commun. 2024 Jan 17;15(1):585. doi: 10.1038/s41467-023-44290-z</li>"
         }
         if (!params.skip_metabinner) {

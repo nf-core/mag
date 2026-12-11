@@ -864,6 +864,12 @@
                     "type": "boolean",
                     "description": "Skip COMEBin Binning"
                 },
+                "skip_comebinllmopt": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Skip COMEBin-LLMopt Binning",
+                    "help_text": "COMEBin-LLMopt is a faster fork of COMEBin. It is skipped by default. If a CheckM2 database is set up (with `--checkm2_db`, CheckM2 bin QC or Binette), it is used to select the final bins."
+                },
                 "skip_metabinner": {
                     "type": "boolean",
                     "description": "Skip MetaBinner Binning"

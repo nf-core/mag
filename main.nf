@@ -122,6 +122,7 @@ params {
     bin_min_size: Integer = 0
     bin_max_size: Integer?
     skip_comebin: Boolean
+    skip_comebinllmopt: Boolean = true
     skip_concoct: Boolean
     bin_concoct_chunksize: Integer = 10000
     bin_concoct_overlap: Integer = 0
@@ -456,6 +457,13 @@ output {
             out.comebin_embeddings >> 'GenomeBinning/COMEBin/stats/'
             out.comebin_covembeddings >> 'GenomeBinning/COMEBin/stats/'
             out.comebin_embedding_ids >> 'GenomeBinning/COMEBin/stats/'
+            out.comebinllmopt_bins >> 'GenomeBinning/COMEBin-LLMopt/bins/'
+            out.comebinllmopt_tsv >> 'GenomeBinning/COMEBin-LLMopt/stats/'
+            out.comebinllmopt_log >> 'GenomeBinning/COMEBin-LLMopt/stats/'
+            out.comebinllmopt_embeddings >> 'GenomeBinning/COMEBin-LLMopt/stats/'
+            out.comebinllmopt_covembeddings >> 'GenomeBinning/COMEBin-LLMopt/stats/'
+            out.comebinllmopt_embedding_ids >> 'GenomeBinning/COMEBin-LLMopt/stats/'
+            out.comebinllmopt_final_selection >> 'GenomeBinning/COMEBin-LLMopt/stats/'
             out.metabinner_membership >> 'GenomeBinning/MetaBinner/stats/'
             out.metabinner_log >> 'GenomeBinning/MetaBinner/stats/'
             out.metabinner_bins >> 'GenomeBinning/MetaBinner/'

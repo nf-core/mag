@@ -504,6 +504,26 @@ All the files and contigs in these folders will be assessed by SeqKit and BUSCO,
 
 Note that COMEBin does not output what it considers 'unbinned' contigs, therefore no 'discarded' contigs are produced here. You may still need to do your own manual curation of the resulting bins.
 
+### COMEBin-LLMopt
+
+[COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt) is a faster fork of COMEBin. It is only run with `--skip_comebinllmopt false`. When a CheckM2 database is available (`--checkm2_db`, CheckM2 bin QC or Binette refinement), it is used to select the final bins; otherwise COMEBin's own selection is used.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `GenomeBinning/COMEBin-LLMopt/`
+  - `bins/[assembler]-[binner]-[sample/group]/comebin_res_bins/[assembler]-[binner]-[sample/group].*.fa.gz`: Genome bins retrieved from input assembly.
+  - `stats/[assembler]-[binner]-[sample/group]/comebin.log`: COMEBin-LLMopt log file.
+  - `stats/[assembler]-[binner]-[sample/group]/comebin_res.tsv`: TSV mapping the output clusters to contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/final_selection.txt`: Bin selection method used for the final bins.
+  - `stats/[assembler]-[binner]-[sample/group]/covembeddings.npy`: NumPy array with the coverage embeddings of the contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/embeddings.npy`: NumPy array with the combined embeddings of the contigs.
+  - `stats/[assembler]-[binner]-[sample/group]/embedding_ids.txt`: Contig names, in the row order of both embedding arrays.
+
+</details>
+
+All the files and contigs in these folders will be assessed by SeqKit and BUSCO, if the parameter `--postbinning_input` is not set to `refined_bins_only`.
+
 ### MetaBinner
 
 [MetaBinner](https://github.com/ziyewang/MetaBinner) is described as a high-performance and stand-alone ensemble binning method to recover individual genomes from complex microbial communities.
