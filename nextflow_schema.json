@@ -48,7 +48,7 @@
                     "schema": "assets/schema_bins_input.json",
                     "pattern": "^\\S+\\.csv$",
                     "description": "CSV samplesheet of pre-computed bins. When set, the pipeline starts at bin quality control and skips read processing, assembly and binning.",
-                    "help_text": "Use this to run bin QC, dereplication, taxonomic classification and annotation on genomes you already have. The CSV must contain the column `fasta` (extension `.fa` or `.fa.gz`; file names must be unique) and may contain `group`. Bins sharing a `group` are processed as one batch; the default group is `bins`. Cannot be combined with `--input` or `--assembly_input`. See [usage docs](https://nf-co.re/mag/usage#input-specifications).",
+                    "help_text": "Use this to run bin QC, dereplication, taxonomic classification and annotation on genomes you already have. The CSV must contain the column `fasta` (gzipped, extension `.fa.gz`; file names must be unique) and may contain `group`. Bins sharing a `group` are processed as one batch; the default group is `bins`. Cannot be combined with `--input`, `--assembly_input` or options that need reads, assemblies or binning. See [usage docs](https://nf-co.re/mag/usage#input-specifications).",
                     "fa_icon": "fas fa-file-csv"
                 },
                 "outdir": {

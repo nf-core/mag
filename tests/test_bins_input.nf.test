@@ -34,6 +34,17 @@ nextflow_pipeline {
             )
             def input_bins = ['MEGAHIT-MaxBin2-minigut.001', 'MEGAHIT-MaxBin2-minigut.002', 'SPAdes-MaxBin2-test_minigut.002', 'SPAdes-MaxBin2-test_minigut_sample2.001']
             def cluster_lines = dereplicated_tsv.text.readLines()
+            def multiqc_report = path("${params.outdir}/multiqc/multiqc_report.html").text
+            def steps_not_run = [
+                'Sequencing quality control was performed',
+                'Read alignment against assemblies',
+                'Metagenome assembly was performed',
+                'Metagenome binning was performed',
+                'Eukaryotic contig classification',
+                'FastQC: A Quality Control',
+                'Fast gapped-read alignment',
+                'MEGAHIT v1. 0',
+            ]
 
             assert workflow.success
             assertAll(
@@ -59,6 +70,87 @@ nextflow_pipeline {
                 // Representatives are classified and annotated
                 { assert gtdbtk_summary.csv(sep: "\t").rowCount == dereplicated_bins.size() },
                 { assert prokka_dirs.size() == dereplicated_bins.size() },
+
+                // The MultiQC methods text describes only what ran on the bins
+                { assert steps_not_run.every { step -> !multiqc_report.contains(step) } },
+                { assert multiqc_report.contains('Bin statistics were calculated with SeqKit') },
+                { assert multiqc_report.contains('Bin quality assessment was carried out with CheckM2') },
+            )
+        }
+    }
+
+    test("-profile test_bins_input - duplicate bin file names") {
+
+        when {
+            params {
+                outdir     = "${outputDir}"
+                bins_input = {
+                    def bins = ['study1', 'study2'].collect { dir ->
+                        def bin = new File("${outputDir}/${dir}/bin.fa.gz")
+                        bin.parentFile.mkdirs()
+                        bin.createNewFile()
+                        bin.path
+                    }
+                    def sheet = new File("${outputDir}/bins.csv")
+                    sheet.text = 'fasta\n' + bins.join('\n') + '\n'
+                    sheet.path
+                }()
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert workflow.stderr.join(' ').contains('Bin file names must be unique, found more than once: bin.fa.gz') },
+            )
+        }
+    }
+
+    test("-profile test_bins_input - uncompressed bin") {
+
+        when {
+            params {
+                outdir     = "${outputDir}"
+                bins_input = {
+                    def bin = new File("${outputDir}/bin.fa")
+                    bin.parentFile.mkdirs()
+                    bin.createNewFile()
+                    def sheet = new File("${outputDir}/bins.csv")
+                    sheet.text = "fasta\n${bin.path}\n"
+                    sheet.path
+                }()
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert workflow.stderr.join(' ').contains('Bin FASTA files must exist and be gzipped') },
+            )
+        }
+    }
+
+    test("-profile test_bins_input - options without reads or assemblies") {
+
+        when {
+            params {
+                outdir                     = "${outputDir}"
+                skip_binning               = true
+                ancient_dna                = true
+                refine_bins_dastool        = true
+                refine_bins_binette        = true
+                bin_domain_classification  = true
+                run_virus_identification   = true
+                run_ale                    = true
+                run_deepmased              = true
+                run_pypolca                = true
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert workflow.stderr.join(' ').contains('--bins_input cannot be combined with --skip_binning, --ancient_dna, --refine_bins_dastool, --refine_bins_binette, --bin_domain_classification, --run_virus_identification, --run_ale, --run_deepmased, --run_pypolca.') },
             )
         }
     }

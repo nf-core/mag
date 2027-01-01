@@ -150,7 +150,14 @@ When supplying pre-computed assemblies, reads **must** also be provided in the C
 If you already have genomes, for example bins or MAGs from earlier studies, supply them in a CSV file to `--bins_input` instead of `--input`.
 The pipeline then skips read processing, assembly and binning, and starts at bin quality control.
 Bin QC, dereplication (`--dereplicate`), GTDB-Tk, CAT/BAT, SeqKit statistics and annotation work as for bins produced by the pipeline.
-`--bins_input` cannot be combined with `--input`, `--assembly_input`, `--skip_binning` or `--ancient_dna`.
+`--bins_input` cannot be combined with `--input`, `--assembly_input` or these options, which need reads, assemblies or binning:
+
+- `--skip_binning`
+- `--ancient_dna`
+- `--refine_bins_dastool` and `--refine_bins_binette`
+- `--bin_domain_classification`
+- `--run_virus_identification`
+- `--run_ale`, `--run_deepmased` and `--run_pypolca`
 
 The CSV file has one row per bin:
 
@@ -158,11 +165,11 @@ The CSV file has one row per bin:
 group,fasta
 study1,data/study1_bin1.fa.gz
 study1,data/study1_bin2.fa.gz
-study2,data/study2_bin1.fa
+study2,data/study2_bin1.fa.gz
 ```
 
 The `fasta` column is required.
-File names must end in `.fa` or `.fa.gz` and must be unique across the whole sheet, since bin file names identify the bins in all result tables.
+Files must be gzipped, with names ending in `.fa.gz`, and names must be unique across the whole sheet, since bin file names identify the bins in all result tables.
 Bins that share a `group` are processed as one batch by the quality control and classification tools.
 The `group` column is optional and defaults to `bins`.
 Dereplication always runs across all bins, regardless of group.

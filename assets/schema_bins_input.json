@@ -17,9 +17,9 @@
             "fasta": {
                 "type": "string",
                 "format": "file-path",
-                "pattern": "^\\S+\\.fa(\\.gz)?$",
+                "pattern": "^\\S+\\.fa\\.gz$",
                 "exists": true,
-                "errorMessage": "Bin FASTA files must exist and have the extension '.fa' or '.fa.gz'"
+                "errorMessage": "Bin FASTA files must exist and be gzipped, with the extension '.fa.gz'"
             }
         },
         "required": ["fasta"]
