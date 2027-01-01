@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Fixed`
 
+- [#1151](https://github.com/nf-core/mag/pull/1151) - Fix the Bakta database download failing with `--type null` unless `--bakta_db_downloadtype` was set (by @erikrikarddaniel)
 - [#1143](https://github.com/nf-core/mag/pull/1143) - Concatenate the runs of a sample in a fixed order (by file name); they were concatenated in channel arrival order, which could change the assembly between executions (by @dialvarezs)
 - [#1143](https://github.com/nf-core/mag/pull/1143) - Sort the MetaBinner contig membership table, whose row order varied between executions (by @dialvarezs)
 - [#1143](https://github.com/nf-core/mag/pull/1143) - Sort the per-bin BUSCO and CheckM2 summaries by file name before concatenating them, as CheckM already did; their row order varied between executions (by @dialvarezs)
