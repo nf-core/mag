@@ -1,0 +1,157 @@
+nextflow_pipeline {
+
+    name "Test pipeline with test_bins_input profile"
+    script "../main.nf"
+    tag "pipeline"
+    tag "test_bins_input"
+    profile "test_bins_input"
+
+    test("-profile test_bins_input") {
+
+        when {
+            params {
+                outdir = "${outputDir}"
+            }
+        }
+
+        then {
+            def stable_name_all = getAllFilesFromDir(
+                params.outdir,
+                include: ['GenomeBinning/**', 'Taxonomy/**', 'Annotation/**'],
+                ignore: ['Annotation/Prokka/**/*.tmp.*'],
+                relative: true,
+                includeDir: false
+            )
+            def bin_summary = path("${params.outdir}/GenomeBinning/bin_summary.tsv")
+            def checkm2_summary = path("${params.outdir}/GenomeBinning/QC/checkm2_summary.tsv")
+            def gtdbtk_summary = path("${params.outdir}/Taxonomy/GTDB-Tk/gtdbtk_summary.tsv")
+            def dereplicated_tsv = path("${params.outdir}/GenomeBinning/Dereplication/dereplicated_bins.tsv")
+            def dereplicated_bins = getAllFilesFromDir(
+                params.outdir, include: ['GenomeBinning/Dereplication/dereplicated_bins/*.fa.gz']
+            )
+            def prokka_dirs = getAllFilesFromDir(
+                params.outdir, include: ['Annotation/Prokka/external/*'], includeDir: true
+            )
+            def input_bins = ['MEGAHIT-MaxBin2-minigut.001', 'MEGAHIT-MaxBin2-minigut.002', 'SPAdes-MaxBin2-test_minigut.002', 'SPAdes-MaxBin2-test_minigut_sample2.001']
+            def cluster_lines = dereplicated_tsv.text.readLines()
+            def multiqc_report = path("${params.outdir}/multiqc/multiqc_report.html").text
+            def steps_not_run = [
+                'Sequencing quality control was performed',
+                'Read alignment against assemblies',
+                'Metagenome assembly was performed',
+                'Metagenome binning was performed',
+                'Eukaryotic contig classification',
+                'FastQC: A Quality Control',
+                'Fast gapped-read alignment',
+                'MEGAHIT v1. 0',
+            ]
+
+            assert workflow.success
+            assertAll(
+                { assert snapshot(
+                    workflow.trace.succeeded().size(),
+                    removeNextflowVersion("${outputDir}/pipeline_info/nf_core_mag_software_mqc_versions.yml"),
+                ).match() },
+                { assert snapshot(stable_name_all).match('output-names') },
+
+                // Every input bin is assessed, and nothing else
+                { assert checkm2_summary.csv(sep: "\t").rowCount == input_bins.size() },
+                { assert input_bins.every { name -> checkm2_summary.text.contains("${name}\t") } },
+                { assert bin_summary.csv(sep: "\t").rowCount == input_bins.size() },
+
+                // Bins from the two assemblers that are near-identical end up in one cluster
+                { assert cluster_lines.any { line ->
+                        line.contains('MEGAHIT-MaxBin2-minigut.002') && line.contains('SPAdes-MaxBin2-test_minigut.002')
+                    }
+                },
+                { assert dereplicated_bins.size() == 3 },
+                { assert bin_summary.text.readLines().first().contains('dereplication_is_representative') },
+
+                // Representatives are classified and annotated
+                { assert gtdbtk_summary.csv(sep: "\t").rowCount == dereplicated_bins.size() },
+                { assert prokka_dirs.size() == dereplicated_bins.size() },
+
+                // The MultiQC methods text describes only what ran on the bins
+                { assert steps_not_run.every { step -> !multiqc_report.contains(step) } },
+                { assert multiqc_report.contains('Bin statistics were calculated with SeqKit') },
+                { assert multiqc_report.contains('Bin quality assessment was carried out with CheckM2') },
+            )
+        }
+    }
+
+    test("-profile test_bins_input - duplicate bin file names") {
+
+        when {
+            params {
+                outdir     = "${outputDir}"
+                bins_input = {
+                    def bins = ['study1', 'study2'].collect { dir ->
+                        def bin = new File("${outputDir}/${dir}/bin.fa.gz")
+                        bin.parentFile.mkdirs()
+                        bin.createNewFile()
+                        bin.path
+                    }
+                    def sheet = new File("${outputDir}/bins.csv")
+                    sheet.text = 'fasta\n' + bins.join('\n') + '\n'
+                    sheet.path
+                }()
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert workflow.stderr.join(' ').contains('Bin file names must be unique, found more than once: bin.fa.gz') },
+            )
+        }
+    }
+
+    test("-profile test_bins_input - uncompressed bin") {
+
+        when {
+            params {
+                outdir     = "${outputDir}"
+                bins_input = {
+                    def bin = new File("${outputDir}/bin.fa")
+                    bin.parentFile.mkdirs()
+                    bin.createNewFile()
+                    def sheet = new File("${outputDir}/bins.csv")
+                    sheet.text = "fasta\n${bin.path}\n"
+                    sheet.path
+                }()
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert workflow.stderr.join(' ').contains('Bin FASTA files must exist and be gzipped') },
+            )
+        }
+    }
+
+    test("-profile test_bins_input - options without reads or assemblies") {
+
+        when {
+            params {
+                outdir                     = "${outputDir}"
+                skip_binning               = true
+                ancient_dna                = true
+                refine_bins_dastool        = true
+                refine_bins_binette        = true
+                bin_domain_classification  = true
+                run_virus_identification   = true
+                run_ale                    = true
+                run_deepmased              = true
+                run_pypolca                = true
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.failed },
+                { assert workflow.stderr.join(' ').contains('--bins_input cannot be combined with --skip_binning, --ancient_dna, --refine_bins_dastool, --refine_bins_binette, --bin_domain_classification, --run_virus_identification, --run_ale, --run_deepmased, --run_pypolca.') },
+            )
+        }
+    }
+}

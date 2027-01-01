@@ -103,10 +103,12 @@ workflow PIPELINE_INITIALISATION {
     //
 
     // Validate FASTQ input
-    ch_samplesheet = channel.fromList(samplesheetToList(input, "${projectDir}/assets/schema_input.json"))
-        .map { meta, sr1, sr2, lr ->
-            validateInputSamplesheet(meta, sr1, sr2, lr)
-        }
+    ch_samplesheet = input
+        ? channel.fromList(samplesheetToList(input, "${projectDir}/assets/schema_input.json"))
+            .map { meta, sr1, sr2, lr ->
+                validateInputSamplesheet(meta, sr1, sr2, lr)
+            }
+        : channel.empty()
 
     // if coassemble_group or binning_map_mode is set to not 'own', check if all samples in a group have the same platform
     ch_samplesheet
@@ -223,10 +225,29 @@ workflow PIPELINE_INITIALISATION {
             }
     }
 
+    // Prepare pre-computed BINS input channel
+    if (params.bins_input) {
+        def bins = samplesheetToList(params.bins_input, "${projectDir}/assets/schema_bins_input.json")
+        // Result tables identify bins by file name alone
+        def duplicated = bins.countBy { _meta, fasta -> fasta.name }.findAll { _name, n -> n > 1 }.keySet()
+        if (duplicated) {
+            error("[nf-core/mag] ERROR: Bin file names must be unique, found more than once: ${duplicated.join(', ')}")
+        }
+        ch_input_bins = channel.fromList(bins)
+            .map { meta, fasta ->
+                [meta + [group: meta.id, assembler: 'external', binner: 'external', domain: 'unclassified', refinement: 'unrefined'], fasta]
+            }
+            .groupTuple()
+    }
+    else {
+        ch_input_bins = channel.empty()
+    }
+
     emit:
     raw_short_reads  = ch_raw_short_reads
     raw_long_reads   = ch_raw_long_reads
     input_assemblies = ch_input_assemblies
+    input_bins       = ch_input_bins
     versions         = ch_versions
 }
 
@@ -283,6 +304,21 @@ workflow PIPELINE_COMPLETION {
 //
 def validateInputParameters(hybrid) {
     genomeExistsError()
+
+    if (!params.input && !params.bins_input) {
+        error("[nf-core/mag] ERROR: Please provide either --input or --bins_input.")
+    }
+    if (params.input && params.bins_input) {
+        error("[nf-core/mag] ERROR: --input and --bins_input cannot be combined.")
+    }
+    if (params.bins_input && params.assembly_input) {
+        error("[nf-core/mag] ERROR: --bins_input and --assembly_input cannot be combined.")
+    }
+    // These need reads, assemblies or binning, so they would be silently ignored
+    def unavailable = ['skip_binning', 'ancient_dna', 'refine_bins_dastool', 'refine_bins_binette', 'bin_domain_classification', 'run_virus_identification', 'run_ale', 'run_deepmased', 'run_pypolca'].findAll { name -> params[name] }
+    if (params.bins_input && unavailable) {
+        error("[nf-core/mag] ERROR: --bins_input cannot be combined with ${unavailable.collect { name -> "--${name}" }.join(', ')}.")
+    }
 
     // Check if binning mapping mode is valid
     if (params.coassemble_group && params.binning_map_mode == 'own') {
@@ -534,7 +570,7 @@ def toolCitationText() {
     def text_polishing = "Short-read polishing of long-read assemblies was performed with pypolca (Bouras et al. 2024)."
 
     def gene_prediction_tools = [
-        !params.skip_prodigal ? "Prodigal (Hyatt et al. 2010)" : "",
+        !params.bins_input && !params.skip_prodigal ? "Prodigal (Hyatt et al. 2010)" : "",
         !params.skip_prokka ? "Prokka (Seemann 2014)" : "",
         !params.skip_bakta ? "Bakta (Schwengers et al. 2021)" : "",
         !params.skip_metaeuk ? "MetaEuk (Levy Karin et al. 2020) with MMseqs2 (Steinegger and Söding 2017)" : "",
@@ -576,21 +612,24 @@ def toolCitationText() {
         !params.skip_ancient_damagecorrection ? "Damage correction was carried out with variant calling using FreeBayes (Garrison and Marth 2012), BCFtools (Danecek et al. 2021), and SAMtools (Li et al. 2009)." : "",
     ]
 
+    // With --bins_input, reads, assemblies and binning are never processed
+    def from_reads = !params.bins_input
+
     def citation_text = [
         paper_citation,
         "Tools used in the workflow included:",
-        text_seq_qc,
-        (!params.skip_shortread_qc && !params.skip_clipping) ? text_shortread_qc : "",
-        (params.host_fasta || params.host_genome || !params.skip_binning || params.ancient_dna || params.run_ale || params.run_deepmased) ? text_mapping : "",
-        (!params.skip_longread_qc && longread_qc_tools) ? text_longread_qc : "",
-        params.bbnorm ? text_bbnorm : "",
-        assembly_tools ? text_assembly : "",
-        assembly_qc_tools ? text_assembly_qc : "",
+        from_reads ? text_seq_qc : "",
+        (from_reads && !params.skip_shortread_qc && !params.skip_clipping) ? text_shortread_qc : "",
+        (from_reads && (params.host_fasta || params.host_genome || !params.skip_binning || params.ancient_dna || params.run_ale || params.run_deepmased)) ? text_mapping : "",
+        (from_reads && !params.skip_longread_qc && longread_qc_tools) ? text_longread_qc : "",
+        (from_reads && params.bbnorm) ? text_bbnorm : "",
+        (from_reads && assembly_tools) ? text_assembly : "",
+        from_reads ? text_assembly_qc : "Bin statistics were calculated with SeqKit (Shen et al. 2016).",
         params.run_pypolca ? text_polishing : "",
         gene_prediction_tools ? text_gene_prediction : "",
         params.run_virus_identification ? text_virus_id : "",
-        params.bin_domain_classification_tool == "tiara" ? text_tiara : "",
-        (!params.skip_binning && binning_tools) ? text_binning : "",
+        (from_reads && params.bin_domain_classification_tool == "tiara") ? text_tiara : "",
+        (from_reads && !params.skip_binning && binning_tools) ? text_binning : "",
         (!params.skip_binqc && (params.refine_bins_dastool || params.refine_bins_binette)) ? text_bin_refinement : "",
         (!params.skip_binqc && binqc_tools) ? text_binqc : "",
         !params.skip_gtdbtk ? text_gtdbtk : "",
@@ -605,7 +644,7 @@ def toolBibliographyText() {
     def references = [
         "<li>Alvarez Saravia, D., Rosenbaum, A., Straub, D., Downie, J., Borry, M., Fedewa, G., Hübner, A., Lundin, D., Yepes-García, J., McDonald, J., Nahnsen, S., Köhn, L., Uribe-Paredes, R., Navarrete, M. A., Warinner, C., nf-core community, & Fellows Yates, J. A. (2026). Community-driven updates for comprehensive long-read metagenomics and enhanced binning in nf-core/mag v5. Bioinformatics, 42(9), btag628. https://doi.org/10.1093/bioinformatics/btag628</li>",
         "<li>Krakau, S., Straub, D., Gourlé, H., Gabernet, G., & Nahnsen, S. (2022). nf-core/mag: a best-practice pipeline for metagenome hybrid assembly and binning. NAR Genomics and Bioinformatics, 4(1). https://doi.org/10.1093/nargab/lqac007</li>",
-        "<li>Andrews, S. (2010). FastQC: A Quality Control Tool for High Throughput Sequence Data [Online]. URL: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/</li>",
+        params.bins_input ? "" : "<li>Andrews, S. (2010). FastQC: A Quality Control Tool for High Throughput Sequence Data [Online]. URL: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/</li>",
         "<li>Ewels, P., Magnusson, M., Lundin, S., & Käller, M. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. Bioinformatics, 32(19), 3047-3048. doi: 10.1093/bioinformatics/btw354</li>",
     ]
 
@@ -613,59 +652,61 @@ def toolBibliographyText() {
         references << "<li>Fellows Yates, J. A., Hübner, A., Borry, M., nf-core community, & Warinner, C. (2026). De novo assembly and authentication of ancient DNA metagenomes with nf-core/mag. PLoS Computational Biology, 22(8), e1014591. https://doi.org/10.1371/journal.pcbi.1014591</li>"
     }
 
-    if (!params.skip_shortread_qc && !params.skip_clipping) {
-        if (params.clip_tool == 'fastp') {
-            references << "<li>Chen, S., Zhou, Y., Chen, Y., & Gu, J. (2018). fastp: an ultra-fast all-in-one FASTQ preprocessor. Bioinformatics, 34(17), i884–i890. doi: 10.1093/bioinformatics/bty560</li>"
+    if (!params.bins_input) {
+        if (!params.skip_shortread_qc && !params.skip_clipping) {
+            if (params.clip_tool == 'fastp') {
+                references << "<li>Chen, S., Zhou, Y., Chen, Y., & Gu, J. (2018). fastp: an ultra-fast all-in-one FASTQ preprocessor. Bioinformatics, 34(17), i884–i890. doi: 10.1093/bioinformatics/bty560</li>"
+            }
+            else if (params.clip_tool == 'adapterremoval') {
+                references << "<li>Schubert, M., Lindgreen, S., & Orlando, L. (2016). AdapterRemoval v2: rapid adapter trimming, identification, and read merging. BMC Research Notes, 9, 88. doi: 10.1186/s13104-016-1900-2</li>"
+            }
+            else if (params.clip_tool == 'trimmomatic') {
+                references << "<li>Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics, 30(15), 2114-2120. doi: 10.1093/bioinformatics/btu170</li>"
+            }
         }
-        else if (params.clip_tool == 'adapterremoval') {
-            references << "<li>Schubert, M., Lindgreen, S., & Orlando, L. (2016). AdapterRemoval v2: rapid adapter trimming, identification, and read merging. BMC Research Notes, 9, 88. doi: 10.1186/s13104-016-1900-2</li>"
+        if (params.host_fasta || params.host_genome || !params.skip_binning || params.ancient_dna || params.run_ale || params.run_deepmased) {
+            references << "<li>Langmead, B. and Salzberg, S. L. 2012 Fast gapped-read alignment with Bowtie 2. Nature methods, 9(4), p. 357–359. doi: 10.1038/nmeth.1923.</li>"
+            // Note: we don't have a simple way to determine if long reads are present, so we add minimap2 at the same time as Bowtie2
+            references << "<li>Li, H. (2018). Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics , 34(18), 3094–3100. doi: 10.1093/bioinformatics/bty191</li>"
         }
-        else if (params.clip_tool == 'trimmomatic') {
-            references << "<li>Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics, 30(15), 2114-2120. doi: 10.1093/bioinformatics/btu170</li>"
+        if (!params.skip_longread_qc && !(params.skip_longread_adapter_trimming || params.skip_adapter_trimming)) {
+            if (params.longread_adaptertrimming_tool == 'porechop') {
+                references << "<li>Wick RR. (2017). Porechop. URL: https://github.com/rrwick/Porechop</li>"
+            }
+            else if (params.longread_adaptertrimming_tool == 'porechop_abi') {
+                references << "<li>Bonenfant, Q., Noé, L., & Touzet, H. (2022). Porechop_ABI: discovering unknown adapters in ONT sequencing reads for downstream trimming. bioRxiv. 10.1101/2022.07.07.499093</li>"
+            }
         }
-    }
-    if (params.host_fasta || params.host_genome || !params.skip_binning || params.ancient_dna || params.run_ale || params.run_deepmased) {
-        references << "<li>Langmead, B. and Salzberg, S. L. 2012 Fast gapped-read alignment with Bowtie 2. Nature methods, 9(4), p. 357–359. doi: 10.1038/nmeth.1923.</li>"
-        // Note: we don't have a simple way to determine if long reads are present, so we add minimap2 at the same time as Bowtie2
-        references << "<li>Li, H. (2018). Minimap2: pairwise alignment for nucleotide sequences. Bioinformatics , 34(18), 3094–3100. doi: 10.1093/bioinformatics/bty191</li>"
-    }
-    if (!params.skip_longread_qc && !(params.skip_longread_adapter_trimming || params.skip_adapter_trimming)) {
-        if (params.longread_adaptertrimming_tool == 'porechop') {
-            references << "<li>Wick RR. (2017). Porechop. URL: https://github.com/rrwick/Porechop</li>"
+        if (!params.skip_longread_qc && !params.skip_longread_filtering) {
+            if (params.longread_filtering_tool == 'filtlong') {
+                references << "<li>Wick RR. (2019). Filtlong. URL: https://github.com/rrwick/Filtlong</li>"
+            }
+            else if (params.longread_filtering_tool == 'nanoq') {
+                references << "<li>Steinig, E., Coin, L. (2022). Nanoq: ultra-fast quality control for nanopore reads. Journal of Open Source Software, 7(69), 2991, doi: 10.21105/joss.02991</li>"
+            }
+            else if (params.longread_filtering_tool == 'chopper') {
+                references << "<li>De Coster W, D'Hert S, Schultz DT, Cruts M, Van Broeckhoven C. (2018). NanoPack: visualizing and processing long-read sequencing data. Bioinformatics. 2018 Aug 1;34(15):2666-2669. doi: 10.1093/bioinformatics/bty149</li>"
+            }
         }
-        else if (params.longread_adaptertrimming_tool == 'porechop_abi') {
-            references << "<li>Bonenfant, Q., Noé, L., & Touzet, H. (2022). Porechop_ABI: discovering unknown adapters in ONT sequencing reads for downstream trimming. bioRxiv. 10.1101/2022.07.07.499093</li>"
+        if (params.bbnorm) {
+            references << "<li>BBnorm/BBTools. URL: http://sourceforge.net/projects/bbmap/</li>"
+            references << "<li>Seqtk. URL: https://github.com/lh3/seqtk</li>"
         }
-    }
-    if (!params.skip_longread_qc && !params.skip_longread_filtering) {
-        if (params.longread_filtering_tool == 'filtlong') {
-            references << "<li>Wick RR. (2019). Filtlong. URL: https://github.com/rrwick/Filtlong</li>"
+        if (!params.skip_megahit) {
+            references << "<li>Li, D., Luo, R., Liu, C. M., Leung, C. M., Ting, H. F., Sadakane, K., ... & Lam, T. W. (2016). MEGAHIT v1. 0: a fast and scalable metagenome assembler driven by advanced methodologies and community practices. Methods, 102, 3-11. doi: 10.1016/j.ymeth.2016.02.020.</li>"
         }
-        else if (params.longread_filtering_tool == 'nanoq') {
-            references << "<li>Steinig, E., Coin, L. (2022). Nanoq: ultra-fast quality control for nanopore reads. Journal of Open Source Software, 7(69), 2991, doi: 10.21105/joss.02991</li>"
+        if (!params.skip_spades) {
+            references << "<li>Nurk, S., Meleshko, D., Korobeynikov, A., & Pevzner, P. A. (2017). metaSPAdes: a new versatile metagenomic assembler. Genome research, 27(5), 824-834. doi: 10.1101/gr.213959.116.</li>"
         }
-        else if (params.longread_filtering_tool == 'chopper') {
-            references << "<li>De Coster W, D'Hert S, Schultz DT, Cruts M, Van Broeckhoven C. (2018). NanoPack: visualizing and processing long-read sequencing data. Bioinformatics. 2018 Aug 1;34(15):2666-2669. doi: 10.1093/bioinformatics/bty149</li>"
+        if (!params.skip_spadeshybrid) {
+            references << "<li>Antipov, D., Korobeynikov, A., McLean, J. S., & Pevzner, P. A. (2016). hybridSPAdes: an algorithm for hybrid assembly of short and long reads. Bioinformatics, 32(7), 1009-1015. doi: 10.1093/bioinformatics/btv688</li>"
         }
-    }
-    if (params.bbnorm) {
-        references << "<li>BBnorm/BBTools. URL: http://sourceforge.net/projects/bbmap/</li>"
-        references << "<li>Seqtk. URL: https://github.com/lh3/seqtk</li>"
-    }
-    if (!params.skip_megahit) {
-        references << "<li>Li, D., Luo, R., Liu, C. M., Leung, C. M., Ting, H. F., Sadakane, K., ... & Lam, T. W. (2016). MEGAHIT v1. 0: a fast and scalable metagenome assembler driven by advanced methodologies and community practices. Methods, 102, 3-11. doi: 10.1016/j.ymeth.2016.02.020.</li>"
-    }
-    if (!params.skip_spades) {
-        references << "<li>Nurk, S., Meleshko, D., Korobeynikov, A., & Pevzner, P. A. (2017). metaSPAdes: a new versatile metagenomic assembler. Genome research, 27(5), 824-834. doi: 10.1101/gr.213959.116.</li>"
-    }
-    if (!params.skip_spadeshybrid) {
-        references << "<li>Antipov, D., Korobeynikov, A., McLean, J. S., & Pevzner, P. A. (2016). hybridSPAdes: an algorithm for hybrid assembly of short and long reads. Bioinformatics, 32(7), 1009-1015. doi: 10.1093/bioinformatics/btv688</li>"
-    }
-    if (!params.skip_metamdbg) {
-        references << "<li>Benoit, G., Raguideau, S., James, R. et al. (2024). High-quality metagenome assembly from long accurate reads with metaMDBG. Nat Biotechnol 42, 1378–1383. doi: 10.1038/s41587-023-01983-6</li>"
-    }
-    if (!params.skip_flye) {
-        references << "<li>Kolmogorov, M., Bickhart, D. M., Behsaz, B. et al. (2020). metaFlye: scalable long-read metagenome assembly using repeat graphs. Nature Methods, 17(11), 1103-1110. doi: 10.1038/s41592-020-00971-x</li>"
+        if (!params.skip_metamdbg) {
+            references << "<li>Benoit, G., Raguideau, S., James, R. et al. (2024). High-quality metagenome assembly from long accurate reads with metaMDBG. Nat Biotechnol 42, 1378–1383. doi: 10.1038/s41587-023-01983-6</li>"
+        }
+        if (!params.skip_flye) {
+            references << "<li>Kolmogorov, M., Bickhart, D. M., Behsaz, B. et al. (2020). metaFlye: scalable long-read metagenome assembly using repeat graphs. Nature Methods, 17(11), 1103-1110. doi: 10.1038/s41592-020-00971-x</li>"
+        }
     }
     references << "<li>Shen, W., Le, S., Li, Y., & Hu, F. (2016). SeqKit: a cross-platform and ultrafast toolkit for FASTA/Q file manipulation. PLoS ONE, 11(10), e0163962. doi: 10.1371/journal.pone.0163962</li>"
     if (params.run_ale) {
@@ -677,7 +718,7 @@ def toolBibliographyText() {
     if (params.run_pypolca) {
         references << "<li>Bouras, G., Judd, L. M., Edwards, R. A., Vreugde, S., Stinear, T. P., & Wick, R. R. (2024). How low can you go? Short-read polishing of Oxford Nanopore bacterial genome assemblies. Microbial Genomics, 10(6), 001254. doi: 10.1099/mgen.0.001254</li>"
     }
-    if (!params.skip_prodigal) {
+    if (!params.bins_input && !params.skip_prodigal) {
         references << "<li>Hyatt, D., Chen, G. L., Locascio, P. F., Land, M. L., Larimer, F. W., & Hauser, L. J. (2010). Prodigal: prokaryotic gene recognition and translation initiation site identification. BMC Bioinformatics, 11, 119. doi: 10.1186/1471-2105-11-119</li>"
     }
     if (!params.skip_prokka) {
