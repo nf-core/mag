@@ -686,10 +686,6 @@
                     "type": "boolean",
                     "description": "Enable ALE per-base output. This output can be very large (tens of GB)."
                 },
-                "skip_quast": {
-                    "type": "boolean",
-                    "description": "Skip metaQUAST."
-                },
                 "skip_metamdbg": {
                     "type": "boolean",
                     "description": "Skip MetaDBG assembly."
@@ -1097,11 +1093,16 @@
                     "type": "number",
                     "default": 0.5,
                     "description": "Specify single-copy gene score threshold for bin refinement.",
-                    "help_text": "Score threshold for single-copy gene selection algorithm to keep selecting bins, with a value ranging from 0-1.\n\nFor description of scoring algorithm, see: Sieber, Christian M. K., et al. 2018. Nature Microbiology 3 (7): 836–43. https://doi.org/10.1038/s41564-018-0171-1.\n\n> Modifies DAS Tool parameter --score_threshold\n"
+                    "help_text": "Score threshold for single-copy gene selection algorithm to keep selecting bins, with a value ranging from 0-1.\n\nFor description of scoring algorithm, see: Sieber, Christian M. K., et al. 2018. Nature Microbiology 3 (7): 836\u201343. https://doi.org/10.1038/s41564-018-0171-1.\n\n> Modifies DAS Tool parameter --score_threshold\n"
                 },
                 "refine_bins_dastool_savecontig2bin": {
                     "type": "boolean",
                     "description": "Specify to save contig to bin maps used for bin refinement"
+                },
+                "refine_bins_binette": {
+                    "type": "boolean",
+                    "description": "Turn on bin refinement using Binette.",
+                    "help_text": "Binette assesses bin quality with CheckM2. It uses the database given with `--checkm2_db`, or downloads one otherwise. Binette runs independently of DAS Tool, so both can be turned on together."
                 },
                 "postbinning_input": {
                     "type": "string",
@@ -1134,7 +1135,7 @@
                 "generate_bigmag_file": {
                     "type": "boolean",
                     "description": "Make a BIgMAG input file including GUNC results.",
-                    "help_text": "It requires --run_gunc and --run_checkm2 to be executed. BINQC, GTDB-TK, QUAST nor BUSCO can't be skipped."
+                    "help_text": "It requires --run_gunc and --run_checkm2 to be executed. BINQC, GTDB-TK nor BUSCO can't be skipped."
                 },
                 "dereplicate": {
                     "type": "boolean",

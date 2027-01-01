@@ -43,7 +43,8 @@ process METABINNER_METABINNER {
     rm kmer_profile.csv
 
     # collect & zip membership & log files
-    gzip -cn ${prefix}/metabinner_res/metabinner_result.tsv > ${prefix}.tsv.gz
+    # MetaBinner writes the contigs in a varying order between runs
+    LC_ALL=C sort ${prefix}/metabinner_res/metabinner_result.tsv | gzip -cn > ${prefix}.tsv.gz
     gzip -cn ${prefix}/metabinner_res/result.log > ${prefix}.metabinner.log.gz
 
     cat <<-END_VERSIONS > versions.yml

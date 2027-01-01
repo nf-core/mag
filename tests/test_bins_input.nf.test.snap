@@ -51,6 +51,8 @@
                 "GenomeBinning/QC/CheckM2/external-external-unclassified-unrefined-minigut/quality_report.tsv",
                 "GenomeBinning/QC/CheckM2/external-external-unclassified-unrefined-minigut_checkm2_report.tsv",
                 "GenomeBinning/QC/checkm2_summary.tsv",
+                "GenomeBinning/QC/external-external-unclassified-unrefined-minigut-bin_stats.tsv",
+                "GenomeBinning/QC/seqkit_bin_summary.tsv",
                 "GenomeBinning/bin_summary.tsv",
                 "Taxonomy/GTDB-Tk/all/all/all_bins/all-all-all-all-all_bins/align/all-all-all-all-all_bins.bac120.filtered.tsv",
                 "Taxonomy/GTDB-Tk/all/all/all_bins/all-all-all-all-all_bins/align/all-all-all-all-all_bins.bac120.msa.fasta.gz",
@@ -69,15 +71,15 @@
                 "Taxonomy/GTDB-Tk/gtdbtk_summary.tsv"
             ]
         ],
-        "timestamp": "2026-10-15T09:22:40.096403248",
+        "timestamp": "2027-01-01T19:41:41.151013105",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
         }
     },
     "-profile test_bins_input": {
         "content": [
-            11,
+            13,
             {
                 "BIN_SUMMARY": {
                     "pandas": "1.4.3",
@@ -87,6 +89,9 @@
                     "checkm2": "1.1.0"
                 },
                 "CONCAT_CHECKM2_TSV": {
+                    "qsv": "5.1.0"
+                },
+                "CONCAT_SEQKIT_STATS_BINS": {
                     "qsv": "5.1.0"
                 },
                 "GALAH": {
@@ -106,15 +111,18 @@
                 "PROKKA": {
                     "prokka": "1.15.6"
                 },
+                "SEQKIT_STATS_BINS": {
+                    "seqkit": "2.9.0"
+                },
                 "Workflow": {
                     "nf-core/mag": "v5.6.0dev"
                 }
             }
         ],
-        "timestamp": "2026-10-15T09:22:40.070388458",
+        "timestamp": "2027-01-01T19:41:41.119632847",
         "meta": {
-            "nf-test": "0.9.4",
-            "nextflow": "26.04.6"
+            "nf-test": "0.9.5",
+            "nextflow": "26.10.0"
         }
     }
 }

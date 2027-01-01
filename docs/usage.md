@@ -149,7 +149,7 @@ When supplying pre-computed assemblies, reads **must** also be provided in the C
 
 If you already have genomes, for example bins or MAGs from earlier studies, supply them in a CSV file to `--bins_input` instead of `--input`.
 The pipeline then skips read processing, assembly and binning, and starts at bin quality control.
-Bin QC, dereplication (`--dereplicate`), GTDB-Tk, CAT/BAT, QUAST and annotation work as for bins produced by the pipeline.
+Bin QC, dereplication (`--dereplicate`), GTDB-Tk, CAT/BAT, SeqKit statistics and annotation work as for bins produced by the pipeline.
 `--bins_input` cannot be combined with `--input`, `--assembly_input`, `--skip_binning` or `--ancient_dna`.
 
 The CSV file has one row per bin:
@@ -349,6 +349,8 @@ If `-profile` is not specified, the pipeline will run locally and expect all sof
   - A generic configuration profile to enable [Wave](https://seqera.io/wave/) containers. Use together with one of the above (requires Nextflow `24.03.0-edge` or later).
 - `conda`
   - A generic configuration profile to be used with [Conda](https://conda.io/docs/). Please only use Conda as a last resort i.e. when it's not possible to run the pipeline with Docker, Singularity, Podman, Shifter, Charliecloud, or Apptainer.
+- `gpu`
+  - Runs SemiBin2 and COMEBin on a GPU, using CUDA-enabled containers or Conda environments. Combine it with a software profile, for example `-profile docker,gpu`. Docker, Singularity and Apptainer receive the flags that expose the host GPUs.
 
 ### `-resume`
 
@@ -508,11 +510,22 @@ In this case, DAS Tool has not necessarily failed but was unable to complete the
 
 If you are regularly getting such errors, you can try reducing the `--refine_bins_dastool_threshold` value, which will modify the scoring threshold defined in the [DAS Tool publication](https://www.nature.com/articles/s41564-018-0171-1).
 
+### Choosing a refinement tool
+
+The pipeline supports two bin refinement tools, [DAS Tool](https://github.com/cmks/DAS_Tool) (`--refine_bins_dastool`) and [Binette](https://github.com/genotoul-bioinfo/Binette) (`--refine_bins_binette`).
+Both need at least two binners to be enabled.
+They run independently on the same input bins, so you can enable both and compare their refined bins.
+Each tool produces its own set of refined bins, and both sets are sent downstream when `--postbinning_input` is `refined_bins_only` or `both`.
+
+Binette assesses bin quality with CheckM2.
+It uses the database given with `--checkm2_db`, or downloads one otherwise.
+The same database is shared with CheckM2 bin QC (`--run_checkm2`), so it is only downloaded once.
+
 ### Reducing downstream runtime with `--postbinning_input`
 
 By default (`--postbinning_input raw_bins_only`), the raw output of every enabled binner is sent on to bin quality control (CheckM2/BUSCO).
 With more than one binner enabled, this means several likely redundant versions of the same underlying genome each pay the full CheckM2/BUSCO cost.
-Setting `--postbinning_input refined_bins_only` restricts this to DAS Tool's refined bins instead, which can substantially cut this cost whenever more than one binner is enabled; `both` runs it on both sets, useful for comparing raw vs. refined bins but paying the cost of both.
+Setting `--postbinning_input refined_bins_only` restricts this to the refined bins of DAS Tool and/or Binette instead, which can substantially cut this cost whenever more than one binner is enabled; `both` runs it on both sets, useful for comparing raw vs. refined bins but paying the cost of both.
 
 Taxonomic classification (GTDB-Tk, CAT/BAT) and Prokka and Bakta annotation are affected differently, and it depends on whether `--dereplicate` is also set.
 Without dereplication, they too run directly on whatever `--postbinning_input` selects, so `refined_bins_only` reduces their cost the same way it does for CheckM2/BUSCO.
