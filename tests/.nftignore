@@ -6,6 +6,7 @@ Annotation/Prokka/**/*.{err,gbk,log,sqn}
 Annotation/Prokka/**/*.tmp.*
 Annotation/Bakta/**/*.{gbff,json,embl}
 Assembly/*/*.log
+Assembly/MYLOASM/*/myloasm_*.log
 Assembly/*/QC/*/*.bowtie2.log
 Assembly/*/QC/*/ALE/*_ALEoutput.txt
 Assembly/*-pypolca/*/*.vcf

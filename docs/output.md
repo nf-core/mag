@@ -281,6 +281,22 @@ SPAdesHybrid is a part of the [SPAdes](http://cab.spbu.ru/software/spades/) soft
 
 </details>
 
+### myloasm
+
+[myloasm](https://github.com/bluenote-1577/myloasm) is a metagenome assembler for modern long reads (PacBio HiFi and Nanopore R10.4). It is not run on PacBio CLR reads.
+
+<details markdown="1">
+<summary>Output files</summary>
+
+- `Assembly/MYLOASM/`
+  - `MYLOASM-[sample/group]/`
+    - `MYLOASM-[sample/group].assembly_primary.fa.gz`: Compressed assembled contigs in fasta format
+    - `MYLOASM-[sample/group].final_contig_graph.gfa.gz`: Compressed assembly graph in gfa format
+    - `myloasm_*.log`: Log file
+  - `QC/[sample/group]/`: Directory containing SeqKit statistics
+
+</details>
+
 ### Assembly polishing with PyPOLCA
 
 [PyPOLCA](https://github.com/gbouras13/pypolca) is a Python reimplementation of the POLCA polisher (from MaSuRCA). It uses accurate short reads to correct base-level errors (substitutions and small indels) in long-read assemblies, such as those produced by Flye and metaMDBG. Polishing is run before binning when `--run_pypolca` is set and short reads are available for the assembly.

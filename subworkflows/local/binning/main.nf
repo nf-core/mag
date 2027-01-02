@@ -40,7 +40,7 @@ workflow BINNING {
             [meta, bams, bais]
         }
         .branch { meta, _bams, _bais ->
-            longread: meta.assembler in ['FLYE', 'METAMDBG']
+            longread: meta.assembler in ['FLYE', 'METAMDBG', 'MYLOASM']
             shortread: true
         }
 

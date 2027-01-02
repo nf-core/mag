@@ -521,6 +521,7 @@ def toolCitationText() {
         !params.skip_spadeshybrid ? "hybridSPAdes (Antipov et al. 2016)" : "",
         !params.skip_metamdbg ? "metaMDBG (Benoit et al. 2024)" : "",
         !params.skip_flye ? "metaFlye (Kolmogorov et al. 2020)" : "",
+        !params.skip_myloasm ? "myloasm (Shaw et al. 2026)" : "",
     ].findAll { tool -> tool != '' }
     def text_assembly = "Metagenome assembly was performed with ${assembly_tools.join(', ')}."
 
@@ -666,6 +667,9 @@ def toolBibliographyText() {
     }
     if (!params.skip_flye) {
         references << "<li>Kolmogorov, M., Bickhart, D. M., Behsaz, B. et al. (2020). metaFlye: scalable long-read metagenome assembly using repeat graphs. Nature Methods, 17(11), 1103-1110. doi: 10.1038/s41592-020-00971-x</li>"
+    }
+    if (!params.skip_myloasm) {
+        references << "<li>Shaw, J., Marin, M.G. & Li, H. (2026). High-resolution metagenome assembly for modern long reads with myloasm. Nat Biotechnol. doi: 10.1038/s41587-026-03053-z</li>"
     }
     references << "<li>Shen, W., Le, S., Li, Y., & Hu, F. (2016). SeqKit: a cross-platform and ultrafast toolkit for FASTA/Q file manipulation. PLoS ONE, 11(10), e0163962. doi: 10.1371/journal.pone.0163962</li>"
     if (params.run_ale) {
