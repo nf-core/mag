@@ -65,9 +65,9 @@
                 "QC_shortreads/fastqc/sample2_run0_raw_2_fastqc.html",
                 "QC_shortreads/fastqc/sample2_run0_trimmed_1_fastqc.html",
                 "QC_shortreads/fastqc/sample2_run0_trimmed_2_fastqc.html",
-                "QC_shortreads/remove_phix/sample1_run1_phix_removed.bowtie2.log",
-                "QC_shortreads/remove_phix/sample1_run2_phix_removed.bowtie2.log",
-                "QC_shortreads/remove_phix/sample2_run0_phix_removed.bowtie2.log"
+                "QC_shortreads/host_removal/sample1_run1_shortreads_deacon.json",
+                "QC_shortreads/host_removal/sample1_run2_shortreads_deacon.json",
+                "QC_shortreads/host_removal/sample2_run0_shortreads_deacon.json"
             ],
             [
                 "sample1_run1_fastp.fastp.json:md5,405635bdc287f7f899dfe24fa8024faa",
@@ -75,7 +75,7 @@
                 "sample2_run0_fastp.fastp.json:md5,1955547d53dffe65866ae80947296ed6"
             ]
         ],
-        "timestamp": "2026-11-30T09:40:31.468477096",
+        "timestamp": "2026-12-02T11:10:51.8034626",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -95,12 +95,6 @@
                     "samtools": 1.11
                 },
                 "BOWTIE2_ASSEMBLY_BUILD": {
-                    "bowtie2": "2.4.2"
-                },
-                "BOWTIE2_PHIX_REMOVAL_ALIGN": {
-                    "bowtie2": "2.4.2"
-                },
-                "BOWTIE2_PHIX_REMOVAL_BUILD": {
                     "bowtie2": "2.4.2"
                 },
                 "BUSCO_BUSCO": {
@@ -149,6 +143,12 @@
                 },
                 "DASTOOL_FASTATOCONTIG2BIN_TIARA": {
                     "dastool": "1.1.7"
+                },
+                "DEACON_FILTER": {
+                    "deacon": "0.20.0"
+                },
+                "DEACON_INDEX": {
+                    "deacon": "0.20.0"
                 },
                 "FASTP": {
                     "fastp": "1.0.1"
@@ -225,7 +225,7 @@
                 }
             }
         ],
-        "timestamp": "2026-11-30T09:40:31.408399531",
+        "timestamp": "2026-12-02T11:10:51.761788834",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -233,7 +233,7 @@
     },
     "log-checks": {
         "content": [
-            "remove_phix_logs match 'overall alignment rate': true",
+            "deacon_logs report kept reads: true",
             "megahit_logs match 'ALL DONE. Time elapsed': true",
             "spades_logs contains 'SPAdes pipeline finished.': true",
             "bowtie2_assembly_logs contains 'overall alignment rate': true",
@@ -241,7 +241,7 @@
             "semibin2_logs contains 'Binning finished': true",
             "prokka_logs contains 'Annotation finished successfully.': true"
         ],
-        "timestamp": "2026-11-23T17:37:36.243620712",
+        "timestamp": "2026-12-02T11:10:52.838181467",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"
@@ -669,6 +669,8 @@
             [
                 "multiqc/multiqc_data/bowtie2_pe_plot.yaml",
                 "multiqc/multiqc_data/busco_plot_bacteria_odb10.yaml",
+                "multiqc/multiqc_data/deacon_sequences_removed_vs_kept_plot.yaml",
+                "multiqc/multiqc_data/deacon_statistics_table.yaml",
                 "multiqc/multiqc_data/fastp-insert-size-plot.yaml",
                 "multiqc/multiqc_data/fastp-seq-content-gc-plot_Read_1_After_filtering.yaml",
                 "multiqc/multiqc_data/fastp-seq-content-gc-plot_Read_1_Before_filtering.yaml",
@@ -706,10 +708,10 @@
                 "multiqc/multiqc_data/multiqc.log",
                 "multiqc/multiqc_data/multiqc.parquet",
                 "multiqc/multiqc_data/multiqc_bowtie2.yaml",
-                "multiqc/multiqc_data/multiqc_bowtie2_bowtie2-2.yaml",
                 "multiqc/multiqc_data/multiqc_busco.yaml",
                 "multiqc/multiqc_data/multiqc_citations.yaml",
                 "multiqc/multiqc_data/multiqc_data.json",
+                "multiqc/multiqc_data/multiqc_deacon.yaml",
                 "multiqc/multiqc_data/multiqc_fastp.yaml",
                 "multiqc/multiqc_data/multiqc_fastqc.yaml",
                 "multiqc/multiqc_data/multiqc_fastqc_fastqc-1.yaml",
@@ -725,6 +727,9 @@
                 "multiqc/multiqc_plots/pdf/bowtie2_pe_plot-pct.pdf",
                 "multiqc/multiqc_plots/pdf/busco_plot_bacteria_odb10-cnt.pdf",
                 "multiqc/multiqc_plots/pdf/busco_plot_bacteria_odb10-pct.pdf",
+                "multiqc/multiqc_plots/pdf/deacon_sequences_removed_vs_kept_plot-cnt.pdf",
+                "multiqc/multiqc_plots/pdf/deacon_sequences_removed_vs_kept_plot-pct.pdf",
+                "multiqc/multiqc_plots/pdf/deacon_statistics_table.pdf",
                 "multiqc/multiqc_plots/pdf/fastp-insert-size-plot.pdf",
                 "multiqc/multiqc_plots/pdf/fastp-seq-content-gc-plot_Read_1_After_filtering.pdf",
                 "multiqc/multiqc_plots/pdf/fastp-seq-content-gc-plot_Read_1_Before_filtering.pdf",
@@ -767,6 +772,9 @@
                 "multiqc/multiqc_plots/png/bowtie2_pe_plot-pct.png",
                 "multiqc/multiqc_plots/png/busco_plot_bacteria_odb10-cnt.png",
                 "multiqc/multiqc_plots/png/busco_plot_bacteria_odb10-pct.png",
+                "multiqc/multiqc_plots/png/deacon_sequences_removed_vs_kept_plot-cnt.png",
+                "multiqc/multiqc_plots/png/deacon_sequences_removed_vs_kept_plot-pct.png",
+                "multiqc/multiqc_plots/png/deacon_statistics_table.png",
                 "multiqc/multiqc_plots/png/fastp-insert-size-plot.png",
                 "multiqc/multiqc_plots/png/fastp-seq-content-gc-plot_Read_1_After_filtering.png",
                 "multiqc/multiqc_plots/png/fastp-seq-content-gc-plot_Read_1_Before_filtering.png",
@@ -809,6 +817,9 @@
                 "multiqc/multiqc_plots/svg/bowtie2_pe_plot-pct.svg",
                 "multiqc/multiqc_plots/svg/busco_plot_bacteria_odb10-cnt.svg",
                 "multiqc/multiqc_plots/svg/busco_plot_bacteria_odb10-pct.svg",
+                "multiqc/multiqc_plots/svg/deacon_sequences_removed_vs_kept_plot-cnt.svg",
+                "multiqc/multiqc_plots/svg/deacon_sequences_removed_vs_kept_plot-pct.svg",
+                "multiqc/multiqc_plots/svg/deacon_statistics_table.svg",
                 "multiqc/multiqc_plots/svg/fastp-insert-size-plot.svg",
                 "multiqc/multiqc_plots/svg/fastp-seq-content-gc-plot_Read_1_After_filtering.svg",
                 "multiqc/multiqc_plots/svg/fastp-seq-content-gc-plot_Read_1_Before_filtering.svg",
@@ -852,6 +863,8 @@
             [
                 "bowtie2_pe_plot.yaml:md5,9599a359281d1db5ea0f779c6ac91112",
                 "busco_plot_bacteria_odb10.yaml:md5,10082a4f7be7f73befbbd7a95f850648",
+                "deacon_sequences_removed_vs_kept_plot.yaml:md5,1b01ee6962b62061b1e61ef802f025e8",
+                "deacon_statistics_table.yaml:md5,58b8a7b21b6ba85d20f2662caaac6a12",
                 "fastp-insert-size-plot.yaml:md5,f1e5170f6d583ceff6d876530d0cacf1",
                 "fastp-seq-content-gc-plot_Read_1_After_filtering.yaml:md5,8d9fe8e3edf5a45666f86060106025ca",
                 "fastp-seq-content-gc-plot_Read_1_Before_filtering.yaml:md5,043a222abe7913d0278a1fd8bba5a89a",
@@ -885,14 +898,14 @@
                 "fastqc_sequence_length_distribution_plot.yaml:md5,820be0dae7b398198418e5da0f1d5f13",
                 "fastqc_top_overrepresented_sequences_table.yaml:md5,a557cb16818dd62f885757ecd2dae3bd",
                 "gtdbtk-first-table.yaml:md5,bf43e58d33a7eaa034203525c2d11a28",
-                "multiqc_bowtie2.yaml:md5,10a6f99a27f80c1fa33fc5a4c23291dc",
-                "multiqc_bowtie2_bowtie2-2.yaml:md5,abfc31dc269f1ab2882ecb23027a3c01",
+                "multiqc_bowtie2.yaml:md5,abfc31dc269f1ab2882ecb23027a3c01",
                 "multiqc_busco.yaml:md5,6580987916daa230babf9e3f2800b883",
-                "multiqc_citations.yaml:md5,770b5567099bf8b6eeecbc1ebfdbefa6",
+                "multiqc_citations.yaml:md5,8f22d20c5c31fe526af4e646eefd5507",
+                "multiqc_deacon.yaml:md5,d2142684be129fbbbec7f74e0218306f",
                 "multiqc_fastp.yaml:md5,5a6e5d9d10915ea75d9d4d0af4915f44",
                 "multiqc_fastqc.yaml:md5,e632f395558a7dd1cc447eff38b4d797",
                 "multiqc_fastqc_fastqc-1.yaml:md5,f7b8cf0246a32116f1daac594f60110d",
-                "multiqc_general_stats.yaml:md5,168e8928ee477eaff41881c421942fd4",
+                "multiqc_general_stats.yaml:md5,10ec48119695cfd792c97fce00cfabab",
                 "multiqc_gtdbtk.yaml:md5,0db25429c4b7557fa191020c47e50c7b",
                 "multiqc_seqkit_stats.yaml:md5,b051561253b228f49ea547982df7ba9d",
                 "multiqc_seqkit_stats_seqkit-1.yaml:md5,b9b84255c682d0beb6c24b7ed5fabd7a",
@@ -900,7 +913,7 @@
                 "seqkit-stats-table.yaml:md5,7eea2b9d5fed1b0b9d562bb3fdfdf7d6"
             ]
         ],
-        "timestamp": "2026-11-30T11:17:40.472394161",
+        "timestamp": "2026-12-02T11:10:52.27413114",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"

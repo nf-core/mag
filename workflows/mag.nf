@@ -25,6 +25,7 @@ include { DOMAIN_CLASSIFICATION                            } from '../subworkflo
 include { DEPTHS                                           } from '../subworkflows/local/depths/main'
 include { LONGREAD_PREPROCESSING                           } from '../subworkflows/local/preprocessing_longread/main'
 include { SHORTREAD_PREPROCESSING                          } from '../subworkflows/local/preprocessing_shortread/main'
+include { PREPARE_DECONTAMINATION                          } from '../subworkflows/local/prepare_decontamination/main'
 include { ASSEMBLY                                         } from '../subworkflows/local/assembly/main'
 include { CATPACK                                          } from '../subworkflows/local/catpack/main'
 include { BINNING_PYDAMAGE                                 } from '../subworkflows/local/binning_pydamage/main'
@@ -86,35 +87,17 @@ workflow MAG {
     /* --  Create channel for reference databases  -- */
     ////////////////////////////////////////////////////
 
-    if (params.host_genome) {
-        host_fasta = params.genomes[params.host_genome].fasta ?: false
-        ch_host_fasta = channel.value(file("${host_fasta}"))
-        host_bowtie2index = params.genomes[params.host_genome].bowtie2 ?: false
-        ch_host_bowtie2index = channel.fromPath("${host_bowtie2index}", checkIfExists: true).first()
-    }
-    else if (params.host_fasta) {
-        ch_host_fasta = channel.value(params.host_fasta)
+    // Host and PhiX removal references; preprocessing is skipped with --assembly_input
+    def remove_host = params.host_fasta || params.host_genome || params.host_deacon_index || params.host_hostile_index
+    def host_removal_tool = remove_host && !params.assembly_input ? params.host_removal_tool : null
+    def remove_phix = !params.keep_phix && !params.skip_shortread_qc && !params.assembly_input
 
-        if (params.host_fasta_bowtie2index) {
-            ch_host_bowtie2index = channel.value(params.host_fasta_bowtie2index)
-        }
-        else {
-            ch_host_bowtie2index = channel.empty()
-        }
-    }
-    else {
-        ch_host_fasta = channel.empty()
-        ch_host_bowtie2index = channel.empty()
-    }
-
-    if (!params.keep_phix) {
-        ch_phix_db_file = params.phix_reference
-            ? channel.value(params.phix_reference)
-            : channel.value(file("${projectDir}/assets/data/GCA_002596845.1_ASM259684v1_genomic.fna.gz", checkIfExists: true))
-    }
-    else {
-        ch_phix_db_file = channel.empty()
-    }
+    PREPARE_DECONTAMINATION(
+        ch_raw_short_reads,
+        ch_raw_long_reads,
+        host_removal_tool,
+        remove_phix,
+    )
 
     if (!params.keep_lambda) {
         ch_lambda_db = params.lambda_reference
@@ -157,9 +140,9 @@ workflow MAG {
 
     SHORTREAD_PREPROCESSING(
         ch_raw_short_reads,
-        ch_host_fasta,
-        ch_host_bowtie2index,
-        ch_phix_db_file,
+        PREPARE_DECONTAMINATION.out.shortread_deacon_index,
+        PREPARE_DECONTAMINATION.out.shortread_hostile_reference,
+        host_removal_tool,
         params.skip_shortread_qc,
         params.skip_fastqc,
     )
@@ -180,7 +163,9 @@ workflow MAG {
         ch_raw_long_reads,
         ch_short_reads,
         ch_lambda_db,
-        ch_host_fasta,
+        PREPARE_DECONTAMINATION.out.longread_deacon_index,
+        PREPARE_DECONTAMINATION.out.longread_hostile_reference,
+        host_removal_tool,
         params.skip_longread_qc,
     )
     ch_versions = ch_versions.mix(LONGREAD_PREPROCESSING.out.versions)
@@ -470,6 +455,7 @@ workflow MAG {
             },
             params.bin_min_size,
             params.bin_max_size,
+            ch_checkm2_db,
         )
         ch_versions = ch_versions.mix(BINNING.out.versions)
         ch_publish_binning = ch_publish_binning.mix(BINNING.out.metabat2depths.map { item -> toPublish('depths_contigs', item) })

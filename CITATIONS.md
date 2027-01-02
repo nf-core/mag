@@ -66,7 +66,7 @@ If you are limited in the number of references, cite according to the version yo
 
   > De Coster W, D'Hert S, Schultz DT, Cruts M, Van Broeckhoven C. NanoPack: visualizing and processing long-read sequencing data. Bioinformatics. 2018 Aug 1;34(15):2666-2669. doi: 10.1093/bioinformatics/bty149
 
-- [COMEBin](https://doi.org/10.1038/s41467-023-44290-z)
+- [COMEBin](https://doi.org/10.1038/s41467-023-44290-z), also cited for [COMEBin-LLMopt](https://github.com/paulzierep/COMEBin-LLMopt)
 
   > Wang Z, You R, Han H, Liu W, Sun F, Zhu S. Effective binning of metagenomic contigs using contrastive multi-view representation learning. Nat Commun. 2024 Jan 17;15(1):585. doi: 10.1038/s41467-023-44290-z. PMID: 38233391; PMCID: PMC10794208.
 
@@ -89,6 +89,10 @@ If you are limited in the number of references, cite according to the version yo
 - [Binette](https://doi.org/10.21105/joss.06782)
 
   > Mainguy, J., & Hoede, C. 2024. "Binette: a fast and accurate bin refinement tool to construct high quality Metagenome Assembled Genomes." Journal of Open Source Software 9 (102): 6782. doi: 10.21105/joss.06782
+
+- [Deacon](https://doi.org/10.1101/2025.06.09.658732)
+
+  > Constantinides, B., Lees, J., & Crook, D. W. (2025). Deacon: fast sequence filtering and contaminant depletion. bioRxiv. doi: 10.1101/2025.06.09.658732
 
 - [DeepMAsED](https://doi.org/10.1093/bioinformatics/btaa124)
 
@@ -115,6 +119,10 @@ If you are limited in the number of references, cite according to the version yo
 - [Galah](https://doi.org/10.5281/zenodo.13637856)
 
   > Aroney, S. T. N., Camargo, A. P., Tyson, G. W., & Woodcroft, B. J. (2024). Galah: More scalable dereplication for metagenome assembled genomes. Zenodo. doi: 10.5281/zenodo.13637856
+
+- [Hostile](https://doi.org/10.1093/bioinformatics/btad728)
+
+  > Constantinides, B., Hunt, M., & Crook, D. W. (2023). Hostile: accurate decontamination of microbial host sequences. Bioinformatics, 39(12), btad728. doi: 10.1093/bioinformatics/btad728
 
 - [geNomad](https://doi.org/10.1038/s41587-023-01953-y)
 

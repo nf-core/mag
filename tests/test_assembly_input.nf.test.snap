@@ -521,7 +521,7 @@
                 "multiqc/multiqc_data/llms-full.txt",
                 "multiqc/multiqc_data/multiqc.log",
                 "multiqc/multiqc_data/multiqc.parquet",
-                "multiqc/multiqc_data/multiqc_bowtie2_bowtie2-2.yaml",
+                "multiqc/multiqc_data/multiqc_bowtie2.yaml",
                 "multiqc/multiqc_data/multiqc_checkm2.yaml",
                 "multiqc/multiqc_data/multiqc_citations.yaml",
                 "multiqc/multiqc_data/multiqc_data.json",
@@ -592,7 +592,7 @@
                 "fastqc_sequence_counts_plot.yaml:md5,e719c75176fd30a938284d9f7ac3e3e7",
                 "fastqc_sequence_duplication_levels_plot.yaml:md5,c1d326f4d8361f7b03b05cfda6f2e510",
                 "fastqc_top_overrepresented_sequences_table.yaml:md5,1bb2745660ec721cdc51f73d448e84b3",
-                "multiqc_bowtie2_bowtie2-2.yaml:md5,f66c1cd63eb8aded862b93661fdc8100",
+                "multiqc_bowtie2.yaml:md5,f66c1cd63eb8aded862b93661fdc8100",
                 "multiqc_checkm2.yaml:md5,1b879118ccdb01607d7f301034e71296",
                 "multiqc_citations.yaml:md5,af3ff81be1a7c28d0ab1bbd182300ded",
                 "multiqc_fastqc.yaml:md5,65dc911355f51fb6272969ada418d256",
@@ -603,7 +603,7 @@
                 "seqkit-stats-table.yaml:md5,405364516cad07ddc62d56beba767e7b"
             ]
         ],
-        "timestamp": "2026-11-30T09:35:41.21084249",
+        "timestamp": "2026-12-02T11:24:40.512433072",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.6"

@@ -17,7 +17,7 @@ components:
   - chopper
   - nanoq
   - cat/fastq
-  - longread_hostremoval
+  - fastq_decontaminate_deacon_hostile
 input:
   - ch_raw_long_reads:
       description: Raw long-read sequencing data
@@ -47,10 +47,16 @@ input:
       type: file
       description: Lambda DNA reference for spike-in removal (optional)
       pattern: "*.{fasta,fa}"
-  - ch_host_fasta:
+  - ch_deacon_index:
       type: file
-      description: Host genome reference for contamination removal (optional)
-      pattern: "*.{fasta,fa}"
+      description: Deacon index for host removal (optional)
+      pattern: "*.idx"
+  - ch_hostile_reference:
+      type: directory
+      description: Hostile index name and directory, used when the host removal tool is Hostile (optional)
+  - val_host_tool:
+      type: val
+      description: Host removal tool, either 'deacon' or 'hostile', or null to skip host removal
   - val_skip_qc:
       type: val
       description: Boolean flag to skip quality control steps
