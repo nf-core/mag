@@ -23,8 +23,8 @@ nextflow_pipeline {
             def stable_path_qc = getAllFilesFromDir(
                 params.outdir, include: ['QC_shortreads/**'], ignoreFile: 'tests/.nftignore'
             )
-            def remove_phix_logs = getAllFilesFromDir(
-                params.outdir, include: ['QC_shortreads/remove_phix/*.log']
+            def deacon_logs = getAllFilesFromDir(
+                params.outdir, include: ['QC_shortreads/host_removal/*_deacon.json']
             )
 
             // Output dir: Assembly
@@ -110,7 +110,7 @@ nextflow_pipeline {
                 ).match("summary-rows") },
 
                 { assert snapshot(
-                    "PhiX removal: ${remove_phix_logs.collect { log -> log.readLines().last() ==~ /[0-9.]+% overall alignment rate/ }.every()}",
+                    "Deacon PhiX removal: ${deacon_logs.collect { log -> path(log.toString()).json.seqs_out > 0 }.every()}",
                     "MEGAHIT: ${megahit_logs.collect { log -> (log.readLines().last() =~ /ALL DONE. Time elapsed: [0-9.]+ seconds/).find() }.every()}",
                     "Bowtie2 assembly alignment: ${bowtie2_logs.collect { log -> log.readLines().last() ==~ /[0-9.]+% overall alignment rate/ }.every()}",
                     "CheckM2: ${checkm2_logs.collect { log -> log.readLines().last().contains('CheckM2 finished successfully.') }.every()}",

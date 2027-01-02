@@ -24,7 +24,7 @@ nextflow_pipeline {
                 params.outdir, include: ['QC_shortreads/**'], ignoreFile: 'tests/.nftignore'
             )
             def bowtie2_logs = getAllFilesFromDir(
-                params.outdir, include: ['QC_shortreads/remove_*/*.bowtie2.log', 'Assembly/*/QC/*/*.bowtie2.log']
+                params.outdir, include: ['Assembly/*/QC/*/*.bowtie2.log']
             )
 
             // Output dir: QC_longreads

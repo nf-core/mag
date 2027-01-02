@@ -90,6 +90,10 @@ If you are limited in the number of references, cite according to the version yo
 
   > Mainguy, J., & Hoede, C. 2024. "Binette: a fast and accurate bin refinement tool to construct high quality Metagenome Assembled Genomes." Journal of Open Source Software 9 (102): 6782. doi: 10.21105/joss.06782
 
+- [Deacon](https://doi.org/10.1101/2025.06.09.658732)
+
+  > Constantinides, B., Lees, J., & Crook, D. W. (2025). Deacon: fast sequence filtering and contaminant depletion. bioRxiv. doi: 10.1101/2025.06.09.658732
+
 - [DeepMAsED](https://doi.org/10.1093/bioinformatics/btaa124)
 
   > Mineeva, O., Rojas-Carulla, M., Ley, R. E., Schölkopf, B., & Youngblut, N. D. (2020). DeepMAsED: evaluating the quality of metagenomic assemblies. Bioinformatics, 36(10), 3011-3017. doi: 10.1093/bioinformatics/btaa124
@@ -115,6 +119,10 @@ If you are limited in the number of references, cite according to the version yo
 - [Galah](https://doi.org/10.5281/zenodo.13637856)
 
   > Aroney, S. T. N., Camargo, A. P., Tyson, G. W., & Woodcroft, B. J. (2024). Galah: More scalable dereplication for metagenome assembled genomes. Zenodo. doi: 10.5281/zenodo.13637856
+
+- [Hostile](https://doi.org/10.1093/bioinformatics/btad728)
+
+  > Constantinides, B., Hunt, M., & Crook, D. W. (2023). Hostile: accurate decontamination of microbial host sequences. Bioinformatics, 39(12), btad728. doi: 10.1093/bioinformatics/btad728
 
 - [geNomad](https://doi.org/10.1038/s41587-023-01953-y)
 
